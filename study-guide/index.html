@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>H&amp;PT final study guide</title>
+<meta name="claude:search" content="Interactive study guide for a Directed Studies Historical and Political Thought final covering thirteen authors from the Hebrew Bible to Aquinas. Includes a passage identification trainer with model answers, author summaries, essay theses with three-author outlines, a theme comparison matrix and a reading triage plan.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--panel:light-dark(#f4f6f8,#1b1f24);--ink:light-dark(#16202c,#e7eaee);--mute:light-dark(#566270,#9aa6b2);
+--line:light-dark(#dde2e8,#2c333b);--acc:light-dark(#0b5d57,#4fc1b5);--acc2:light-dark(#b0322b,#ff8a7f);--quote:light-dark(#fbfcfd,#171b20);
+--good:light-dark(#1d7a3a,#5fd38a);--warn:light-dark(#a66300,#f0b45a);--bad:light-dark(#b0322b,#ff8a7f)}
+html[data-theme=light]{color-scheme:light} html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top{max-width:1100px;margin:0 auto;padding:12px 16px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:700 22px/1.1 Cinzel,serif;margin:0;letter-spacing:.02em}
+h1 span{color:var(--acc)}
+#cd{margin-left:auto;font-size:14px;color:var(--mute)} #cd b{color:var(--acc2)}
+nav{max-width:1100px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:8px 12px 0}
+nav a{padding:10px 14px;min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a.on{color:var(--ink);border-color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+h2{font:700 26px/1.2 Cinzel,serif;margin:8px 0 12px} h3{font-size:18px;margin:22px 0 8px}
+p,li{max-width:75ch} .mute{color:var(--mute)}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+button.pri{background:var(--acc);color:light-dark(#fff,#08201e);border-color:var(--acc)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select{min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);margin:12px 0}
+.panel{background:var(--panel);border-radius:12px;padding:16px;margin:12px 0}
+blockquote{margin:0;padding:18px 20px;background:var(--quote);border:1px solid var(--line);border-radius:10px;font:400 19px/1.6 "Source Serif 4",Georgia,serif}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.src{font-weight:700;color:var(--acc);margin:14px 0 6px}
+.tip{font-size:14px;color:var(--mute);margin-top:10px}
+.stat{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)} .stat b{color:var(--ink)}
+.g{color:var(--good)} .w{color:var(--warn)} .b{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ac{border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:inherit;display:block;min-height:44px}
+.ac:hover{border-color:var(--acc)} .ac strong{display:block;font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left} th{background:var(--panel)}
+.tw{overflow-x:auto}
+.outl li{margin:6px 0}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0} summary{cursor:pointer;font-weight:600;min-height:28px}
+.hide{display:none}
+.pill{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel);color:var(--mute);font-weight:600}
+.sched td:first-child{white-space:nowrap;font-weight:600}
+@media (max-width:600px){header{position:static} h1{font-size:18px} blockquote{font-size:17px;padding:14px} #cd{width:100%;margin:0}}
+</style>
+</head>
+<body>
+<header><div class="top"><h1>H&amp;PT <span>final</span></h1><div id="cd"></div><button id="thm" aria-label="Toggle dark mode">Dark</button></div>
+<nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+{
+const P = [
+/* ============ HEBREW BIBLE ============ */
+{a:'bible',s:'sample',q:`“Do not be afraid! Am I in the place of God? Even though you intended to do harm to me, God intended it for good, in order to preserve a numerous people, as he is doing today. So have no fear; I myself will provide for you and your little ones.”`,
+w:'Genesis 50:19–21 — Joseph to his brothers after Jacob dies',
+ans:`Genesis 50, Joseph speaking to his brothers, who fear that with their father Jacob dead he will finally take revenge for selling him into slavery. Joseph reads the whole story providentially: human evil (the brothers' plot) is folded into God's plan to "preserve a numerous people" through the famine. It closes the Joseph cycle and sets up Exodus, since "providing for" the family in Egypt is exactly what leads to Israel's later enslavement under "a new king who did not know Joseph." Link: compare Augustine's providential history, where God draws good out of evil wills; contrast Herodotus/Thucydides, where history is human, chance-driven or cyclical.`,
+tip:'"Am I in the place of God?", famine, brothers, Egypt, "little ones" = Joseph.'},
+{a:'bible',s:'review',q:`The ___ said to ___, “I have seen this people, how stiff‐necked they are. Now let me alone, so that my wrath may burn hot against them and I may consume them; and of you I will make a great nation.”`,
+w:'Exodus 32:9–10 — the LORD to Moses, Golden Calf',
+ans:`Exodus 32, the LORD speaking to Moses on Sinai while the Israelites below worship the golden calf Aaron made. God proposes to destroy the people and restart with Moses (as he restarted with Noah and narrowed to Abraham), but Moses talks him out of it ("what will the Egyptians say?"), and God "changed his mind." The passage shows the Bible's mutable, relational God, and Moses as a leader who stands between people and God. It marks the covenant's turn from unconditional to binding: from now on God is "stuck with Israel." Link: leadership (Moses vs. Joseph vs. Pericles); law and a people constituted by it.`,
+tip:'"stiff-necked", "make of you a great nation", wrath burning = Golden Calf.'},
+{a:'bible',s:'sample',q:`Then the Lord sent a plague on the people, because they made the calf—the one that Aaron had made.`,
+w:'Exodus 32:35 — end of the Golden Calf episode',
+ans:`Exodus 32:35, the narrator closing the Golden Calf story, after Moses smashes the tablets and the Levites kill about 3,000. The awkward double blame ("they made the calf—the one that Aaron had made") shows both the people's freedom to sin and the failure of their leader Aaron. The calf comes right in the middle of the law-giving and tabernacle instructions: Israel's greatest moment is also its greatest shame, showing how hard it is for a freed people to live by law instead of by visible idols. Link: human nature and law (Aquinas: law needed because we are drawn to apparent goods; Augustine: sin from the will, not ignorance).`,
+tip:'"the calf", "Aaron", plague = Exodus 32.'},
+{a:'bible',s:'predicted',q:`“I am your brother, Joseph, whom you sold into Egypt. And now do not be distressed, or angry with yourselves, because you sold me here; for God sent me before you to preserve life.”`,
+w:'Genesis 45:4–5 — Joseph reveals himself',
+ans:`Genesis 45, Joseph revealing his identity to his brothers after testing them (the cup in Benjamin's sack, Judah offering himself as a slave). He reinterprets their crime as God's means of saving lives in the famine. This is the emotional climax of the story and its key idea: providence works through human wickedness and human cleverness alike. It also explains how Israel ends up in Egypt, the precondition of Exodus. Link: providence vs. fortune (Polybius' Fortune; Herodotus' gods; Augustine's providence).`,
+tip:'"I am your brother, Joseph", "sold me", "God sent me before you".'},
+{a:'bible',s:'predicted',q:`They said, “You have saved our lives; may it please my lord, we will be slaves to Pharaoh.” So Joseph made it a statute concerning the land of Egypt, and it stands to this day, that Pharaoh should have the fifth.`,
+w:'Genesis 47:25–26 — Joseph centralizes Egypt during the famine',
+ans:`Genesis 47, the Egyptians to Joseph, who as Pharaoh's chief administrator trades grain for their money, then livestock, then land, and finally their persons. Joseph saves Egypt but also makes Egyptians Pharaoh's slaves, a dark irony since Israel will soon be enslaved by the same state machine. The passage shows Joseph as a technocrat-ruler whose wisdom serves a despot; the professor called his legacy "mixed." Link: leadership and empire; Herodotus on Persian despotism; Aristotle's mastery vs. political rule.`,
+tip:'Grain for land, "slaves to Pharaoh", "the fifth".'},
+{a:'bible',s:'predicted',q:`Now a new king arose over Egypt, who did not know Joseph. He said to his people, “Look, the Israelite people are more numerous and more powerful than we. Come, let us deal shrewdly with them, or they will increase and, in the event of war, join our enemies.”`,
+w:'Exodus 1:8–10 — opening of Exodus',
+ans:`Exodus 1, the new Pharaoh to his people, launching the oppression of the Israelites (forced labor, then killing Hebrew baby boys). "Did not know Joseph" marks the forgetting of the past and the hinge from Genesis to Exodus: the family that Joseph saved becomes a feared, enslaved people. Pharaoh's reasoning is pure political fear of a growing population, which echoes Thucydides' "growth of Athenian power and the fear this caused in Sparta." It begins Exodus' arc from alienation (slavery, God seemingly absent) to intimacy (God's glory filling the tabernacle).`,
+tip:'"new king... did not know Joseph".'},
+{a:'bible',s:'predicted',q:`God said to Moses, “I am who I am.” He said further, “Thus you shall say to the Israelites, ‘I am has sent me to you.’”`,
+w:'Exodus 3:14 — the burning bush',
+ans:`Exodus 3, God speaking to Moses from the burning bush at Horeb/Sinai, after Moses asks what name to give the Israelites. God reveals a name that is also a refusal to be pinned down ("I will be what I will be"), a God who acts in history rather than appearing in nature. The scene begins Moses' reluctant leadership: he objects again and again ("who am I?", "slow of speech," "send someone else"). Link: the Bible's God vs. both mythological gods and the philosophers' unmoved, abstract god (Hayes lecture); later Maimonides reads such names philosophically.`,
+tip:'"I am who I am", burning bush, Moses asks God\'s name.'},
+{a:'bible',s:'predicted',q:`But Moses said to the Lord, “O my Lord, I have never been eloquent... I am slow of speech and slow of tongue.” ... But he said, “O my Lord, please send someone else.”`,
+w:'Exodus 4:10–13 — Moses resists his call',
+ans:`Exodus 4, Moses objecting to God's commission to free Israel from Pharaoh; God angrily assigns Aaron as his spokesman. The scene is almost comic: the Bible's greatest leader does not want the job and lacks the classical leader's eloquence. The point is that authority comes from God, not from human talent or ambition. Link: compare Plato's philosophers who must be compelled to rule (the best ruler doesn't want to rule) and contrast Caesar's driving ambition in Plutarch.`,
+tip:'"slow of speech", "send someone else", Aaron as mouthpiece.'},
+{a:'bible',s:'predicted',q:`“When you go back to Egypt, see that you perform before Pharaoh all the wonders that I have put in your power; but I will harden his heart, so that he will not let the people go.”`,
+w:'Exodus 4:21 (and repeatedly in Exodus 7–14) — hardening Pharaoh\'s heart',
+ans:`Exodus 4, the LORD instructing Moses before the plagues. The repeated "hardening of Pharaoh's heart" raises the problem of free will vs. divine control: is Pharaoh responsible if God hardens him? God does it so that his power is displayed to Egypt and Israel ("so that you may know that I am the LORD"). The plagues are a contest between the God of Israel and Pharaoh, a god-king. Link: free will and grace in Augustine; Aquinas on how all creatures are subject to eternal law.`,
+tip:'"harden his heart", "let my people go", wonders before Pharaoh.'},
+{a:'bible',s:'predicted',q:`The people complained against Moses and Aaron in the wilderness. The Israelites said to them, “If only we had died by the hand of the Lord in the land of Egypt, when we sat by the fleshpots and ate our fill of bread; for you have brought us out into this wilderness to kill this whole assembly with hunger.”`,
+w:'Exodus 16:2–3 — murmuring in the wilderness; manna',
+ans:`Exodus 16, the Israelites complaining to Moses and Aaron soon after crossing the sea; God answers with manna and quail. Freed slaves long for the security of slavery: freedom is frightening and must be learned. This is why it takes 40 years and a new generation to enter the land (Moses only sees it from Mount Nebo). Link: liberty and its difficulty (Livy's Romans who "had no experience of liberty" yet; Plato's prisoners who resist leaving the cave).`,
+tip:'"fleshpots", wanting to go back to Egypt.'},
+{a:'bible',s:'predicted',q:`See, I have set before you today life and prosperity, death and adversity... I call heaven and earth to witness against you today that I have set before you life and death, blessings and curses. Choose life so that you and your descendants may live.`,
+w:'Deuteronomy 30:15–19 — Moses\' final speech',
+ans:`Deuteronomy 30, Moses addressing Israel on the plains of Moab before they cross the Jordan without him. Israel's future in the land is made conditional on keeping the covenant: a free choice between blessing and curse, with heaven and earth as treaty witnesses. Moses also insists the commandment is "not too hard for you... not in heaven... it is in your mouth and in your heart," so obedience is possible. Link: human agency and law (Aquinas: law as a rule of reason we can follow); contrast Augustine's view that the fallen will cannot reliably choose good.`,
+tip:'"choose life", "heaven and earth to witness", blessings/curses.'},
+{a:'bible',s:'predicted',q:`Never since has there arisen a prophet in Israel like Moses, whom the Lord knew face to face. He was unequaled for all the signs and wonders that the Lord sent him to perform in the land of Egypt.`,
+w:'Deuteronomy 34:10–11 — death of Moses',
+ans:`Deuteronomy 34, the narrator's epitaph after Moses dies on Mount Nebo, having seen but not entered the promised land; Joshua succeeds him. Moses is unique as prophet, lawgiver, and leader, and yet he is not divinized: no one knows his grave. The ending is open: the promise still unfulfilled, change taking generations. Link: Maimonides treats Moses as the supreme prophet and the source of the perfect Law; Farabi's philosopher-prophet-legislator; Livy's founders (Romulus, Numa).`,
+tip:'"Never since has there arisen a prophet like Moses", "face to face".'},
+/* ============ HERODOTUS ============ */
+{a:'herod',s:'sample',q:`Themistocles spoke well, better than all the others; for all his words were a contrast of the worse and the better side in man's nature and position in the world, and he bade them ever choose the better, and wound up his oration by urging them to board their ships.`,
+w:'Herodotus, Histories VIII.83 — before Salamis',
+ans:`Herodotus Book 8, the narrator describing Themistocles' speech to the Greek fleet just before the battle of Salamis (480 BCE). Themistocles, who had already reinterpreted the "wooden wall" oracle as the navy, here throws the Greeks back on their own choice between better and worse, not on the gods. Lecturer Schillinger called him the "anti-Solon": instead of fearing jealous gods, he trusts human foresight and free deliberation, and Athens' naval democracy wins. Link: compare cunning Themistocles (Odyssean, even deceptive) with honorable Leonidas, and with Thucydides' praise of Themistocles' foresight; leadership in a democracy.`,
+tip:'Themistocles + ships + "choose the better" = Salamis, Book 8.'},
+{a:'herod',s:'sample',q:`So, as it stands now, a man who declares that the Athenians were the saviors of Greece would hit the very truth. For to whichever side they inclined, that was where the scale would come down. They chose that Greece should survive free.`,
+w:'Herodotus VII.139',
+ans:`Herodotus Book 7, the narrator's own judgment, given before Xerxes' invasion reaches Greece. Herodotus admits this view will offend many Greeks (especially Spartans) but says the Athenians' choice to abandon their city and fight at sea decided the war. The crucial point is that the cause of Greek victory is human choice by a free, self-governing democracy, not divine punishment of Xerxes' hubris. Link: freedom vs. despotism as Herodotus' central theme; Thucydides' Athenians at Sparta (Book 1) use exactly this Persian-War record to justify their empire.`,
+tip:'Narrator\'s "I" + "saviors of Greece" + "chose... free".'},
+{a:'herod',s:'review',q:`For the sun will look down upon no country that has a border with ours, but I shall make them all one country, once I have passed in my progress through all Europe. For I learn the case is so, that then there will be no city of men nor nation among mankind left that shall be able to come to battle against us.`,
+w:'Herodotus VII.8 — Xerxes to the Persian council',
+ans:`Herodotus Book 7, Xerxes addressing the Persian nobles when he announces his invasion of Greece. His dream of an empire with no borders, "as wide as Zeus's sky," is the purest expression of hubris: crossing natural limits (later he bridges and whips the Hellespont). Artabanus answers that "the god loves to thwart whatever is greater than the rest." The speech sets up the hubris-nemesis pattern and the Persian despotism vs. Greek freedom contrast. Link: imperial overreach — Athens' Sicilian Expedition in Thucydides; Caesar and Alexander in Plutarch.`,
+tip:'Persian king, "all Europe", "one country" = Xerxes.'},
+{a:'herod',s:'predicted',q:`I, Herodotus of Halicarnassus, am here setting forth my history, that time may not draw the color from what man has brought into being, nor those great and wonderful deeds, manifested by both Greeks and barbarians, fail of their report, and, together with all this, the reason why they fought one another.`,
+w:'Herodotus I.1 — the opening',
+ans:`Herodotus, opening sentence of the Histories. "History" (historia) means "inquiry"; he writes in prose with no Muses, rivaling Homer by preserving glory (kleos) for both Greeks and barbarians, and promising causes (aitia). Unlike Thucydides, he doesn't promise strict accuracy and gives multiple versions ("I must tell what is said, but I am not bound to believe it"). Link: purposes of history — Thucydides' "possession for all time," Livy's examples to imitate/avoid, Polybius' Fortune, Tacitus' "without anger or bias."`,
+tip:'"Herodotus of Halicarnassus", "color", "Greeks and barbarians".'},
+{a:'herod',s:'predicted',q:`For of those that were great in earlier times most have now become small; and those that were great in my time were small in the time before. Since, then, I know that man's good fortune never abides in the same place, I will make mention of both alike.`,
+w:'Herodotus I.5',
+ans:`Herodotus Book 1, the narrator explaining why he will treat small and great cities alike, right after dismissing the Persian and Phoenician myths of the war's origins. It states his view of history as cyclical change: fortune never stays put, so today's great Greek cities (Athens) should expect decline. This is an implicit warning to imperial Athens. Link: Polybius' anacyclosis and Fortune; Augustine's rejection of cyclical history for a linear, providential one.`,
+tip:'"great... become small", "good fortune never abides".'},
+{a:'herod',s:'predicted',q:`So, Croesus, man is entirely what befalls him... the thing that you asked me I cannot say of you yet, until I hear that you have brought your life to an end well. For he that is greatly rich is not more blessed than he that has enough for the day unless fortune so attend upon him that he ends his life well.`,
+w:'Herodotus I.32 — Solon to Croesus',
+ans:`Herodotus Book 1, the Athenian lawgiver Solon answering the Lydian king Croesus, who expected to be named the happiest of men. Solon names ordinary Tellus the Athenian (a citizen who died gloriously for his city) and insists one must "look to the end," since the god is jealous and fortune reverses. Croesus later loses his son and his empire to Cyrus, and on the pyre cries "Solon!" This sets up Herodotus' hubris-nemesis pattern and his preference for civic virtue over despotic wealth. Link: Aristotle on happiness and the city; Thucydides' Pericles on citizens' glorious deaths.`,
+tip:'Solon, Croesus, "end", "blessed", Tellus.'},
+{a:'herod',s:'predicted',q:`They shouted aloud, “Don't mention such horrors!” These are matters of settled custom, and I think Pindar is right when he says, “Custom is king of all.”`,
+w:'Herodotus III.38 — Darius\' experiment on customs',
+ans:`Herodotus Book 3, the narrator commenting on Darius' test: Greeks who burn their dead and Callatians (Indians) who eat theirs are each horrified by the other's practice. Every people thinks its own customs best, so only a madman like Cambyses (who killed the Egyptian Apis bull) mocks other peoples' sacred things. This is not simple relativism: humans live through nomos, which raises the question of which nomoi are best. Link: nomos vs. physis; Aristotle's natural standard; Aquinas on custom having the force of law (Q97).`,
+tip:'"Custom is king of all", Pindar, dead bodies burned/eaten.'},
+{a:'herod',s:'predicted',q:`How can the rule of one be a suitable thing? The monarch may do what he pleases, with none to check him afterwards. Take the best man on earth and put him into a monarchy and you put him outside of the thoughts that have been wont to guide him.`,
+w:'Herodotus III.80 — Otanes in the Constitutional Debate',
+ans:`Herodotus Book 3, Otanes speaking in the Persian "constitutional debate" after the death of the mad Cambyses and the overthrow of the false Smerdis. Otanes argues that power corrupts even the best man and proposes rule by the many ("equality before the law... in the Many lies All"); Megabyzus argues for oligarchy and Darius wins with monarchy. It's the first one/few/many debate in the course. Link: Plato's regime decline (Book 8), Aristotle's six regimes, Polybius' anacyclosis and mixed constitution.`,
+tip:'Persians debating monarchy, "best man... outside the thoughts".'},
+{a:'herod',s:'predicted',q:`For they are free—but not altogether so. They have as the despot over them Law, and they fear him much more than your men fear you.`,
+w:'Herodotus VII.104 — Demaratus to Xerxes',
+ans:`Herodotus Book 7, the exiled Spartan king Demaratus answering Xerxes, who laughs at the idea that a few free Greeks could resist his whipped multitudes. Demaratus explains that Spartans obey law (nomos) as their master, and law bids them never flee but conquer or die, which Thermopylae proves. The passage defines Greek freedom as self-imposed rule of law vs. Persian slavery to one man. Link: Aristotle "law is intellect without appetite" (III.16); Livy Book 2 "the rule of law more powerful than that of men."`,
+tip:'"despot over them Law" = Demaratus on Spartans.'},
+{a:'herod',s:'predicted',q:`When he saw all the Hellespont covered with ships and all the shores and plains of Abydos full of men, then Xerxes declared himself a happy man; but after that he burst into tears.`,
+w:'Herodotus VII.45–46 — Xerxes reviews his army at Abydos',
+ans:`Herodotus Book 7, the narrator describing Xerxes at Abydos; asked why by his uncle Artabanus, he says he weeps because in 100 years none of these men will be alive. The despot's happiness flips to grief: endless acquisition cannot fill the hole of mortality. It echoes Solon's lesson to Croesus and foreshadows the army's destruction. Link: Scipio weeping over Carthage in Polybius; Caesar weeping over Alexander in Plutarch — conquerors confronting limits.`,
+tip:'Xerxes + Hellespont + tears.'},
+{a:'herod',s:'predicted',q:`Do you see how it is always the greatest houses and the tallest trees that the god hurls his bolts upon? For the god loves to thwart whatever is greater than the rest.`,
+w:'Herodotus VII.10 — Artabanus warns Xerxes',
+ans:`Herodotus Book 7, Artabanus (Xerxes' uncle) warning him against invading Greece. It states the theology of divine jealousy (phthonos) behind the hubris-nemesis pattern. Herodotus seems to half-endorse it, but his own explanation of Salamis credits Athenian choice and Themistocles' strategy. Link: Thucydides drops the gods entirely; Augustine replaces jealous gods with providence.`,
+tip:'"god loves to thwart whatever is greater", tallest trees.'},
+{a:'herod',s:'predicted',q:`“Why, my Trachinian friend brings us good news. For if the Medes hide the sun, we shall fight them in the shade and not in the sun.”`,
+w:'Herodotus VII.226 — Dieneces at Thermopylae',
+ans:`Herodotus Book 7, the Spartan Dieneces joking at Thermopylae when told the Persian arrows will blot out the sun. The 300 Spartans under Leonidas embody martial courage and obedience to law; they die to the last man. Herodotus contrasts this noble Spartan death with the Athenian (Themistoclean) cunning that actually wins at Salamis. Link: Demaratus' "Law is their master"; Pericles' Athens vs. Sparta in Thucydides.`,
+tip:'"fight in the shade", Thermopylae.'},
+{a:'herod',s:'predicted',q:`“I must tell what is said, but I am not at all bound to believe it, and this comment of mine holds about my whole History.”`,
+w:'Herodotus VII.152',
+ans:`Herodotus Book 7, the narrator's aside while discussing whether the Argives invited the Persians. It is his statement of method: he reports what different peoples say (logoi), not only what he believes. This is why his history includes so many stories and versions, unlike Thucydides' insistence on accuracy. Link: purpose and method of history across the course.`,
+tip:'"I must tell what is said... not bound to believe it".'},
+{a:'herod',s:'predicted',q:`Candaules fell in love with his own wife; and because he was so in love, he thought he had in her far the most beautiful of women... “Gyges, I do not think that you credit me when I tell you about the beauty of my wife; for indeed men's ears are duller than their eyes.”`,
+w:'Herodotus I.8 — Candaules and Gyges',
+ans:`Herodotus Book 1, the story of the Lydian king Candaules forcing his bodyguard Gyges to see the queen naked. The queen discovers it and makes Gyges kill Candaules and take the throne; the crime is avenged five generations later in Croesus. It shows the despot's need to have his private desires seen and the violation of nomos (Lydian custom forbids being seen naked). Link: Plato's Ring of Gyges (Republic II) turns the same Gyges into a thought experiment about invisible injustice.`,
+tip:'Candaules, Gyges, wife\'s beauty, eyes vs. ears.'},
+/* ============ THUCYDIDES ============ */
+{a:'thuc',s:'review',q:`I began my history at the very outbreak of the war, in the belief that it was going to be a great war and more worth writing about than any of those which had taken place in the past.`,
+w:'Thucydides I.1 — the opening',
+ans:`Thucydides Book 1, the opening of the History of the Peloponnesian War (431–404 BCE). Thucydides writes as a contemporary participant, claiming this war is the greatest "disturbance" in Greek history, which implicitly outdoes Herodotus' Persian Wars and Homer's Troy. Compared with Herodotus, he promises a stricter, more political, human-centered account with no gods driving events. Link: purposes of history (Herodotus' preservation, Livy's moral examples, Polybius' single spectacle of Roman rise).`,
+tip:'"I began my history... great war" = Thucydides 1.1.'},
+{a:'thuc',s:'predicted',q:`It may well be that my history will seem less easy to read because of the absence in it of a romantic element. It will be enough for me, however, if these words of mine are judged useful by those who want to understand clearly the events which happened in the past and which (human nature being what it is) will, at some time or other and in much the same ways, be repeated in the future. My work is not a piece of writing designed to meet the taste of an immediate public, but was done to last for ever.`,
+w:'Thucydides I.22 — method ("possession for all time")',
+ans:`Thucydides Book 1, the method chapter. He admits he reconstructed speeches to say "what was called for" but checked deeds carefully, rejecting storytelling (a jab at Herodotus). Because "human nature" is constant, his history is a "possession for ever" that teaches future readers about politics. This explains the big paired speeches (Mytilenean Debate, Melian Dialogue). Link: Livy's examples; Polybius on learning from history; Herodotus' "I tell what is said."`,
+tip:'"absence of romance", "human nature being what it is", "last for ever".'},
+{a:'thuc',s:'predicted',q:`What made war inevitable was the growth of Athenian power and the fear which this caused in Sparta.`,
+w:'Thucydides I.23 — the "truest cause"',
+ans:`Thucydides Book 1, the narrator distinguishing the "real reason" for the war from the publicly stated grievances (Epidamnus, Corcyra, Potidaea, the Megarian decree). It's the founding statement of realism (the "Thucydides Trap"): shifts in power plus fear produce war. Yet lecturer Kaplan stressed Thucydides the humanist: honor, anger and character (Corinth's wounded pride, Pausanias' arrogance) explain why power shifted. Link: Pharaoh's fear of Israel's growth (Exodus 1); Herodotus' causes.`,
+tip:'"growth of Athenian power... fear... Sparta".'},
+{a:'thuc',s:'predicted',q:`An Athenian is always an innovator, quick to form a resolution and quick at carrying it out. You, on the other hand, are good at keeping things as they are... Athenian daring will outrun its own resources; they will take risks against their better judgement... they are by nature incapable of either living a quiet life themselves or of allowing anyone else to do so.`,
+w:'Thucydides I.70 — the Corinthians on the Athenians, at Sparta',
+ans:`Thucydides Book 1, the Corinthians speaking at the Spartan assembly (432 BCE), urging cautious Sparta to fight. They contrast restless, innovative, daring Athenians with slow, conservative Spartans. The portrait is both praise and warning: this daring builds the empire and later drives the disastrous Sicilian Expedition. Link: Herodotus' Athens at Salamis; Plato's democratic man; Polybius on regimes.`,
+tip:'Athenians "never at rest", Corinthian speech, innovator vs. Spartans keeping things as they are.'},
+{a:'thuc',s:'predicted',q:`We have done nothing extraordinary, nothing contrary to human nature in accepting an empire when it was offered to us and then in refusing to give it up. Three very powerful motives prevent us from doing so — security, honour, and self-interest. And we were not the first to act in this way. Far from it. It has always been a rule that the weak should be subject to the strong.`,
+w:'Thucydides I.75–76 — Athenian envoys at Sparta',
+ans:`Thucydides Book 1, Athenian envoys who happen to be in Sparta answering the Corinthians. They justify the empire by their Persian War service (Salamis) and by the universal motives of security (fear), honour and self-interest: "the weak should be subject to the strong" is always the rule. It's an early version of the realism that culminates in the Melian Dialogue. Link: Thrasymachus in Republic I; Augustine's libido dominandi.`,
+tip:'Athenians justifying empire: "security, honour, and self-interest".'},
+{a:'thuc',s:'predicted',q:`Our constitution is called a democracy because power is in the hands not of a minority but of the whole people. When it is a question of settling private disputes, everyone is equal before the law; when it is a question of putting one person before another in positions of public responsibility, what counts is not membership of a particular class, but the actual ability which the man possesses.`,
+w:'Thucydides II.37 — Pericles\' Funeral Oration',
+ans:`Thucydides Book 2, Pericles' funeral oration for the first Athenian war dead (431/0 BCE). It's an idealized self-portrait of democratic Athens: equality before the law, merit, freedom in private life, respect for unwritten laws, and Athens as "an education to Greece." Thucydides immediately follows it with the plague, which shows how fragile these ideals are. Link: Otanes in Herodotus' debate; Aristotle's democracy and polity; Plato's critique of democracy (Book 8).`,
+tip:'"Our constitution is called a democracy", funeral oration.'},
+{a:'thuc',s:'predicted',q:`Our love of what is beautiful does not lead to extravagance; our love of the things of the mind does not make us soft... Taking everything together then, I declare that our city is an education to Greece.`,
+w:'Thucydides II.40–41 — Funeral Oration',
+ans:`Thucydides Book 2, Pericles praising Athenian character: refined but not soft, deliberating before acting ("we do not think there is an incompatibility between words and deeds"), generous, the "school of Hellas." He turns Athens into an object of love ("fall in love with her"). The idealism contrasts with the plague and the Melian Dialogue later. Link: Plato on education by the city; Livy on Roman character; Tacitus' corrupt Rome.`,
+tip:'"education to Greece" / "school of Hellas".'},
+{a:'thuc',s:'predicted',q:`Perhaps I should say a word or two on the duties of women to those among you who are now widowed... Your great glory is not to be inferior to what God has made you, and the greatest glory of a woman is to be least talked about by men, whether they are praising you or criticizing you.`,
+w:'Thucydides II.45 — end of the Funeral Oration',
+ans:`Thucydides Book 2, Pericles' brief address to war widows at the end of his oration. It confines women to silence and the private sphere in the most idealized vision of the democratic city. The professor flagged it in office hours: compare women's prominent political roles in Livy (Sabines, Lucretia, Tullia), Herodotus' Artemisia, Plutarch's Porcia, and Tacitus' Agrippina (as a sign of corruption), and Plato's female guardians.`,
+tip:'Widows, "least talked about by men".'},
+{a:'thuc',s:'predicted',q:`Athens owed to the plague the beginnings of a state of unprecedented lawlessness... As for what is called honour, no one showed himself willing to abide by its laws, so doubtful was it whether one would survive to enjoy the name for it... No fear of god or law of man had a restraining influence.`,
+w:'Thucydides II.53 — the plague at Athens',
+ans:`Thucydides Book 2, the narrator (who caught the plague himself) describing its moral effects in 430 BCE, right after Pericles' funeral oration. When death seems certain, people abandon honor, religion and law for immediate pleasure; nomos collapses. The placement exposes the fragility of Periclean ideals. Link: Corcyra's civil war (III.82); Livy's sack of Rome by the Gauls; Augustine on human nature without grace.`,
+tip:'Plague, lawlessness, no fear of god or law.'},
+{a:'thuc',s:'predicted',q:`So, in what was nominally a democracy, power was really in the hands of the first citizen. But his successors, who were more on a level with each other and each of whom aimed at occupying the first place, adopted methods of demagogy which resulted in their losing control over the actual conduct of affairs.`,
+w:'Thucydides II.65 — judgment on Pericles',
+ans:`Thucydides Book 2, the narrator's assessment after Pericles' death (429 BCE). Pericles could restrain the people because of his intelligence and incorruptibility; his successors (Cleon, Alcibiades) competed for popularity, abandoned his defensive strategy, and launched Sicily. It shows that democracy depended on one excellent man. Link: Herodotus' Darius on the best man; Polybius' cycle (demagogues ruin democracy); Plutarch's Caesar as "first citizen."`,
+tip:'"nominally a democracy... first citizen".'},
+{a:'thuc',s:'predicted',q:`Personally I have had occasion often enough already to observe that a democracy is incapable of governing others... your empire is a dictatorship exercised over subjects who do not like it and who are always plotting against you.`,
+w:'Thucydides III.37 — Cleon in the Mytilenean Debate',
+ans:`Thucydides Book 3, Cleon arguing in the Athenian assembly (427 BCE) against reversing the decree to kill all the men of rebellious Mytilene. He attacks the assembly's love of clever speeches and its pity, and says an empire is a tyranny that must rule by fear. Diodotus answers that Athens should decide on interest, not justice, and that mass executions make future rebels fight to the death; the second ship arrives just in time. Link: Melian Dialogue; Thrasymachus; Augustine on empire as robbery.`,
+tip:'Cleon, "democracy incapable of governing others", Mytilene.'},
+{a:'thuc',s:'predicted',q:`This is not a law court, where we have to consider what is fit and just; it is a political assembly, and the point is how Mytilene can be most useful to Athens.`,
+w:'Thucydides III.44 — Diodotus in the Mytilenean Debate',
+ans:`Thucydides Book 3, Diodotus replying to Cleon. He wins mercy for Mytilene not by appealing to justice but to interest: punishment doesn't deter people driven by hope and desire, and killing everyone pushes future rebels to resist to the end. A humane outcome reached through realist argument. Link: Aquinas on human law not repressing all vices; Aristotle on prudence.`,
+tip:'"not a law court... political assembly".'},
+{a:'thuc',s:'predicted',q:`To fit in with the change of events, words, too, had to change their usual meanings. What used to be described as a thoughtless act of aggression was now regarded as the courage one would expect to find in a party member... Family relations were a weaker tie than party membership... war is a stern teacher.`,
+w:'Thucydides III.82 — civil war (stasis) at Corcyra',
+ans:`Thucydides Book 3, the narrator's analysis of the civil war at Corcyra (427 BCE) between democrats (backed by Athens) and oligarchs (backed by Sparta). In peace people act well, but "war is a stern teacher" that drags minds down to their circumstances; language itself collapses. It's his darkest statement on human nature ("as happens and always will happen while human nature is what it is"). Link: Aristotle on faction (Book 5); Livy's Struggle of the Orders managed by concord; Plato's degeneration of regimes.`,
+tip:'Words changing meanings, party ties, "war is a stern teacher".'},
+{a:'thuc',s:'predicted',q:`You know as well as we do that, when these matters are discussed by practical people, the standard of justice depends on the equality of power to compel and that in fact the strong do what they have the power to do and the weak accept what they have to accept.`,
+w:'Thucydides V.89 — the Melian Dialogue',
+ans:`Thucydides Book 5, the Athenian envoys to the oligarchs of Melos (416 BCE), a neutral Spartan colony. The Athenians refuse talk of justice and offer only submission or destruction; the Melians trust in hope, the gods and Sparta, refuse, and are destroyed (men killed, women and children enslaved). It's the purest realism in the course, placed right before the Sicilian disaster, where Athenians become the hopeful Melians. Link: Thrasymachus' "justice is the advantage of the stronger"; Augustine IV.4's "kingdoms without justice are robber bands."`,
+tip:'"the strong do what they have the power to do".'},
+{a:'thuc',s:'predicted',q:`Our opinion of the gods and our knowledge of men lead us to conclude that it is a general and necessary law of nature to rule whatever one can. This is not a law that we made ourselves, nor were we the first to act upon it when it was made.`,
+w:'Thucydides V.105 — Melian Dialogue',
+ans:`Thucydides Book 5, the Athenians answering the Melians' hope that the gods will protect the just. They claim domination is a law of nature that even the gods follow, so the gods will not save Melos. It's the inverse of Aquinas' natural law (law as reason for the common good) and of Augustine's view that domination (libido dominandi) is sin. Link: Callicles/Thrasymachus; Tacitus' Calgacus on Roman empire.`,
+tip:'Domination as "law of nature", gods and men.'},
+{a:'thuc',s:'predicted',q:`In fact you now hold your empire down by force: it may have been wrong to take it; it is certainly dangerous to let it go.`,
+w:'Thucydides II.63 — Pericles\' last speech',
+ans:`Thucydides Book 2, Pericles defending his war policy to Athenians angry after the plague and the Spartan invasions. He admits the empire is like a tyranny that cannot safely be given up, and warns against the "politically apathetic." Even idealistic Pericles shares the realist logic later voiced by Cleon and the Athenians at Melos. Link: Augustine's empires as robber bands; Thrasymachus.`,
+tip:'Empire held "by force", "dangerous to let it go".'},
+{a:'thuc',s:'predicted',q:`“Athenians, since Nicias has made this attack on me, I must begin by saying that I have a better right than others to hold the command... the Hellenes... came to consider [our city] even greater than it really is, because of the splendid show I made as its representative at the Olympic games, when I entered seven chariots for the chariot race.”`,
+w:'Thucydides VI.16 — Alcibiades\' speech for the Sicilian Expedition',
+ans:`Thucydides Book 6, Alcibiades answering Nicias, who urged Athens not to invade Sicily (415 BCE). Alcibiades turns his private extravagance into a claim to public honor and argues that an empire must keep expanding or decline. Thucydides says Alcibiades' private ambitions and lifestyle made the people distrust him, which ultimately ruined Athens. Link: Plutarch's Caesar (private ambition and public power); Pericles' successors (II.65); Xerxes' council in Herodotus.`,
+tip:'Alcibiades, chariots, Olympic games, Nicias.'},
+{a:'thuc',s:'predicted',q:`They were utterly and entirely defeated; their sufferings were on an enormous scale; their losses were, as they say, total; army, navy, everything was destroyed, and, out of many, only few returned.`,
+w:'Thucydides VII.87 — end of the Sicilian Expedition',
+ans:`Thucydides Book 7, the narrator's verdict on the Athenian defeat at Syracuse (413 BCE), where survivors died in the quarries. The expedition, urged by Alcibiades against Nicias' caution, is Athens' hubris, a near-tragic reversal of Salamis and of the Melian Dialogue. Yet Athens held out eight more years; Thucydides blames internal strife. Link: Xerxes' invasion in Herodotus; Livy's Gallic sack; imperial overreach generally.`,
+tip:'Sicily, "out of many, only few returned".'},
+/* ============ PLATO ============ */
+{a:'plato',s:'sample',q:`“Right then,” I said. “Let's construct a hypothetical city, from the beginning. It is the product, apparently, of our needs.”`,
+w:'Plato, Republic II 369c — Socrates begins the "city in speech"',
+ans:`Plato's Republic Book 2, Socrates speaking to Glaucon and Adeimantus, who demanded he prove justice is good in itself (Ring of Gyges). Since justice is hard to see in one soul, Socrates proposes looking at it "in larger letters" in a city, the city-soul analogy that structures the whole dialogue. The city arises from need, since no one is self-sufficient, and leads to the principle of specialization (one person, one job), which later becomes the definition of justice (Book 4). Glaucon calls the first simple city a "city of pigs," which forces the luxurious city, war, and the guardians. Link: Aristotle I.2, where the city arises for life but exists for the good life and is "prior" to the individual.`,
+tip:'"construct a city", "our needs" = Republic II.'},
+{a:'plato',s:'review',q:`“The heaviest penalty for declining to rule is to be ruled by someone inferior to yourself. That's the fear, I think, that makes decent people rule when they do rule.”`,
+w:'Republic I 347c — Socrates to Glaucon, against Thrasymachus',
+ans:`Plato's Republic Book 1, Socrates answering Thrasymachus' claim that "justice is the advantage of the stronger." Socrates argues that every true art (like medicine) serves its object, so true ruling serves the ruled, which is why good people must be paid to rule and only rule to avoid being ruled by the worse. It foreshadows the philosopher-kings, who must be compelled to go back down into the cave (520). Link: Moses' reluctance (Exodus 4); Augustine's Christian rulers who rule out of duty not libido dominandi (XIX.14); contrast Caesar's ambition in Plutarch.`,
+tip:'"penalty for declining to rule", "ruled by someone inferior".'},
+{a:'plato',s:'review',q:`“I declare that justice is nothing other than what is good for the stronger.”`,
+w:'Republic I 338c — Thrasymachus',
+ans:`Plato's Republic Book 1, the sophist Thrasymachus bursting into the discussion after Cephalus and Polemarchus fail to define justice. Every regime makes laws for its own advantage and calls obeying them "justice," so justice serves the powerful; the perfectly unjust tyrant is happiest. The rest of the Republic answers him by showing that justice is the health of the soul. Link: Athenians at Melos ("the strong do what they can"); Augustine's robber-band kingdoms; Aquinas' rule that law must serve the common good, not the ruler.`,
+tip:'Thrasymachus, "good for the stronger".'},
+{a:'plato',s:'predicted',q:`If there were two such rings, one worn by a just and the other by an unjust person, no one, it seems, would be so incorruptible that he would stay on the path of justice... when he could take whatever he wanted from the marketplace with impunity.`,
+w:'Republic II 359–360 — Glaucon\'s Ring of Gyges',
+ans:`Plato's Republic Book 2, Glaucon restating Thrasymachus' case more strongly: justice is a social contract among the weak, and anyone with a ring of invisibility (like Gyges the Lydian shepherd) would act unjustly. He challenges Socrates to show justice is good in itself, even for someone who seems unjust and suffers for it. The challenge launches the city-soul analogy. Link: Herodotus' Candaules and Gyges (I.8), where the same Gyges becomes king by being seen; Thucydides' plague, where people act unjustly when no one will punish them.`,
+tip:'Ring, invisibility, Gyges.'},
+{a:'plato',s:'predicted',q:`“All of you in the city are certainly brothers, we will tell them in our story, but the god who made you mixed some gold into those who are adequate to rule... silver in those who are auxiliaries, and iron and bronze in the farmers and other craftsmen.”`,
+w:'Republic III 414–415 — the "noble lie" (myth of the metals)',
+ans:`Plato's Republic Book 3, Socrates proposing a "noble falsehood" to be told to all citizens, even the rulers if possible. The myth makes the citizens brothers born from the earth (unity, patriotism) while justifying the class hierarchy as natural (the metals). It shows Plato thinks a just city needs founding myths for those who can't grasp the truth philosophically. Link: Numa inventing religion in Livy; Farabi's religion as "imitation" of philosophy; Maimonides' "necessary beliefs" for political welfare.`,
+tip:'Metals in souls, "story", brothers from the earth.'},
+{a:'plato',s:'predicted',q:`“Justice is doing one's own work and not meddling with what isn't one's own.”`,
+w:'Republic IV 433 — definition of justice in the city',
+ans:`Plato's Republic Book 4, Socrates defining justice after finding wisdom (rulers), courage (auxiliaries), and moderation (agreement over who rules) in the city. Justice is each class doing its own job, which in the soul means reason ruling, spirit helping, and appetite obeying. It answers Thrasymachus by making justice internal harmony rather than an external rule. Link: Menenius Agrippa's belly fable in Livy II.32; Aristotle's critique that Plato makes the city too unified (Book 2); Augustine's "tranquility of order" (XIX.13).`,
+tip:'"doing one\'s own work", not meddling.'},
+{a:'plato',s:'predicted',q:`“Until philosophers rule as kings in cities or those who are now called kings and leading men genuinely and adequately philosophize... cities will have no rest from evils, Glaucon, nor, I think, will the human race.”`,
+w:'Republic V 473c–d — philosopher-kings ("the third wave")',
+ans:`Plato's Republic Book 5, Socrates' "biggest wave" of paradox, after female guardians and the abolition of the family. The best city is possible only if political power and philosophy coincide in the same people, since only philosophers know the Good. This leads to the cave, the divided line, and the guardians' long education. Link: Farabi's "philosopher, supreme ruler, prince, legislator and imam are a single idea"; Seneca's failure to tame Nero in Tacitus; Aristotle's preference for the rule of law.`,
+tip:'"philosophers rule as kings".'},
+{a:'plato',s:'predicted',q:`“Imagine human beings living in an underground, cavelike dwelling... They're like us. Do you suppose, first of all, that these prisoners see anything of themselves and one another besides the shadows that the fire casts on the wall?”`,
+w:'Republic VII 514–515 — the Allegory of the Cave',
+ans:`Plato's Republic Book 7, Socrates' image of "our nature in its education and lack of education." Prisoners mistake shadows for reality; the freed one climbs painfully to the sun (the Good) and, returning, is mocked and might be killed (an allusion to Socrates' execution). The lecturer called the cave the center of the Republic: education is a "turning around" of the soul. Link: Farabi and Maimonides on the few who reach truth and the many who need images; Maimonides' palace parable (III.51).`,
+tip:'Cave, prisoners, shadows, fire.'},
+{a:'plato',s:'predicted',q:`“Then our job as founders is to compel the best natures to reach the study we said is the most important... But once they've reached it and looked sufficiently, we mustn't allow them to do what they're allowed to do today... to stay there and refuse to go down again to the prisoners.”`,
+w:'Republic VII 519–520 — the philosopher must go back down',
+ans:`Plato's Republic Book 7, Socrates to Glaucon, who objects that forcing philosophers to rule wrongs them. Socrates says the law aims at the happiness of the whole city, not one class, and the philosophers owe the city for their education. The passage poses the course's big tension between the contemplative and political lives. Link: Aristotle VII on the best way of life; Maimonides on the prophet who must legislate; Seneca in Tacitus; Augustine XIX.19 on leisure vs. action.`,
+tip:'"compel", "go down again", happiness of the whole city.'},
+{a:'plato',s:'review',q:`“The first would be that which is ambitious and a lover of victory and honor, like the Spartan; next, oligarchic; next, democratic; and the tyrannical last.”`,
+w:'Republic VIII 545a — the decline of regimes',
+ans:`Plato's Republic Book 8, Socrates listing the four defective regimes into which the ideal city decays: timocracy (honor-loving, Spartan), oligarchy (money), democracy (freedom), tyranny (appetite gone mad). Each regime matches a type of soul. Decline begins with a mistake in the marriage numbers, so even the best city falls; history is cyclical and degenerative. Link: Polybius' anacyclosis; Herodotus' constitutional debate; Aristotle's six regimes and his account of faction (Book 5).`,
+tip:'List of regimes in order of decline = Book 8.'},
+{a:'plato',s:'predicted',q:`“It's probably the most beautiful of the constitutions. Like a coat embroidered with every kind of ornament, this city, embroidered with every kind of character type, would seem to be the most beautiful.”`,
+w:'Republic VIII 557c — democracy',
+ans:`Plato's Republic Book 8, Socrates describing democracy, where everyone has freedom to live as they like. Its variety is attractive but has no ordering principle: the democratic man treats all desires as equal. Too much freedom eventually produces tyranny ("extreme freedom leads to extreme slavery," 564). Link: Farabi's democratic city, "like an embroidered garment," which also contains the most good and the most evil; Thucydides' Pericles' praise of freedom.`,
+tip:'Democracy as an "embroidered coat".'},
+{a:'plato',s:'predicted',q:`“Then it's likely that tyranny evolves from no other constitution than democracy—the greatest and most savage slavery out of the utmost freedom.”`,
+w:'Republic VIII 564a',
+ans:`Plato's Republic Book 8, Socrates on how democracy turns into tyranny: the people raise up a champion against the rich who, having tasted blood, becomes a "wolf." Excess in any direction produces its opposite. This is the bottom of Plato's regime cycle. Link: Polybius' mob-rule ending in a despot; Tacitus' Augustus taking power after civil war; Livy's fear of kings (Spurius Maelius, Manlius).`,
+tip:'"utmost freedom" → "savage slavery".'},
+/* ============ ARISTOTLE ============ */
+{a:'arist',s:'sample',q:`One who asks law to rule, therefore, seems to be asking god and intellect alone to rule, while one who asks man adds the beast. Desire is a thing of this sort; and spiritedness perverts rulers and the best men. Hence law is intellect without appetite.`,
+w:'Aristotle, Politics III.16 — rule of law vs. rule of the best man',
+ans:`Aristotle's Politics Book 3, discussing "absolute kingship," whether it is better to be ruled by the best man or the best laws. Because every human ruler has desire and spiritedness (anger, ambition), law, which is reason without passion, should rule, with human beings as its "guardians." Yet earlier Aristotle admits law is general and can't cover every case, so a godlike man would be outside the law. Link: Herodotus' Demaratus ("Law is their master"); Plato's philosopher-king; Aquinas' definition of law as an ordinance of reason.`,
+tip:'"intellect without appetite", "adds the beast".'},
+{a:'arist',s:'sample',q:`…the citizens should not live a worker's or a merchant's way of life, for this sort of way of life is ignoble and contrary to virtue. Nor, indeed, should those who are going to be citizens in such a regime be farmers; for there is a need for leisure both with a view to the creation of virtue and with a view to political activities.`,
+w:'Politics VII.9 — citizens of the best regime',
+ans:`Aristotle's Politics Book 7, describing the "regime of our prayers," the best city. Citizenship requires leisure for virtue and politics, so workers, merchants and farmers (often slaves or non-citizens) are excluded. It shows that Aristotle's political community is aristocratic and that virtue depends on material conditions. Link: Plato's class division; Aristotle's slaves by nature (Book 1); contrast the plebeians winning offices in Livy; Augustine, for whom all citizens of the heavenly city are equal.`,
+tip:'Leisure, no workers/farmers as citizens = VII.9.'},
+{a:'arist',s:'review',q:`The city is thus prior by nature to the household and to each of us. For the whole must of necessity be prior to the part; for if the whole body is destroyed there will not be a foot or a hand.`,
+w:'Politics I.2',
+ans:`Aristotle's Politics Book 1, right after he shows the city grows naturally from household to village. The city is "prior" not in time but in nature: a person only fulfills their nature as part of it, the way a hand only is a hand as part of a body. Hence "man is by nature a political animal," and one who lives outside the city is "a beast or a god." Link: Menenius Agrippa's belly fable (Livy II.32); Plato's city-soul; Augustine for whom the true city is not earthly.`,
+tip:'"whole prior to the part", hand/foot.'},
+{a:'arist',s:'predicted',q:`The partnership arising from several villages that is complete is the city. It reaches a level of full self-sufficiency, so to speak; and while coming into being for the sake of living, it exists for the sake of living well.`,
+w:'Politics I.2',
+ans:`Aristotle's Politics Book 1, defining the city as the natural end of human association. It arises to meet needs (like Plato's city of needs) but exists for the "good life" of virtue. "Man is by nature a political animal" because he has speech (logos) to discuss the just and the unjust. Link: Plato II; Aquinas' common good; Augustine, for whom the earthly city only offers a limited earthly peace.`,
+tip:'"living" vs. "living well".'},
+{a:'arist',s:'predicted',q:`That man is much more a political animal than any kind of bee or any herd animal is clear. For, as we assert, nature does nothing in vain; and man alone among the animals has speech... One who is incapable of participating or who is in need of nothing through being self-sufficient is no part of a city, and so is either a beast or a god.`,
+w:'Politics I.2',
+ans:`Aristotle's Politics Book 1. Speech (logos) lets humans share perceptions of good and bad, just and unjust, which is what makes a household and a city. Outside the city, a human is subhuman or superhuman. Link: Herodotus' and Thucydides' collapse of nomos; Aquinas' natural inclination to live in society (Q94).`,
+tip:'Political animal, speech, "beast or a god".'},
+{a:'arist',s:'predicted',q:`It is evident, then, that some are free persons and others slaves by nature, and that for these slavery is both advantageous and just.`,
+w:'Politics I.5',
+ans:`Aristotle's Politics Book 1, concluding his defense of "natural slavery": some people lack the deliberative capacity to rule themselves, so being ruled benefits them. He admits that much actual slavery (by conquest) is merely conventional and unjust. It shows how Aristotle naturalizes hierarchy (master/slave, husband/wife, father/child), and the lecture stressed political rule over equals differs from mastery. Link: Joseph enslaving Egypt; Augustine XIX.15: slavery is not natural but the result of sin.`,
+tip:'"slaves by nature", advantageous and just.'},
+{a:'arist',s:'predicted',q:`It is not the same thing to be a good man and a good citizen of any city whatever... the virtue of the excellent citizen must be relative to the regime.`,
+w:'Politics III.4',
+ans:`Aristotle's Politics Book 3, asking whether the virtue of the good man and the good citizen are the same. A good citizen is good relative to his regime (a good Persian subject, a good democrat), while the good man has virtue simply; only in the best regime, and in the ruler, do they coincide. Link: Aquinas Q92: law makes people good "absolutely" or only "relative to the regime"; Augustine on Roman virtues as splendid vices.`,
+tip:'Good man vs. good citizen.'},
+{a:'arist',s:'predicted',q:`For the many, of whom none is individually an excellent man, nevertheless can when joined together be better than those [few best]—not as individuals but all together—just as dinners contributed by many are better than those equipped from a single expenditure.`,
+w:'Politics III.11 — the "wisdom of the multitude" (potluck)',
+ans:`Aristotle's Politics Book 3, considering whether the many or the few best should be sovereign. Collectively the many may judge better than one expert, like a potluck meal, so they should share in deliberating and judging even if not in high office. It's a qualified defense of democratic participation that underlies his "polity." Link: Otanes "in the Many lies All" (Herodotus III.80); Pericles; Plato's distrust of the many.`,
+tip:'"dinners contributed by many".'},
+{a:'arist',s:'predicted',q:`It is evident that those regimes which look to the common advantage are correct regimes according to what is unqualifiedly just, while those which look only to the advantage of the rulers are errant and are deviations.`,
+w:'Politics III.6–7 — the six regimes',
+ans:`Aristotle's Politics Book 3, building his classification of regimes: rule by one, few, or many, each either correct (kingship, aristocracy, polity) or deviant (tyranny, oligarchy, democracy) depending on whether it serves the common good. The test is the purpose of rule, not the number of rulers. Link: Polybius' six regimes and cycle; Aquinas' law aimed at the common good; Thrasymachus.`,
+tip:'Common advantage vs. rulers\' advantage = correct vs. deviant.'},
+{a:'arist',s:'predicted',q:`In every city there are three parts of the city: the very well off, the very poor, and third, those in the middle between these... It is evident that the best political partnership is that which depends on the middling sort.`,
+w:'Politics IV.11 — the middle class',
+ans:`Aristotle's Politics Book 4, on the best regime "for most cities." The rich become arrogant and the poor become malicious, but the middle class is moderate and doesn't covet or provoke, so a large middle class makes a stable polity (a mix of oligarchy and democracy). Link: Livy's Struggle of the Orders; Polybius' mixed constitution; Plato's class divisions.`,
+tip:'Middle class, "middling sort".'},
+{a:'arist',s:'predicted',q:`Everywhere it is because of inequality that there is factional conflict... democracy arose from those who are equal in any respect whatsoever thinking they are equal simply; oligarchy from those who are unequal in some respect supposing they are unequal generally.`,
+w:'Politics V.1 — causes of faction (stasis)',
+ans:`Aristotle's Politics Book 5, explaining why regimes change. Democrats and oligarchs each hold a partial idea of justice (equality in freedom vs. inequality in wealth), and conflict comes when people feel they don't get what they deserve. Link: Corcyra's stasis in Thucydides III.82; Livy's patricians vs. plebeians; Plato's decline of regimes.`,
+tip:'Faction from inequality; partial justice.'},
+/* ============ POLYBIUS ============ */
+{a:'polyb',s:'sample',q:`Now my history possesses a certain distinctive quality which is related to the extraordinary spirit of the times in which we live, and it is this. Just as Fortune has steered almost all the affairs of the world in one direction and forced them to converge upon one and the same goal, so it is the task of the historian to present to his readers under one synoptical view the process by which she has accomplished this general design.`,
+w:'Polybius, Histories I.4',
+ans:`Polybius' Histories Book 1, the author's preface explaining why he writes a "universal history" of how Rome conquered almost the whole inhabited world in under 53 years (220–167 BCE). Fortune (Tyche) has made world history into one story, so the historian must present it "synoptically," as a whole, not as separate wars. He sees Rome's rise as something to understand, with its constitution as the key cause (Book 6). Link: Herodotus' and Thucydides' prefaces; Augustine's providence replacing Fortune; Livy's moral preface.`,
+tip:'"Fortune", "synoptical view" = Polybius I.4.'},
+{a:'polyb',s:'sample',q:`Such is the cycle of political revolution, the law of nature according to which constitutions change, are transformed, and finally revert to their original form.`,
+w:'Polybius VI.9 — anacyclosis',
+ans:`Polybius' Histories Book 6, ending his account of the natural cycle of regimes: monarchy → kingship → tyranny → aristocracy → oligarchy → democracy → mob-rule → back to a despot. Each simple regime decays because power corrupts the next generation, which has forgotten the earlier evils. Knowing the cycle lets one predict a state's future, and only a mixed constitution (like Lycurgus' Sparta or Rome) can slow it. Link: Plato Book 8; Aristotle's six regimes; Herodotus' debate; Tacitus IV.33 ("a mixture... easier to applaud than to achieve").`,
+tip:'"cycle of political revolution", "law of nature".'},
+{a:'polyb',s:'review',q:`If we were to fix our eyes only upon the power of the consuls, the constitution might give the impression of being completely monarchical and royal; if we confined our attention to the Senate it would seem to be aristocratic; and if we looked at the power of the people it would appear to be a clear example of a democracy.`,
+w:'Polybius VI.11 — the Roman mixed constitution',
+ans:`Polybius' Histories Book 6, introducing his description of the Roman constitution at its prime (around the Second Punic War). Rome mixes the three good regimes (consuls = monarchy, Senate = aristocracy, people = democracy), so even Romans can't say which it is. Each part checks the others (VI.18), keeping the state in equilibrium and resisting the cycle. Link: Aristotle's polity; Livy's narrative of how these institutions emerged through conflict; Tacitus' skepticism about mixed constitutions.`,
+tip:'Consuls/Senate/people looked at separately.'},
+{a:'polyb',s:'predicted',q:`Lycurgus through his powers of reasoning could foresee the direction in which events naturally move... The Romans, on the other hand, although they have arrived at the same result as regards their form of government, did not do so by means of abstract reasoning, but rather through the lessons learned from many struggles and difficulties.`,
+w:'Polybius VI.10',
+ans:`Polybius' Histories Book 6, contrasting the Spartan lawgiver Lycurgus, who designed a mixed constitution by reason, with Rome, which reached the "best of all existing constitutions" by trial and error. It's a key comparison of founding by one wise legislator vs. growth over time. Link: Livy's many founders (Romulus, Numa, Brutus, the tribunes); Plato's philosopher-founder; Farabi's legislator.`,
+tip:'Lycurgus by reason vs. Romans by experience.'},
+{a:'polyb',s:'predicted',q:`The designs of any one can be blocked or impeded by the rest, with the result that none will unduly dominate the others or treat them with contempt. Thus the whole situation remains in equilibrium since any aggressive impulse is checked.`,
+w:'Polybius VI.18 — checks and balances',
+ans:`Polybius' Histories Book 6, after showing how consuls, Senate and people depend on each other. The mutual checks keep the Roman state stable and make it strong in emergencies. It's the classical source of "checks and balances." Link: Aristotle's mixed regime; Livy's tribunes vs. consuls; Tacitus' empire, where all powers collapse into one man.`,
+tip:'"equilibrium", "checked".'},
+/* ============ LIVY ============ */
+{a:'livy',s:'sample',q:`One and the same moment saw the consuls inciting the senate against the tribune and the tribune inciting the people against the consuls... Rome had a greater war on its hands at home than abroad.`,
+w:'Livy, History of Rome Book IV — the Canuleian crisis (445 BCE)',
+ans:`Livy Book 4, describing the conflict over the tribune Canuleius' bills to allow patrician-plebeian intermarriage and plebeian consuls while foreign enemies threatened Rome. It's a peak of the "Struggle of the Orders": internal discord is more dangerous than external war, but it's resolved by compromise (intermarriage passes; military tribunes with consular power instead of plebeian consuls). Livy's Rome thrives by managing conflict through concord and institutions. Link: Polybius' mixed constitution; Aristotle on faction; Thucydides' Corcyra, where conflict destroys the city.`,
+tip:'Consuls vs. tribune, "greater war at home than abroad".'},
+{a:'livy',s:'review',q:`[The patricians argued that intermarriage would mean] a promiscuous association like that of wild animals... no one would know of what blood he was, or to which order he belonged.`,
+w:'Livy Book IV — patrician response to Canuleius',
+ans:`Livy Book 4, the consuls and patricians objecting to Canuleius' law permitting intermarriage. They see mixing the orders as polluting the patricians' auspices and family lines. Canuleius replies that Rome has always grown by including outsiders (Numa was a Sabine, Servius Tullius was the son of a slave). Livy shows Rome's strength in expanding citizenship. Link: Aristotle's exclusion of workers from citizenship; Sabine women; Augustine's universal city.`,
+tip:'Intermarriage, "wild animals", patricians.'},
+{a:'livy',s:'predicted',q:`The study of history is the best medicine for a sick mind; for in history you have a record of the infinite variety of human experience plainly set out for all to see; and in that record you can find for yourself and your country both examples and warnings... we can endure neither our vices nor their remedies.`,
+w:'Livy, Preface',
+ans:`Livy's Preface to his history of Rome "from the founding of the city," written under Augustus. History offers moral examples to imitate and avoid, and charts Rome's rise through virtue and its decline through greed and luxury to the present, when "we can endure neither our vices nor their remedies" (maybe a hint about Augustus' moral reforms). Unlike Thucydides, Livy accepts legends and openly aims at moral education. Link: other prefaces; Tacitus on the decline of the Republic; Augustine's critique of Roman history.`,
+tip:'History as medicine, examples to imitate/avoid, "vices nor remedies".'},
+{a:'livy',s:'predicted',q:`[Remus leapt over the new walls] whereupon Romulus killed him in a fit of rage, adding the threat, "So perish whoever else shall overleap my battlements."`,
+w:'Livy I.7 — the founding of Rome',
+ans:`Livy Book 1, Romulus killing his twin Remus after a dispute over auspices about who would found the city. Rome is founded in fratricide and in the sacred boundary of the walls. Augustine uses this (with Cain and Abel, XV.5) to argue the earthly city is founded on the lust for domination. Link: Cain founding the first city (Augustine XV.1); Livy's founders; civil war themes in Plutarch and Tacitus.`,
+tip:'Remus, walls, "so perish whoever".'},
+{a:'livy',s:'predicted',q:`[The Sabine women] with hair streaming and garments torn... rushed between the armies, begging fathers and husbands not to stain themselves with the blood of kin: "If you are weary of these ties... turn your anger upon us."`,
+w:'Livy I.13 — the Sabine women end the war',
+ans:`Livy Book 1, the Sabine women, abducted by the Romans to provide wives, stepping between their Sabine fathers and Roman husbands in battle. They turn a crime into a union, and the two peoples merge under a joint kingship of Romulus and Titus Tatius. Women in Livy are often founders of political order (the lecture's point). Link: Augustine on the rape of the Sabines as Roman injustice; Hersilia; Lucretia; women in Thucydides (silent) vs. Livy.`,
+tip:'Women between the armies, fathers and husbands.'},
+{a:'livy',s:'predicted',q:`[Numa] decided that the first thing to do was to instill in the people fear of the gods, a powerful influence on an ignorant and uncivilized populace... he pretended that he had nightly meetings with the goddess Egeria.`,
+w:'Livy I.19 — Numa founds Roman religion',
+ans:`Livy Book 1, describing Numa, the second king, refounding the warlike Romans on law, religion and peace. Livy presents religion as a political tool that tames a fierce people, inspired by a "pretended" divine source. It's a key text for religion and politics. Link: Plato's noble lie; Farabi's religion as imitation of philosophy; Maimonides' beliefs "necessary for political welfare"; Augustine's attack on Roman gods as civil theology.`,
+tip:'Numa, fear of the gods, Egeria.'},
+{a:'livy',s:'predicted',q:`[Tullia] drove her carriage over her father's body... the vehicle, and even the driver herself, were spattered with her father's blood.`,
+w:'Livy I.48 — Tullia and Tarquin the Proud',
+ans:`Livy Book 1, Tullia, who had pushed her husband Tarquinius to murder her father, King Servius Tullius, driving over his corpse on the "Street of Crime." It begins the tyranny of Tarquin the Proud, Rome's last king, whose family's crimes (and the rape of Lucretia) cause the monarchy's fall. Tullia is the anti-Lucretia: female ambition destroying order. Link: Agrippina in Tacitus; Lady Macbeth-type figures; Herodotus' Candaules' wife.`,
+tip:'Tullia, carriage, father\'s body.'},
+{a:'livy',s:'review',q:`“...it is for you to determine what is due to him; for my own part, though I acquit myself of the sin, I do not absolve myself from punishment; not in time to come shall ever unchaste woman live through the example of Lucretia.”`,
+w:'Livy I.58 — Lucretia\'s suicide',
+ans:`Livy Book 1, Lucretia speaking to her husband Collatinus, father, and Brutus after being raped by Sextus Tarquinius. She kills herself to prove her innocence and prevent her case from becoming an excuse for unfaithful wives. Brutus swears over her body to expel the Tarquins, so her death founds the Republic (509 BCE). Link: Augustine I.19 attacks this ("there were two, and only one committed adultery") as a Roman obsession with glory over conscience; Porcia in Plutarch; Verginia in Livy III.`,
+tip:'Lucretia, "unchaste woman", example.'},
+{a:'livy',s:'predicted',q:`The new liberty of the Roman people... the authority of the laws more powerful than that of men... the origin of liberty may be dated from this, that the consuls' authority was limited to a year rather than any diminution of the royal power.`,
+w:'Livy II.1 — beginning of the Republic',
+ans:`Livy Book 2 opening, describing Rome after the expulsion of the kings: a free people governed by annual magistrates and laws "more powerful than men." Livy says the kings were needed first: a premature liberty among a rabble of refugees would have destroyed Rome. Liberty must be grown into. Link: Herodotus' Demaratus on law as master; Aristotle "law is intellect without appetite"; Israel's slow learning of freedom in the wilderness.`,
+tip:'"authority of the laws more powerful than that of men", annual consuls.'},
+{a:'livy',s:'predicted',q:`[Brutus,] his face and expression showing the father's anguish amid the stern duty of the consul... the lictors stripped his sons, flogged them and beheaded them.`,
+w:'Livy II.5 — Brutus executes his sons',
+ans:`Livy Book 2, the first consul Lucius Junius Brutus presiding over the execution of his own sons for conspiring to restore the Tarquins. Public duty and the new law of the Republic trump family. Livy presents it as admirable and terrible. Link: Plutarch's Marcus Brutus, his descendant, killing Caesar for liberty; Plato's abolition of the family for guardians; Augustine V.18, who cites it as Roman love of praise and liberty.`,
+tip:'Consul watching his sons executed.'},
+{a:'livy',s:'predicted',q:`[Menenius Agrippa told them that] the members of the body, resenting that they did all the work while the belly idly enjoyed their labors, conspired to starve it... and so the whole body wasted away.`,
+w:'Livy II.32 — the belly fable; first secession of the plebs',
+ans:`Livy Book 2, Menenius Agrippa persuading the plebeians who had seceded to the Sacred Mount to return (494 BCE). The fable compares the city to a body in which the patricians (the belly) seem idle but nourish all; parts must cooperate. The plebs return and gain the tribunes, so concord is achieved by compromise and new institutions. Link: Aristotle's whole prior to the part; Plato's one-man-one-job; Polybius' mixed constitution.`,
+tip:'Belly and limbs, Sacred Mount, plebeian secession.'},
+{a:'livy',s:'predicted',q:`“Woe to the vanquished!”`,
+w:'Livy V.48 — Brennus and the Gallic sack of Rome (390 BCE)',
+ans:`Livy Book 5, the Gallic chief Brennus throwing his sword on the scales when the Romans complain about false weights in paying ransom. Camillus, recalled from exile as dictator, arrives and says Rome is ransomed "with iron, not gold." Afterwards Camillus persuades the Romans not to move to Veii, because Rome's sacred sites and gods are tied to the place. Link: Melian Dialogue (strong vs. weak); Augustine on the sack of Rome (410 CE) and Roman gods failing.`,
+tip:'Gauls, scales, "vae victis", Camillus.'},
+/* ============ PLUTARCH ============ */
+{a:'plut',s:'sample',q:`“Before this I had believed myself inferior, but now I have found myself to be superior even to pain.” So saying, she showed him her wound and explained her test.`,
+w:'Plutarch, Life of Brutus 13 — Porcia',
+ans:`Plutarch's Brutus, Porcia (Brutus' wife and Cato's daughter) speaking after wounding her own thigh to prove she can keep the conspiracy secret. She claims a share in her husband's political life through Stoic endurance and family virtue (Cato's daughter, Brutus' wife). It shows Plutarch's interest in private character and moral virtue ("not histories, but lives"). Link: Lucretia in Livy; Pericles' silent women in Thucydides; Agrippina in Tacitus as the corrupt opposite.`,
+tip:'Wife, thigh wound, "superior even to pain".'},
+{a:'plut',s:'sample',q:`For the exploit required neither hands nor daring, but the reputation of a man like him, who by his very presence could consecrate the act, as it were, and justify it; without him they would carry out the deed with less confidence, and afterward be under greater suspicion.`,
+w:'Plutarch, Brutus 10 — why the conspirators need Brutus',
+ans:`Plutarch's Brutus, explaining why Cassius and the other conspirators would act only if Brutus led them. Brutus' reputation for virtue and his descent from the Brutus who expelled the kings could turn murder into tyrannicide. It shows how political legitimacy depends on character and reputation, not just force. Link: Livy II.5's first Brutus; Plutarch's judgment that monarchy was nevertheless needed; Tacitus' Cremutius Cordus, condemned for praising Brutus.`,
+tip:'"consecrate the act", reputation of a man like him.'},
+{a:'plut',s:'review',q:`“It would then be my duty,” Brutus replied, “not to remain silent, but to defend my country and die for her liberty.”`,
+w:'Plutarch, Brutus 10 — Brutus to Cassius',
+ans:`Plutarch's Brutus, Brutus answering Cassius' question about what he will do if the Senate is summoned to make Caesar king. Brutus defines himself by duty to the free Republic; Cassius replies that the city's notables expect it of him. Plutarch portrays Brutus as the noblest conspirator, acting from principle, unlike Cassius' personal hatred. Link: Livy's founder Brutus; Augustine's critique of Roman love of liberty and glory.`,
+tip:'"defend my country and die for her liberty".'},
+{a:'plut',s:'predicted',q:`“I would rather be first among these men than second in Rome.”`,
+w:'Plutarch, Caesar 11 — in an Alpine village',
+ans:`Plutarch's Caesar, Caesar answering friends who joked about ambition in a tiny barbarian village while crossing the Alps. In the next anecdote he weeps over a history of Alexander because he hasn't yet achieved anything comparable. These anecdotes show that Plutarch explains history through character: Caesar's love of honor (philotimia) drives the end of the Republic. Link: Augustine's libido dominandi and love of praise; Xerxes' weeping in Herodotus; Alcibiades in Thucydides.`,
+tip:'"first... than second in Rome".'},
+{a:'plut',s:'predicted',q:`“Don't you think I have reason to lament,” he replied, “that while Alexander at my age already ruled so many nations, I have not yet achieved any splendid success?”`,
+w:'Plutarch, Caesar 11 — Caesar weeping over Alexander',
+ans:`Plutarch's Caesar, Caesar weeping while reading about Alexander in Spain. Ambition measured against a model of glory is Caesar's defining trait. Plutarch writes "lives, not histories," so small anecdotes reveal character better than battles. Link: Xerxes weeping at Abydos; Scipio weeping over Carthage (Polybius); Augustine V.12 on Romans' love of glory.`,
+tip:'Alexander, weeping, Spain.'},
+{a:'plut',s:'predicted',q:`[Arriving at the Rubicon, Caesar hesitated, calculating the evils for mankind; then,] with a sort of passion, as if casting himself from calculation into the future... he uttered the phrase, “Let the die be cast,” and hastened to cross the river.`,
+w:'Plutarch, Caesar 32 — crossing the Rubicon (49 BCE)',
+ans:`Plutarch's Caesar, Caesar crossing the boundary of his province into Italy with an army, starting the civil war with Pompey. Plutarch shows a moment of deliberation overtaken by passion and daring. It's the point of no return for the Republic. Link: Xerxes crossing the Hellespont; Alcibiades and Sicily; Tacitus on Augustus ending the civil wars.`,
+tip:'Rubicon, "die be cast".'},
+{a:'plut',s:'predicted',q:`The Romans yielded to the man's good fortune and accepted the bridle; and hoping the monarchy would give them a respite from the evils of the civil wars, they appointed him dictator for life. This was an acknowledged tyranny, since to the unaccountability of one-man rule was now added the element of permanence.`,
+w:'Plutarch, Caesar 57',
+ans:`Plutarch's Caesar, after Caesar's victories in the civil war. The Romans traded liberty for peace, accepting a permanent, unaccountable ruler. Plutarch calls it tyranny but elsewhere suggests Rome's corruption made monarchy necessary ("curable only by a monarchy"). Link: Tacitus I.2 (Augustus "seduced" Rome with peace); Polybius' cycle; Herodotus' Otanes on unaccountable rule.`,
+tip:'"dictator for life", "accepted the bridle".'},
+{a:'plut',s:'predicted',q:`But since authority in Rome could no longer be exercised by many, but required a monarchy, the divine power, wishing to eliminate the only figure who stood in the way of the man who could be sole ruler, cut Brutus off from knowledge of his good fortune.`,
+w:'Plutarch, Brutus 47 — before the second battle of Philippi',
+ans:`Plutarch's Brutus, explaining why Brutus fought and lost the decisive battle at Philippi (42 BCE) without knowing his side had won a naval victory. Plutarch sees a divine plan: Rome needed monarchy, so Brutus' noble republicanism was doomed. It complicates Plutarch's praise of Brutus and links character with providence. Link: Polybius' Fortune; Augustine's providence (God gives empire to whom he wills, V.21); Tacitus on the end of the Republic.`,
+tip:'"required a monarchy", divine power, Brutus.'},
+{a:'plut',s:'predicted',q:`The phantom replied, “Your evil spirit, Brutus, and you will see me at Philippi.” Brutus answered bravely, “Then I will see you.”`,
+w:'Plutarch, Brutus 36 (also Caesar 69) — the ghost',
+ans:`Plutarch's Brutus, a phantom appearing to Brutus in his tent before he crosses to Europe. It foreshadows his defeat and suicide at Philippi, and Plutarch (a priest at Delphi) keeps such supernatural signs. In Caesar 69 Plutarch says Caesar's "great guardian genius" pursued his murderers. Link: Herodotus' dreams sent to Xerxes; providence vs. fortune.`,
+tip:'Ghost, "see me at Philippi".'},
+/* ============ TACITUS ============ */
+{a:'tac',s:'sample',q:`Repressions of genius increase its prestige. All that tyrannical conquerors and imitators of their brutalities achieve is their own disrepute and their victims' renown.`,
+w:'Tacitus, Annals IV.35 — after the trial of Cremutius Cordus (25 CE)',
+ans:`Tacitus' Annals Book 4, the narrator's comment after the historian Cremutius Cordus is prosecuted under Tiberius (by Sejanus' clients) for praising Brutus and Cassius, starves himself, and has his books burned (they survived). Tacitus mocks rulers who think they can erase memory: censorship only makes writers famous. It's also a statement about Tacitus' own work, history as a moral judgment that outlasts tyrants. Link: Herodotus' preserving glory; Thucydides' possession forever; Livy (praised by Cordus); Plutarch's noble Brutus.`,
+tip:'Censorship backfires; books burned = Cremutius Cordus.'},
+{a:'tac',s:'sample',q:`“Being forbidden to show gratitude for your services, I leave you my one remaining possession, and my best: the pattern of my life. If you remember it, your devoted friendship will be rewarded by a name for virtuous accomplishments.”`,
+w:'Tacitus, Annals XV.62 — death of Seneca (65 CE)',
+ans:`Tacitus' Annals Book 15, the Stoic philosopher Seneca, Nero's former tutor and advisor, speaking to his friends when ordered to die after the Pisonian conspiracy. He denied a will, so he bequeaths his example. Tacitus presents his death as staged and philosophical (like Socrates') yet ambiguous: Seneca's long service to Nero shows the failure of the philosopher to tame a tyrant. Link: Plato's philosopher-king; Farabi's philosopher in a non-virtuous city; Porcia/Brutus Stoicism.`,
+tip:'Seneca, "pattern of my life", will refused.'},
+{a:'tac',s:'review',q:`“Responsibility rests with emperor and senate. They have given licence to vice, and now they are actually compelling Roman noblemen of the upper class to degrade themselves as orators or singers on the stage.”`,
+w:'Tacitus, Annals XIV.20 — critics of Nero\'s Greek-style games (60 CE)',
+ans:`Tacitus' Annals Book 14, traditionalists criticizing Nero's new Neronian games. Imported Greek luxury and spectacle are said to corrupt Roman youth and dignity, with the emperor leading the decline. Tacitus usually gives both sides (supporters praise the games), but the passage reflects his theme of moral corruption under autocracy. Link: Livy's preface on decline through luxury; Plato's critique of poets; Augustine on Roman theatres and shows (Book I–II).`,
+tip:'Nero\'s games, nobles on stage.'},
+{a:'tac',s:'predicted',q:`I shall write without indignation or partisanship: in my case the customary incentives to these are lacking.`,
+w:'Tacitus, Annals I.1 — "sine ira et studio"',
+ans:`Tacitus' Annals Book 1, the preface. Earlier histories of the emperors were falsified by fear while they lived and hatred after they died, so Tacitus promises impartiality. In practice his history is deeply moral and ironic, exposing the hypocrisy of the principate. Link: Thucydides' claim of accuracy; Livy's moral aims; Herodotus' "what is said."`,
+tip:'"without indignation or partisanship".'},
+{a:'tac',s:'predicted',q:`He seduced the army with bonuses, and his cheap food policy was successful bait for civilians. Indeed, he attracted everybody's goodwill by the enjoyable gift of peace. Then he gradually pushed ahead and absorbed the functions of the senate, the officials, and even the law. Opposition did not exist.`,
+w:'Tacitus, Annals I.2 — Augustus\' rise',
+ans:`Tacitus' Annals Book 1, describing how Augustus (Octavian) gained sole power after the civil wars while keeping Republican forms. Romans traded liberty for peace and security; the elite chose "slavish obedience" because it paid. It shows Tacitus' central theme: autocracy under a republican mask and the moral corruption of the senate. Link: Plutarch's Caesar as "acknowledged tyranny"; Livy's preface; Polybius' cycle ending in a despot.`,
+tip:'Augustus, bonuses, cheap food, peace, absorbing the senate.'},
+{a:'tac',s:'predicted',q:`My themes on the other hand concern cruel orders, unremitting accusations, treacherous friendships, innocent men ruined — a conspicuously monotonous glut of downfalls and their monotonous causes.`,
+w:'Tacitus, Annals IV.32–33 — the "inglorious field"',
+ans:`Tacitus' Annals Book 4, a digression on his own history. Unlike Livy's great wars and struggles of the orders, his subject under Tiberius is narrow and gloomy, yet still useful, since under autocracy one must study the autocrat. In the same passage he says a mixed constitution "is easier to applaud than to achieve, and... cannot last long," a direct challenge to Polybius. Link: Livy's preface; Polybius VI; Thucydides' usefulness of history.`,
+tip:'"inglorious field", "monotonous" downfalls.'},
+{a:'tac',s:'predicted',q:`Then as the lieutenant was drawing his sword to finish her off, she cried out: “Strike here!”—pointing to her womb. Blow after blow fell, and she died.`,
+w:'Tacitus, Annals XIV.8 — Nero\'s murder of Agrippina (59 CE)',
+ans:`Tacitus' Annals Book 14, Agrippina (Nero's mother) killed by Nero's agents after the collapsing-boat plot failed. Pointing to her womb, she curses the body that bore Nero. The matricide marks Nero's turn into open tyranny, and Agrippina, a powerful woman who brought her son to power through crime, mirrors Livy's Tullia. Link: women and power across the course; Lucretia as the opposite model.`,
+tip:'"Strike here!", womb, mother.'},
+{a:'tac',s:'predicted',q:`To suppress this rumour, Nero fabricated scapegoats — and punished with every refinement the notoriously depraved Christians (as they were popularly called)... Despite their guilt as Christians, and the ruthless punishment it deserved, the victims were pitied. For it was felt that they were being sacrificed to one man's brutality rather than to the national interest.`,
+w:'Tacitus, Annals XV.44 — the Great Fire of Rome (64 CE)',
+ans:`Tacitus' Annals Book 15, after the Great Fire of Rome, rumored to have been started by Nero. Nero blamed the Christians and executed them horrifically as public spectacle. Tacitus despises Christianity as a "deadly superstition" yet shows Nero's cruelty turning the public toward pity. It's one of the earliest pagan references to Christ, and a link to Augustine, who writes to defend Christians after Rome falls in 410. Link: Augustine's two cities; persecution and the earthly city.`,
+tip:'Fire, Christians as scapegoats, torches.'},
+/* ============ AUGUSTINE ============ */
+{a:'aug',s:'sample',q:`Greed, for example, is not something wrong with gold, the fault is in a man who perversely loves gold and for its sake abandons justice.`,
+w:'Augustine, City of God XII.8',
+ans:`Augustine's City of God Book 12, explaining the origin of evil in the will. Evil is not a substance or a bad thing in the world (everything God made is good); it's a disordered love that prefers a lower good to a higher one. So sin is a "falling away" (defection) of the will, not something with an efficient cause. Link: Plato's tripartite soul (appetite ruling reason); Aquinas on apparent goods; Thucydides' greed and ambition (pleonexia).`,
+tip:'Greed/gold, fault in the man\'s love = Augustine XII.'},
+{a:'aug',s:'sample',q:`In this situation, many reprobates are mingled in the Church with the good.`,
+w:'Augustine, City of God XVIII.49',
+ans:`Augustine's City of God Book 18, discussing the Church on earth in this present age. The visible Church is not the same as the City of God; the two cities are mixed together and will only be separated at the Last Judgment. This prevents any identification of an earthly institution (Church or empire) with the heavenly city, and grounds Augustine's skepticism toward politics. Link: Farabi's "weeds" in the virtuous city; Maimonides' palace parable; Aquinas' human law for imperfect people.`,
+tip:'"reprobates... mingled in the Church".'},
+{a:'aug',s:'review',q:`The good will, then, is the work of God, for it was with that good will that he created him... The first evil will... was rather a falling away from the work of God to its own works than any positive work.`,
+w:'Augustine, City of God XII.9',
+ans:`Augustine's City of God Book 12, on the angels' fall. God created angels with a good will; evil began when some turned from God to themselves (pride). Evil is a deficiency, not a positive creation. It's the theological root of the two cities, founded by two loves (XIV.28). Link: Aquinas' account of law and will; Genesis' fall and the brothers' evil turned to good.`,
+tip:'Good will "work of God", evil will "falling away".'},
+{a:'aug',s:'predicted',q:`Remove justice, and what are kingdoms but gangs of criminals on a large scale? What are criminal gangs but petty kingdoms?... a captured pirate [told] Alexander the Great... ‘Because I do it with a tiny craft, I'm called a pirate: because you have a mighty navy, you're called an emperor.’`,
+w:'Augustine, City of God IV.4',
+ans:`Augustine's City of God Book 4, arguing against the pagan claim that the Roman gods gave Rome its empire. Without justice, a state differs from a gang only in size and impunity, which exposes imperial conquest (Alexander, Rome) as large-scale robbery. Justice is the test of a legitimate state, and true justice requires worship of the true God (XIX.21). Link: Thrasymachus; the Athenians at Melos; Plutarch's Caesar and the pirates; Aquinas' unjust law as "perversion of law."`,
+tip:'Pirate and Alexander, "gangs of criminals".'},
+{a:'aug',s:'predicted',q:`When such men do anything good, their sole motive is the hope of receiving glory from their fellow-men; and the Lord refers to them when he says, ‘I tell you in truth, they have received their reward in full.’`,
+w:'Augustine, City of God V.15',
+ans:`Augustine's City of God Book 5, on why God gave the Romans their empire. Their virtues (self-sacrifice, restraint of greed) were real but motivated by love of glory, so God rewarded them with earthly glory, not eternal life. In V.12–13 he says love of praise was "a vice that suppressed other vices." Christians should learn from Roman sacrifice for an earthly city how much more they owe the heavenly one. Link: Livy's Brutus, Lucretia, Regulus; Plutarch's Caesar; Aristotle's honor.`,
+tip:'Romans "received their reward", glory.'},
+{a:'aug',s:'predicted',q:`We see then that the two cities were created by two kinds of love: the earthly city was created by self-love reaching the point of contempt for God, the Heavenly City by the love of God carried as far as contempt of self.`,
+w:'Augustine, City of God XIV.28',
+ans:`Augustine's City of God Book 14, his summary definition of the two cities. Cities are defined not by territory or law but by what their members love. The earthly city seeks glory from men and is ruled by the "lust for domination," while in the heavenly city rulers and ruled serve each other in love. Link: Aristotle's city as natural partnership for the good life; Thucydides' empire; Plato's soul-city analogy (both define cities by souls).`,
+tip:'"Two cities... two kinds of love".'},
+{a:'aug',s:'predicted',q:`The peace of the whole universe is the tranquillity of order — and order is the arrangement of things equal and unequal in a pattern which assigns to each its proper position.`,
+w:'Augustine, City of God XIX.13',
+ans:`Augustine's City of God Book 19, defining peace at every level (body, soul, household, city, heavenly city). All beings, even wicked ones, seek some peace; the earthly city's peace is real but partial and unstable. The heavenly city "uses" earthly peace during its pilgrimage. Link: Plato's justice as each part doing its own job; Aquinas' eternal law ordering all things; Livy's concord.`,
+tip:'"tranquillity of order".'},
+{a:'aug',s:'predicted',q:`A people is the association of a multitude of rational beings united by a common agreement on the objects of their love... the better the objects of this agreement, the better the people; the worse the objects of this love, the worse the people.`,
+w:'Augustine, City of God XIX.24',
+ans:`Augustine's City of God Book 19. In XIX.21 he argued by Cicero's (Scipio's) definition, which requires justice, that Rome was never a true commonwealth, because there is no justice without worship of the true God. Here he offers a looser definition by shared loves, under which Rome counts as a people, though a bad one. It shows his double view: earthly states are real and useful, but only judged rightly by what they love. Link: Aristotle's city aimed at the good life; Polybius' constitution; Cicero/Scipio.`,
+tip:'People defined by "objects of their love".'},
+{a:'aug',s:'predicted',q:`‘A paradox! There were two persons involved, and only one committed adultery.’`,
+w:'Augustine, City of God I.19 — on Lucretia',
+ans:`Augustine's City of God Book 1, discussing Christian women raped during the Gothic sack of Rome (410 CE). He uses a rhetorician's line to praise Lucretia's chastity, but then argues that if she was innocent, her suicide was the murder of an innocent woman; she killed herself from Roman shame and love of praise, not conscience. Chastity is a virtue of the soul, untouched by violence to the body. Link: Livy I.58; Porcia; Roman glory culture (V.12–15).`,
+tip:'"Two persons... only one committed adultery".'},
+/* ============ AL-FARABI ============ */
+{a:'farabi',s:'sample',q:`Instruction in the theoretical sciences should be given either to the imams or princes, or else to those who should preserve the theoretical sciences… They should be made to pursue a course of study and form the habits of character from their childhood until each of them reaches maturity, in accordance with the plan described by Plato.`,
+w:'Al-Farabi, The Attainment of Happiness (around §§47–49)',
+ans:`Al-Farabi's Attainment of Happiness, on how the philosophic science is taught in a virtuous nation. Only a natural elite (future rulers and those who preserve philosophy) receive demonstrative instruction, along the program of Plato's Republic; the multitude receives persuasion and images. It shows Farabi adapting Plato's guardian education to an Islamic context ("imams"). Link: Republic VII's education of the guardians; Maimonides' perplexed elite reader vs. the multitude; Aquinas' natural law known to all.`,
+tip:'"imams or princes", "plan described by Plato".'},
+{a:'farabi',s:'review',q:`Man can reach happiness only when the Active Intellect first gives the first intelligibles, which constitute the primary knowledge. However, not every man is equipped by natural disposition to receive the first intelligibles, because individual human beings are made by nature with unequal powers and different preparations.`,
+w:'Al-Farabi, The Political Regime',
+ans:`Al-Farabi's Political Regime, explaining how humans reach happiness, which is intellectual perfection. The Active Intellect (a cosmic intellect between God and humans) supplies the first principles of knowledge, but humans differ naturally in their capacity to receive them. This grounds a natural hierarchy: a few become philosophers, the rest need guidance, persuasion and images. Link: Plato's metals and the cave; Aristotle's natural slaves; Maimonides' prophecy via the Active Intellect.`,
+tip:'Active Intellect, "first intelligibles", unequal powers.'},
+{a:'farabi',s:'predicted',q:`So let it be clear to you that the idea of the Philosopher, Supreme Ruler, Prince, Legislator, and Imam is but a single idea.`,
+w:'Al-Farabi, The Attainment of Happiness §58',
+ans:`Al-Farabi's Attainment of Happiness, concluding that the perfect philosopher must also be able to make theoretical truths real in cities through persuasion and images, which is what a ruler, legislator and imam do. It's his version of Plato's philosopher-king, fused with the Islamic figure of the prophet-lawgiver. A philosopher who can't teach others is "defective." Link: Republic V 473; Maimonides on Moses as prophet-legislator; Aquinas' divine law.`,
+tip:'"a single idea": philosopher = ruler = legislator = imam.'},
+{a:'farabi',s:'predicted',q:`If they are known by imagining them through similitudes that imitate them, and assent to what is imagined of them is caused by persuasive methods, then the ancients call what comprises these cognitions religion... Therefore, according to the ancients, religion is an imitation of philosophy.`,
+w:'Al-Farabi, The Attainment of Happiness §55',
+ans:`Al-Farabi's Attainment of Happiness. Philosophy and religion teach the same truths about the first cause and happiness, but philosophy uses intellect and demonstration while religion uses images and persuasion for the many. "Philosophy is prior to religion in time." This makes religion a political tool of the philosopher-legislator. Link: Plato's noble lie; Livy's Numa; Maimonides on parables for the multitude; Aquinas' harmony of faith and reason (with revelation above, not below, reason).`,
+tip:'"religion is an imitation of philosophy", similitudes.'},
+{a:'farabi',s:'predicted',q:`This man is the true prince according to the ancients; he is the one of whom it ought to be said that he receives revelation. For man receives revelation only when he attains this rank, that is, when there is no longer an intermediary between him and the Active Intellect.`,
+w:'Al-Farabi, The Political Regime',
+ans:`Al-Farabi's Political Regime, on the supreme ruler. Revelation (wahy) is explained naturally: the ruler's perfected intellect joins with the Active Intellect, and through it the First Cause "brings about revelation." It philosophically interprets prophecy and makes the prophet a philosopher-king. Link: Maimonides II.36 on prophecy as overflow through the Active Intellect to the rational and imaginative faculties; Moses in Exodus.`,
+tip:'Revelation, "no intermediary... Active Intellect".'},
+{a:'farabi',s:'predicted',q:`It is possible to imitate these things for each group and each nation, using matters that are different in each case. Consequently, there may be a number of virtuous nations and virtuous cities whose religions are different, even though they all pursue the very same kind of happiness.`,
+w:'Al-Farabi, The Political Regime',
+ans:`Al-Farabi's Political Regime. Since religions are images of the same truths, adapted to each people's familiar symbols, there can be several virtuous religions (milla). It's strikingly pluralistic. Link: Herodotus' "custom is king"; Maimonides' insistence on the unique perfection of the Mosaic Law; Aquinas' single divine law.`,
+tip:'Many virtuous nations with different religions.'},
+{a:'farabi',s:'predicted',q:`On the surface, it looks like an embroidered garment full of colored figures and dyes. Everybody loves it and loves to reside in it, because there is no human wish or desire that this city does not satisfy... Therefore, this city possesses both good and evil to a greater degree than the rest of the ignorant cities.`,
+w:'Al-Farabi, The Political Regime — the democratic city',
+ans:`Al-Farabi's Political Regime, describing the democratic city, one of the "ignorant cities." Everyone is free to live as they like, so it contains every way of life, including philosophers, and parts of the virtuous city can grow from it. It's the "most admirable and happy" of the ignorant cities but also the worst mix; it refuses virtuous rulers. Link: Republic VIII 557 (the same "embroidered" image); Pericles' funeral oration; Aristotle's democracy.`,
+tip:'Democratic city, "embroidered garment", most good and evil.'},
+{a:'farabi',s:'predicted',q:`But if it does not happen that a man exists with these qualifications, then one will have to adopt the Laws prescribed by the earlier ones, write them down, preserve them, and govern the city by them. The ruler who governs the city according to the written Laws received from the past imams will be the prince of the law.`,
+w:'Al-Farabi, The Political Regime',
+ans:`Al-Farabi's Political Regime, on succession in the virtuous city. When no philosopher-ruler is available, a jurist-king rules by the written Law of earlier founders. Living successors may change laws as the founder would have, showing that law is subordinate to wisdom. Link: Aristotle's rule of law vs. the best man (III.16); Plato's Laws as second-best; Aquinas on changing human law (Q97).`,
+tip:'"prince of the law", written Laws of past imams.'},
+/* ============ MAIMONIDES ============ */
+{a:'maim',s:'sample',q:`I shall explain this to you … so that you should have a criterion by means of which you will be able to distinguish between the regimens of nomoi that have been laid down, the regimens of the divine Law, and the regimens of those who took over something from the dicta of the prophets, raised a claim to it, and give it out as their own.`,
+w:'Maimonides, Guide of the Perplexed II.40',
+ans:`Maimonides' Guide of the Perplexed Book 2, ch. 40. Humans are political by nature but vary so much that they need a ruler and a Law. A merely human nomos aims only at ordering the city and avoiding injustice; a divine Law aims also at correct opinions about God and at perfecting the intellect; and false prophets plagiarize prophetic language. The test is the Law's end and the lawgiver's way of life (contempt for bodily pleasures). Link: Aristotle's political animal; Farabi's virtuous vs. ignorant cities; Aquinas' human vs. divine law.`,
+tip:'"criterion", nomoi vs. divine Law vs. plagiarists.'},
+{a:'maim',s:'review',q:`The Law as a whole aims at two things: the welfare of the soul and the welfare of the body. As for the welfare of the soul, it consists in the multitude's acquiring correct opinions corresponding to their respective capacity. Therefore some of them are set forth explicitly and some of them are set forth in parables.`,
+w:'Maimonides, Guide III.27',
+ans:`Maimonides' Guide Book 3, ch. 27, beginning his argument that every commandment has a reason. The Law aims at the body (political order, moral habits) and the soul (true opinions). The soul's welfare is nobler, but the body's welfare is "prior in nature and time," since one can't think without social order. This mirrors the active and contemplative lives and the Aristotelian ordering of politics toward philosophy. Link: Aquinas' Old Law moral/ceremonial/judicial precepts; Aristotle's "living well"; Farabi.`,
+tip:'"two things": welfare of soul and body.'},
+{a:'maim',s:'predicted',q:`The Law also makes a call to adopt certain beliefs, belief in which is necessary for the sake of political welfare. Such, for instance, is our belief that He, may He be exalted, is violently angry with those who disobey Him.`,
+w:'Maimonides, Guide III.28',
+ans:`Maimonides' Guide Book 3, ch. 28, distinguishing true beliefs (God's existence, unity) from "necessary beliefs" that serve political order, like God's anger, which philosophically speaking is not literally true. It shows Maimonides' esoteric layering of the Law for the multitude vs. the elite. Link: Plato's noble lie; Farabi's religion as imitation; Livy's Numa.`,
+tip:'"necessary for the sake of political welfare", God\'s anger.'},
+{a:'maim',s:'predicted',q:`Know that the true reality and quiddity of prophecy consist in its being an overflow overflowing from God... through the intermediation of the Active Intellect, toward the rational faculty in the first place and thereafter toward the imaginative faculty.`,
+w:'Maimonides, Guide II.36',
+ans:`Maimonides' Guide Book 2, ch. 36, defining prophecy. Prophecy requires perfection of both intellect (by study) and imagination (by natural disposition) plus moral perfection. If the overflow reaches only the intellect you get a philosopher; only the imagination, a politician, soothsayer or dreamer (II.37); both, a prophet. Yet God can withhold prophecy even from the prepared. Moses is a unique exception. Link: Farabi's revelation via the Active Intellect; Deuteronomy 34 ("never since... a prophet like Moses").`,
+tip:'Prophecy as "overflow", Active Intellect, rational then imaginative.'},
+{a:'maim',s:'predicted',q:`The ruler is in his palace, and all his subjects are partly within the city and partly outside the city. Of those who are within the city, some have turned their backs upon the ruler's habitation... Some of them have entered the gate and walk about in the antechambers.`,
+w:'Maimonides, Guide III.51 — the parable of the palace',
+ans:`Maimonides' Guide Book 3, ch. 51. Humanity ranks by nearness to God: those without belief are outside the city; the ignorant faithful who follow tradition can't even find the wall; legal scholars walk around it; those who study natural science and metaphysics enter; and the highest (prophets) stand in the ruler's presence. Intellectual knowledge of God is the true worship and end of human life. Link: Plato's cave; Farabi's hierarchy of knowers; Aquinas' beatitude; Augustine's love of God as the end.`,
+tip:'Ruler in palace, people inside/outside the city.'},
+{a:'maim',s:'predicted',q:`Its purpose is to give indications to a religious man for whom the validity of our Law has become established in his soul... and having studied the sciences of the philosophers... he must have felt distressed by the externals of the Law... Hence he would remain in a state of perplexity and confusion.`,
+w:'Maimonides, Guide — Introduction to the First Part',
+ans:`Maimonides' Introduction to the Guide, naming his audience: a pious Jew trained in philosophy who is "perplexed" because Scripture's literal language (God's hand, anger) seems to clash with reason. The Guide resolves this by interpreting equivocal terms figuratively, showing Law and philosophy agree. It's written esoterically, with intentional contradictions to protect the unready. Link: Farabi's two audiences (elect and vulgar); Aquinas' faith and reason; Augustine's use of Platonists (Book VIII).`,
+tip:'"perplexity", religious man who studied philosophy.'},
+/* ============ AQUINAS ============ */
+{a:'aquinas',s:'sample',q:`And so also even acts, especially when repeated so as to constitute custom, can alter and explain laws, and cause things to obtain the force of law... And so custom both has the force of law and abolishes law and interprets law.`,
+w:'Aquinas, Summa Theologiae I-II, Q97 a3 (Treatise on Law)',
+ans:`Aquinas' Summa Theologiae, question 97 article 3, on whether custom can have the force of law. Since law comes from reason and will, and repeated actions reveal a people's reason and will, custom can make, change and interpret human law, though never against natural or divine law. Aquinas makes law flexible and responsive to the community's practice, which fits his view that human law must suit a people's condition. Link: Herodotus' "custom is king"; Livy's Roman mos maiorum; Aristotle's "law has its strength from habit."`,
+tip:'"custom... force of law" = Q97.'},
+{a:'aquinas',s:'review',q:`Human law cannot completely attain the eternal law... [it] does not prohibit all the things that are forbidden by the eternal law.`,
+w:'Aquinas, Q93 a3 (with Q96 a2)',
+ans:`Aquinas' Summa, questions 93–96. Eternal law is God's reason governing everything; human law derives from it but can only partially express it, because it governs imperfect people and only external acts. So human law leaves many sins unpunished, leaving them to divine law and judgment. Link: Augustine's earthly peace vs. heavenly city; Plato's ideal city "laid up in heaven"; Maimonides on the limits of nomos.`,
+tip:'Human law can\'t attain eternal law.'},
+{a:'aquinas',s:'predicted',q:`Law is an ordination of reason for the common good by one who has the care of the community, and promulgated.`,
+w:'Aquinas, Q90 a4 — definition of law',
+ans:`Aquinas' Summa, question 90 article 4, combining the first four articles into his definition of law: it comes from reason (not mere will, against "what pleases the prince has the force of law"), aims at the common good, is made by whoever cares for the community (the people or its representative), and must be promulgated. It's the master definition for eternal, natural, human and divine law. Link: Aristotle's "law is intellect without appetite"; Thrasymachus; Maimonides' nomoi.`,
+tip:'Four parts: reason, common good, care of the community, promulgated.'},
+{a:'aquinas',s:'predicted',q:`The natural law is simply rational creatures' participation in the eternal law.`,
+w:'Aquinas, Q91 a2',
+ans:`Aquinas' Summa, question 91 article 2. All creatures follow God's eternal law, but humans do so rationally by understanding their own natural inclinations to good, which is natural law. It means morality is knowable by reason, without revelation. Link: Aristotle's nature and reason; Maimonides' rational commandments; contrast Farabi's elitism (natural law is in principle accessible to all).`,
+tip:'"participation in the eternal law".'},
+{a:'aquinas',s:'predicted',q:`The first precept of the natural law is that we should do and seek good, and shun evil. And all the other precepts of the natural law are based on that precept.`,
+w:'Aquinas, Q94 a2',
+ans:`Aquinas' Summa, question 94 article 2. Just as theoretical reason has self-evident first principles, practical reason starts from "good is to be done and evil avoided." Further precepts follow from natural inclinations: to preserve life, to have and raise children (shared with animals), and to know the truth about God and live in society (specifically rational). Link: Aristotle's political animal; Augustine's peace sought by all beings.`,
+tip:'"do and seek good, and shun evil".'},
+{a:'aquinas',s:'predicted',q:`Human law is established for the collectivity of human beings, most of whom have imperfect virtue. And so human law does not prohibit every kind of vice, from which the virtuous abstain. Rather, human law prohibits only the more serious kinds of vice... especially those vices that inflict harm on others... For example, human laws prohibit murders, thefts, and the like.`,
+w:'Aquinas, Q96 a2',
+ans:`Aquinas' Summa, question 96 article 2. Human law must be fitted to its subjects, as laws differ for children and adults; demanding perfect virtue would cause people to break the law and despise it. So law represses only serious, socially harmful vices and leads people to virtue gradually. Link: Aristotle on law and habituation; Diodotus in Thucydides; Plato's demanding ideal city; Augustine's realism about the earthly city.`,
+tip:'Imperfect virtue, not every vice, murder and theft.'},
+{a:'aquinas',s:'predicted',q:`A tyrannical law, since it is not in accord with reason, is not a law, absolutely speaking. Rather, it is a perversion of law. And yet such a law has the nature of law insofar as it provides for the good of citizens.`,
+w:'Aquinas, Q92 a1 ad 4',
+ans:`Aquinas' Summa, question 92 article 1, on whether law makes people good. Law aims to make subjects good: absolutely, if it aims at the true common good, or only "relative to the regime," if it serves the ruler. A tyrannical law is a "perversion of law," echoing Augustine's "an unjust law seems to be no law." Link: Aristotle's good man vs. good citizen (III.4); Augustine IV.4's robber bands; Thrasymachus.`,
+tip:'"tyrannical law... perversion of law".'},
+{a:'aquinas',s:'predicted',q:`The Old Law was given to the imperfect, that is, those who had not yet attained spiritual grace... The Old Law restrained the hand, the New Law restrains the spirit... the Old Law accomplished this by fear of punishments, while the New Law accomplishes this by love.`,
+w:'Aquinas, Q91 a5 — Old and New Law',
+ans:`Aquinas' Summa, question 91 article 5. Divine law is needed because human reason is fallible, human law can't judge inner acts, and humans are ordered to an eternal end beyond nature. Its two stages are the Old Law (Moses), aimed at earthly goods and ruling by fear like a "tutor" of children, and the New Law (Christ), aimed at heavenly goods and working through love and grace. Link: Exodus/Deuteronomy's covenant; Maimonides' rational Mosaic Law; Augustine's two cities.`,
+tip:'Old vs. New Law, fear vs. love, hand vs. spirit.'},
+];
+const AUTH = {
+bible:{n:'Hebrew Bible',t:'Genesis 37–50, Exodus, Deuteronomy 29–34',d:'compiled c. 1000–400 BCE',c:'#7a4b2a',
+one:`A family story (Joseph) becomes a people's story (Exodus): God steers history through human choices, frees Israel from Egypt, and binds them to himself by a law (covenant). The big plain idea: a people is made by a promise and a law, not by land or kings.`,
+ideas:[`Providence: God works through human evil and accident (Joseph: "you intended harm, God intended it for good").`,`Covenant: a two-way agreement. God gives law at Sinai; Israel's blessing depends on keeping it (Deut 30 "choose life").`,`Alienation → intimacy: Exodus starts with slavery and an absent God and ends with God's glory filling the tabernacle.`,`Leadership: Joseph the clever administrator (who enslaves Egypt to Pharaoh); Moses the reluctant, "slow of speech" prophet who argues with God.`,`Freedom is hard: the people long for Egypt's "fleshpots," build the golden calf, and need 40 years and a new generation.`,`God is personal and changeable (repents of destroying Israel at Moses' request), unlike Greek fate or the philosophers' unmoved god.`],
+ep:`Joseph's dreams & sale (37); Potiphar's wife (39); Pharaoh's dreams, Joseph made vizier (41); brothers tested, Judah offers himself (44); "I am Joseph" (45); Joseph buys Egypt for Pharaoh (47); Jacob's death & 50:20. Exodus: new king (1), midwives, Moses in the basket (2), burning bush "I am who I am" (3), plagues & hardened heart (7–12), Passover, Red Sea (14), manna & murmuring (16), Jethro advises delegating judges (18), Sinai covenant, "kingdom of priests" (19), Ten Commandments (20), Golden Calf (32), "you cannot see my face" (33), tabernacle filled with glory (40). Deut: choose life (30), song of Moses (32), Moses dies on Nebo (34).`,
+tell:`"the LORD", Pharaoh, Egypt, famine, covenant, "stiff-necked", Sinai/Horeb, tabernacle, Aaron. NRSV language ("Am I in the place of God?").`,
+conn:`Providence vs. fortune (Polybius, Herodotus, Augustine). Law-giver figures (Moses ↔ Lycurgus, Numa, Farabi's legislator, Maimonides). Old Law (Aquinas Q98–105, Q91 a5). Freedom & law (Livy II.1, Demaratus).`},
+herod:{n:'Herodotus',t:'Histories (tr. Grene)',d:'c. 430s BCE',c:'#9a3b26',
+one:`The first "history" (inquiry): why Greeks and Persians fought (490–479 BCE). Plain idea: free peoples who live under their own laws beat a huge empire ruled by one man's desires, and anyone who grows too great gets brought low.`,
+ideas:[`Freedom vs. despotism: Greeks obey law (nomos) as their master; Persians obey a king and the whip (Demaratus VII.104).`,`Hubris → nemesis: "the god loves to thwart whatever is greater" (Artabanus VII.10); Solon: call no one happy until the end (I.32).`,`Custom is king (III.38): peoples live by different nomoi; respect them (Cambyses' madness).`,`Constitutional debate (III.80–82): Otanes (many), Megabyzus (few), Darius (one): first one/few/many theory.`,`Human choice matters: Athenians "chose that Greece should survive free" (VII.139); Themistocles over oracle.`,`Method: reports logoi, multiple versions, "I must tell what is said, not bound to believe it" (VII.152).`],
+ep:`Preface; Candaules & Gyges (I.8–12); Solon & Croesus, Tellus, Cleobis & Biton (I.30–33); Croesus' oracle & pyre (I.53, 86); Persian customs (I.131–40); Egypt (II); Cambyses & Apis bull, Darius' custom test (III.27–38); constitutional debate (III.80–82); Marathon (VI.94–120); Xerxes' council, Artabanus, dreams (VII.8–18); Hellespont whipped (VII.35); Xerxes weeps (VII.45); Demaratus (VII.101–4); Athens saviors, wooden wall (VII.139–43); Thermopylae, Dieneces, Ephialtes (VII.201–28); Artemisia; Themistocles at Salamis (VIII.83).`,
+tell:`Persians, Xerxes, Croesus, Lydians, oracles, "the god", Greeks vs. barbarians, dreams, "what is said". Grene's slightly old-fashioned English ("Take the best man on earth...").`,
+conn:`Thucydides (rival method; Athens as saviour → tyrant city). Polybius and Plato (regime theory). Livy (liberty under law). Augustine (providence replacing fortune/jealous gods).`},
+thuc:{n:'Thucydides',t:'History of the Peloponnesian War (tr. Warner)',d:'c. 431–400 BCE',c:'#3b5a7a',
+one:`An Athenian general's account of the 27-year war between Athens and Sparta. Plain idea: power and fear drive states; when war and civil war strip away comfort, human beings show their worst, and even a brilliant democracy destroys itself by overreaching.`,
+ideas:[`Realism: "growth of Athenian power and the fear which this caused in Sparta" (I.23); "the strong do what they have the power to do" (V.89).`,`Human nature is constant, so history is a "possession for ever" (I.22).`,`Democracy's glory and danger: Pericles' Funeral Oration (II.35–46) vs. plague (II.47–54) and demagogues (II.65).`,`Stasis (civil war) at Corcyra corrupts even language (III.82): "war is a stern teacher."`,`Speeches as analysis: Mytilenean Debate (Cleon vs. Diodotus), Melian Dialogue, Nicias vs. Alcibiades.`,`Humanist side (lecture): honor, anger, character, hope—not just power—explain events.`],
+ep:`Archaeology & method (I.1–23); Corinthians vs. Athenians at Sparta (I.68–78); Archidamus; Pentecontaetia (I.89–97); Themistocles' & Pausanias' fates; Pericles' war plan (I.140–44); Funeral Oration (II.35–46); plague (II.47–54); Pericles' last speech & obituary (II.60–65); Mytilenean Debate (III.36–50); Corcyra stasis (III.81–84); Melian Dialogue (V.84–116); Sicily debate: Nicias vs. Alcibiades (VI.8–26); herms & Alcibiades recalled (VI.27–61); Alcibiades at Sparta (VI.88–93); disaster at Syracuse, Nicias' death (VII.50–87).`,
+tell:`Athenians, Spartans/Lacedaemonians, Corinthians, empire, allies, "human nature", assembly speeches, Pericles, Melos, Sicily, Corcyra.`,
+conn:`Herodotus (method, Athens). Plato (Thrasymachus = Athenian thesis; democracy). Aristotle V (stasis). Augustine (libido dominandi; robber kingdoms). Tacitus (cynical political analysis).`},
+plato:{n:'Plato',t:'Republic, Books I–VIII (tr. Griffith)',d:'c. 375 BCE',c:'#4a3f8a',
+one:`Socrates argues that justice is good for the person who has it. To show it, he builds a city "in speech" and finds justice is each part doing its own job, in the city and in the soul. Plain idea: only people who love and know the truth should rule, and they don't want to.`,
+ideas:[`Challenge: Thrasymachus "justice is the advantage of the stronger"; Glaucon's Ring of Gyges.`,`City-soul analogy: rulers/auxiliaries/producers = reason/spirit/appetite.`,`Justice = each doing their own work (433); moderation = agreement about who rules.`,`Education & censorship of poets; noble lie (metals); communism of guardians; female guardians.`,`Philosopher-kings (473); Sun, Line, Cave (507–521): education is turning the soul toward the Good; philosophers must be compelled back down.`,`Decline of regimes (VIII): timocracy → oligarchy → democracy → tyranny; extreme freedom → extreme slavery.`],
+ep:`Cephalus (justice = honesty, paying debts); Polemarchus (help friends, harm enemies); Thrasymachus (338c, 347c); Gyges (359); city of pigs / feverish city (369–373); noble lie (414); justice in city (433) and soul (441–444); three waves (V); 473 philosopher-kings; ship of state (488); Sun/Line/Cave (VI–VII); 520 go back down; 545 regimes; democracy 557; tyranny 564; (IX–X: tyrant's misery; Myth of Er; city "laid up in heaven" 592).`,
+tell:`Dialogue form ("I said", Glaucon, Adeimantus, Thrasymachus), guardians, auxiliaries, the soul, "city in speech", the good, philosopher.`,
+conn:`Aristotle (critic of unity). Polybius (cycles). Farabi (single idea, embroidered democracy). Maimonides (cave ↔ palace). Augustine (city of God vs. ideal city). Seneca/Nero (philosopher and tyrant).`},
+arist:{n:'Aristotle',t:'Politics (tr. Lord)',d:'c. 330s BCE',c:'#2f6b52',
+one:`A practical, observational account of the city. Plain idea: humans are made to live in cities, the city exists for living well (virtue), and the best workable regime is a mix that rests on a strong middle class and is ruled by law.`,
+ideas:[`City is natural and prior to the individual; "man is by nature a political animal"; beast or god (I.2).`,`Kinds of rule: master/slave, husband/wife, father/child vs. political rule among equals; natural slavery (I.4–7).`,`Critique of Plato: too much unity destroys a city (II.2–5).`,`Citizen = shares in judging and office (III.1); good man vs. good citizen (III.4); six regimes by whether they serve the common good (III.6–7).`,`Justice as proportional equality; wisdom of the many (potluck, III.11); law should rule, "intellect without appetite" (III.16).`,`Polity, middle class (IV.11); faction from unequal claims (V.1); best regime needs leisure, education (VII).`],
+ep:`Household → village → city (I.2); slavery (I.4–7); money-making (I.8–10); against Plato's communism (II.1–5); citizen (III.1–5); taxonomy (III.6–7); oligarchs vs. democrats on justice (III.9); many vs. few (III.10–13); kingship (III.14–17); polity & middle (IV.8–12); causes of faction (V.1–5); best life & best city (VII.1–3, 13–15); citizens need leisure (VII.9).`,
+tell:`Treatise voice, "it is evident", "by nature", household, partnership, regime, polity, "for the sake of", the beast/god pair.`,
+conn:`Plato. Polybius (mixed regime). Herodotus (debate). Aquinas (common good, law & virtue; Aristotle = "the Philosopher"). Maimonides & Farabi (political animal, Active Intellect).`},
+polyb:{n:'Polybius',t:'Rise of the Roman Empire (Histories I.1–4; VI.3–18)',d:'c. 150 BCE',c:'#8a6a1d',
+one:`A Greek hostage in Rome asks how Rome conquered the world in 53 years. Plain idea: Fortune has made the world one story, and Rome won because its mixed constitution balances one, few and many and so escapes the usual cycle of decay.`,
+ideas:[`Universal ("synoptic") history steered by Fortune (I.4).`,`History teaches how to bear changes of fortune (I.1).`,`Anacyclosis: kingship → tyranny → aristocracy → oligarchy → democracy → mob rule → despot (VI.4–9).`,`Mixed constitution: consuls (monarchy), Senate (aristocracy), people (democracy); checks and balances (VI.11–18).`,`Lycurgus designed by reason; Romans by experience (VI.10).`],
+ep:`Preface I.1–4; regimes VI.3–9; Lycurgus VI.10; constitution VI.11–18. (Scipio weeping at Carthage is a separate fragment, quoted by UTAs—know it.)`,
+tell:`Fortune, "my history", constitution, consuls/Senate/people, cycle, "law of nature".`,
+conn:`Plato VIII, Aristotle III & IV, Herodotus III.80–82, Livy's institutions, Tacitus IV.33 (rejects mixed regime), Augustine (providence).`},
+livy:{n:'Livy',t:'History of Rome (Ab Urbe Condita) I–V',d:'c. 27 BCE–',c:'#a23a3a',
+one:`Rome's early history told as moral examples under Augustus. Plain idea: Rome grew great by virtue, piety and compromise between classes, and it learned liberty step by step; its story is full of examples to copy and avoid.`,
+ideas:[`History as moral medicine: examples to imitate and avoid; "we can endure neither our vices nor their remedies" (Preface).`,`Many founders: Romulus (arms), Numa (religion & law), Servius (census), Brutus (liberty), Camillus (refounding).`,`Liberty = annual magistrates and laws "more powerful than men" (II.1).`,`Struggle of the Orders: secessions, tribunes, Twelve Tables, intermarriage; concord through institutions (II.32, IV).`,`Women as founders and destroyers: Sabines, Lucretia, Tullia, Verginia, Veturia.`,`Religion as political glue (Numa, Camillus refusing to move to Veii).`],
+ep:`Preface; Romulus & Remus (I.4–7); asylum, Sabine women (I.9–13); Numa & Egeria (I.18–21); Horatii, sister killed (I.24–26); Tullia (I.46–48); Tarquin the Proud, Lucretia, Brutus (I.49–60); liberty (II.1); Brutus' sons (II.3–5); Horatius, Mucius Scaevola, Cloelia (II.10–13); debt crisis, secession, belly fable, tribunes (II.23–33); Coriolanus & Veturia (II.34–40); Canuleius (IV.1–7); Veii, Camillus, Gauls, "vae victis", don't move to Veii (V).`,
+tell:`Romans, patricians/plebeians, tribunes, consuls, Senate, kings (Tarquin), Sabines, auspices, "liberty".`,
+conn:`Polybius (theory vs. Livy's narrative). Augustine (Lucretia, Romulus/Remus, Roman glory). Plutarch (Brutus' ancestor). Tacitus (decline). Plato's noble lie (Numa).`},
+plut:{n:'Plutarch',t:'Lives of Caesar and Brutus',d:'c. 100 CE',c:'#6d4a7a',
+one:`Greek biographer of Roman leaders. Plain idea: character explains history. Caesar's ambition and Brutus' virtue drive the fall of the Republic, but Rome was already so corrupt that it "needed a monarchy."`,
+ideas:[`"Not histories but lives": small anecdotes reveal character.`,`Caesar's love of honor: pirates, "first in a village", weeping over Alexander, Rubicon, dictator for life.`,`Brutus as the noblest Roman: philosophy, reputation "to consecrate the act", Porcia.`,`Rome's corruption predates Caesar: "curable only by a monarchy" (Caesar 28); divine power needed monarchy (Brutus 47).`,`Divine signs and ghosts (ghost at Philippi; Caesar's genius pursuing the assassins).`],
+ep:`Caesar: pirates (2); Alexander tears & village (11); Rubicon (32); Pompey; dictator for life (57); crown at Lupercalia (61); Ides & assassination at Pompey's statue (63–66); comet and ghost (69). Brutus: Cassius recruits Brutus (8–10); Porcia's wound (13); murder (17); Antony's funeral speech; promise of Thessalonica & Sparta to soldiers (46); ghost; Philippi, suicide (52).`,
+tell:`Caesar, Brutus, Cassius, Pompey, Antony, Porcia, conspirators, "it is said", character judgments.`,
+conn:`Livy (first Brutus), Tacitus (Cordus praising Brutus; Augustus), Augustine (love of glory), Herodotus (Xerxes/Croesus anecdotes), Polybius (Fortune).`},
+tac:{n:'Tacitus',t:'Annals (tr. Grant)',d:'c. 115 CE',c:'#3f3f3f',
+one:`A senator's dark history of the emperors Tiberius to Nero. Plain idea: under emperors the Republic survives only as a mask; the senate grows servile, flattery and fear rule, and honest speech and honest history become dangerous.`,
+ideas:[`"Without indignation or partisanship" (I.1), yet bitterly ironic.`,`Augustus' principate: peace bought with liberty; elites choose "slavish obedience" (I.2).`,`Decline of the senate and of free speech: treason trials, informers, Cremutius Cordus (IV.34–35).`,`History under autocracy is "an inglorious field" but useful; mixed constitution "easier to applaud than achieve" (IV.32–33).`,`Nero: murder of Agrippina, Greek games, Great Fire & Christians, Seneca's death (XIV–XV).`],
+ep:`Preface & Augustus (I.1–10); Tiberius' accession hypocrisy; Sejanus; inglorious field & Cordus (IV.32–35); Agrippina's boat and murder (XIV.1–10); Neronian games (XIV.20); Seneca asks to retire (XIV.53–56); Fire, Golden House, Christians (XV.38–44); Pisonian conspiracy, Seneca's death (XV.48–64).`,
+tell:`Emperor, Tiberius, Nero, Sejanus, Agrippina, senate, informers, treason, "the regime", dry irony.`,
+conn:`Livy (Cordus cites Livy; lost Republic), Polybius (mixed constitution), Plutarch (Brutus), Plato (philosopher vs. tyrant: Seneca), Augustine (Christians; Rome's corruption).`},
+aug:{n:'Augustine',t:'City of God (selections)',d:'413–426 CE',c:'#5b2a6e',
+one:`Written after Rome is sacked (410) to answer pagans who blame Christianity. Plain idea: there are two "cities" defined by what people love—God or themselves. Every earthly state, Rome included, is part of the self-loving city, at best keeping a limited peace; true justice belongs only to the city of God.`,
+ideas:[`Two cities, two loves (XIV.28): love of God vs. love of self; libido dominandi (lust to dominate).`,`"Remove justice, and what are kingdoms but gangs of criminals on a large scale?" (IV.4).`,`Roman virtue = love of glory, "a vice that suppressed other vices"; God gave them empire as their reward (V.12–15).`,`Providence, not fortune or fate, gives empires (V.1–11, 21); history is linear: creation → fall → judgment.`,`Evil = disordered will, a falling away, not a thing (XII); original sin weakens intellect & will.`,`Peace = tranquillity of order (XIX.13); Rome never a true commonwealth by Cicero's definition (XIX.21); people = united by shared loves (XIX.24); church mixes good and bad (XVIII.49).`],
+ep:`Preface; sack of Rome & sanctuary (I.1–7); Lucretia (I.19); suicide (I.20–27); robber kingdoms (IV.4); fate & providence (V.1–11); Roman glory (V.12–19); happy Christian emperors (V.24–26); Platonists closest (VIII.5–11); fall of angels, evil will (XII.1–9); flesh & spirit, will (XIV.1–6, 11–28); Cain founds a city, Romulus & Remus (XV.1–7); church mixed (XVIII.49–53); peace & order, slavery from sin, just war, Rome not a commonwealth, definition of people (XIX).`,
+tell:`"Heavenly City", "earthly city", God, pagans, Rome's gods, Scripture quotes, will/love, pilgrimage, peace.`,
+conn:`Livy (Lucretia, Romulus), Plutarch & Tacitus (Roman glory and decline), Plato (Platonists), Thucydides & Thrasymachus (domination), Aquinas (unjust law not law), Farabi (virtuous city vs. ignorant cities).`},
+farabi:{n:'Al-Farabi',t:'The Political Regime; The Attainment of Happiness',d:'10th c. CE, Baghdad/Damascus',c:'#1f6f78',
+one:`The "Second Teacher" (after Aristotle) brings Plato's politics into Islam. Plain idea: happiness is perfecting the intellect; one perfect philosopher-ruler-lawgiver knows the truth and teaches the many through religion, which presents the same truths as images and persuasive stories.`,
+ideas:[`Happiness = intellectual perfection, reached with help from the Active Intellect.`,`Philosopher = supreme ruler = prince = legislator = imam: "a single idea" (AH §58).`,`Religion is an imitation of philosophy; philosophy is prior in time (AH §55).`,`Revelation = the ruler's intellect united with the Active Intellect (PR).`,`Several virtuous religions are possible for different nations (PR).`,`Virtuous city vs. ignorant, immoral, erring cities and "weeds"; democratic city has most good and evil (PR).`,`If no philosopher exists, rule by the written laws of past imams ("prince of the law").`],
+ep:`AH: four human things (theoretical virtues, deliberative, moral, practical arts); instruction of elect vs. vulgar; §53 philosophy's transmission Chaldeans → Greeks → Syrians → Arabs; §§54–58 true philosopher = ruler; §§60–61 false, vain, counterfeit philosophers (Plato's conditions); §§62–63 philosophy from Plato & Aristotle. PR: the cosmos & Active Intellect; human happiness; supreme ruler & revelation; virtuous city; ignorant cities (indispensable, vile, base, timocratic, despotic, democratic); immoral, erring cities; weeds.`,
+tell:`Active Intellect, intelligibles, "the ancients", imam, prince, legislator, nation, similitudes, "virtuous city", "ignorant city", supreme happiness.`,
+conn:`Plato (philosopher-king, cave, Republic VIII), Aristotle (intellect, political animal), Maimonides (prophecy, two audiences), Aquinas (contrast: revelation above reason), Livy's Numa.`},
+maim:{n:'Maimonides',t:'Guide of the Perplexed (selections)',d:'c. 1190 CE, Cairo',c:'#2c5d8f',
+one:`A great rabbi and Aristotelian philosopher writes for a believer confused by conflicts between Scripture and philosophy. Plain idea: the Law of Moses is perfect and rational; every commandment has a reason, serving both a good social order and true knowledge of God, which is the final human perfection.`,
+ideas:[`Audience: the "perplexed" pious philosopher; esoteric writing for different readers.`,`Prophecy = overflow from God via Active Intellect to intellect then imagination (II.36); philosopher (intellect only), politician/diviner (imagination only), prophet (both) (II.37).`,`Humans are political but naturally diverse, so need a ruler/law (II.40); criterion: nomos (just politics) vs. divine Law (also true opinions) vs. plagiarists.`,`Law aims at welfare of body (order, morals; prior in time) and welfare of soul (true opinions; nobler) (III.27).`,`True vs. "necessary" beliefs for political welfare (III.28); every commandment has a reason (III.26–31).`,`Palace parable: ranking of humans by knowledge of God (III.51).`],
+ep:`Introduction (perplexity, parables, contradictions); I.1–2 image of God, Adam's fall (knowledge of good & evil = conventional); II.32–40 prophecy & Law; III.26–31 reasons for commandments; III.51 palace; III.54 four perfections (wealth, body, moral, rational).`,
+tell:`"the Law", nomos/nomoi, prophecy, overflow, imaginative faculty, the multitude, "may He be exalted", the perplexed.`,
+conn:`Farabi (prophecy & imitations), Aristotle (political animal; intellect), Plato (cave ↔ palace; noble lie), Aquinas (Old Law; reasons for precepts), Exodus/Deut (Moses).`},
+aquinas:{n:'Thomas Aquinas',t:'Summa Theologiae I-II, Q90–97 (Treatise on Law)',d:'c. 1270 CE, Paris',c:'#7a2e44',
+one:`A Christian theologian synthesizes Aristotle with Scripture and Augustine. Plain idea: law is reason ordering people toward the common good. God's reason runs the universe (eternal law); humans share in it by reason (natural law); communities fill in details (human law); revelation adds what reason can't reach (divine law).`,
+ideas:[`Definition: "an ordination of reason for the common good by one who has the care of the community, and promulgated" (Q90 a4).`,`Four laws: eternal, natural, human, divine (Old & New) (Q91).`,`Law aims to make people good—absolutely or relative to the regime; tyrannical law is a "perversion of law" (Q92).`,`First precept: do good, avoid evil; natural inclinations (Q94).`,`Human law derives from natural law (by conclusion or determination) (Q95); must suit imperfect people, forbids only serious harms (Q96 a2); unjust laws don't bind in conscience (Q96 a4).`,`Law may change; custom has the force of law (Q97).`],
+ep:`Q90 essence of law (reason, common good, who makes it, promulgation); Q91 kinds; Q92 effects (makes good); Q93 eternal law; Q94 natural law (first precept; same for all; can't be erased from hearts); Q95 human law (useful; Isidore's qualities); Q96 power (not all vices; obedience; ruler under law's directive force); Q97 change (custom).`,
+tell:`Objections/"On the contrary"/"I answer that", "the Philosopher" (Aristotle), Isidore, "the Apostle", eternal/natural law, common good.`,
+conn:`Aristotle (common good, virtue, rule of law), Augustine (unjust law no law; eternal law), Maimonides (reasons for Old Law), Herodotus (custom), Plato/Thrasymachus (rule for ruler vs. common good).`}
+};
+const ORDER=['bible','herod','thuc','plato','arist','polyb','livy','plut','tac','aug','farabi','maim','aquinas'];
+/* THEME MATRIX: theme -> author -> one-line position */
+const THEMES = [
+{k:'law',n:'Purpose of law',
+ m:{bible:'Covenant: law constitutes a people bound to God; blessing depends on obedience (Deut 30).',herod:'Nomos is master of free Greeks (Demaratus); custom is king.',thuc:'Law collapses in plague & stasis; "no fear of god or law of man."',plato:'Law aims at happiness of the whole city, not one class (520); education > law.',arist:'Law = "intellect without appetite"; habituates virtue; good citizen relative to regime.',polyb:'Constitution (not laws alone) explains Roman success; checks keep balance.',livy:'"Laws more powerful than men" = liberty (II.1); Twelve Tables; laws won through class struggle.',plut:'Caesar overrides law (Rubicon, dictator for life).',tac:'Law becomes a weapon (treason trials); Augustus "absorbed... even the law."',aug:'Earthly law secures earthly peace only; justice requires true worship (XIX.21).',farabi:'Laws come from philosopher-legislator; religion is law in images; "prince of the law" when no philosopher.',maim:'Law aims at welfare of body & soul (III.27); divine Law vs. nomos (II.40).',aquinas:'Ordinance of reason for common good; makes people good; human law suits imperfect people.'}},
+{k:'regime',n:'Best regime / constitutions',
+ m:{bible:'Theocracy-ish: God as king; Moses as prophet-leader; Joseph serves a god-king.',herod:'Constitutional debate (III.80–82); Greek freedom vs. Persian monarchy.',thuc:'Democracy idealized (Pericles) & critiqued (demagogues; Cleon).',plato:'Kallipolis ruled by philosophers; decline timocracy→oligarchy→democracy→tyranny.',arist:'Six regimes; polity + middle class best for most; best regime of prayer (VII).',polyb:'Mixed constitution escapes anacyclosis.',livy:'Kings → Republic; institutions grow through conflict & compromise.',plut:'Republic so corrupt it needed monarchy.',tac:'Mixed regime "easier to applaud than achieve"; principate as masked autocracy.',aug:'No earthly regime is truly just; best is ruled by Christians who serve in love.',farabi:'Virtuous city under philosopher-imam; ignorant cities (democratic best of the bad).',maim:'Prophetic Law-governed community.',aquinas:'(Q95, Q105 not assigned) mixed regime; law for common good.'}},
+{k:'history',n:'Why write history / what drives it',
+ m:{bible:'Providence: God steers history (Gen 50:20).',herod:'Preserve great deeds; causes; fortune never stays; divine jealousy + human choice.',thuc:'Accuracy; human nature; power & fear; "possession for ever."',plato:'(cyclical decay of regimes, VIII)',arist:'(regime change through faction, V)',polyb:'Fortune makes world one story; learn to bear fortune; constitution as cause.',livy:'Moral examples to imitate/avoid; rise and decline.',plut:'Lives not histories: character & anecdote.',tac:'Without anger/bias; record virtue and infamy; history survives tyranny.',aug:'Linear providential history; two cities intermingled until the end.',farabi:'—',maim:'—',aquinas:'—'}},
+{k:'philo',n:'Philosophy vs. politics / religion & reason',
+ m:{bible:'Revelation, not reason; God speaks to Moses face to face.',herod:'Solon (wisdom) vs. Croesus (wealth/power).',thuc:'Pericles as rational statesman; reason fails in crisis.',plato:'Philosopher-kings; must be compelled to rule; cave.',arist:'Contemplative vs. political life (VII.1–3).',polyb:'Reason (Lycurgus) vs. experience (Rome).',livy:'Numa uses religion politically.',plut:'Brutus the philosopher-assassin.',tac:'Seneca: philosopher serving a tyrant.',aug:'Platonists closest to truth but lacked humility/Christ (VIII); faith above reason.',farabi:'Philosophy prior to religion; religion imitates philosophy.',maim:'Law and philosophy agree; perplexed reader; prophecy = intellect + imagination.',aquinas:'Reason (natural law) + revelation (divine law); grace perfects nature.'}},
+{k:'human',n:'Human nature',
+ m:{bible:'Stiff-necked yet chosen; capable of choosing life.',herod:'Custom shapes humans; hubris.',thuc:'Constant, driven by fear, honor, interest; plague & stasis expose it.',plato:'Tripartite soul; most people ruled by appetite.',arist:'Political animal; speech; natural hierarchy (slaves).',polyb:'Each generation forgets the evils → cycle.',livy:'Virtue corrupted by wealth/luxury.',plut:'Ambition (philotimia) and virtue.',tac:'Servility, flattery, fear.',aug:'Fallen: libido dominandi, love of glory; evil will.',farabi:'Unequal natural capacities.',maim:'Naturally diverse → need law.',aquinas:'Natural inclinations to good; reason; imperfect virtue.'}},
+{k:'women',n:'Women & politics',
+ m:{bible:'Midwives, Moses\' mother & sister, Pharaoh\'s daughter save Moses; Potiphar\'s wife.',herod:'Candaules\' wife makes a king; Artemisia advises Xerxes; Tomyris.',thuc:'Pericles: "least talked about by men."',plato:'Female guardians; abolition of family.',arist:'Women ruled "politically" by husbands; household.',polyb:'—',livy:'Sabines, Lucretia, Tullia, Tarpeia, Verginia, Veturia: founders & destroyers.',plut:'Porcia, Calpurnia\'s dream.',tac:'Agrippina (power & matricide); Seneca\'s wife Paulina.',aug:'Lucretia critique (I.19); chastity of the soul.',farabi:'—',maim:'—',aquinas:'—'}},
+{k:'lead',n:'Leadership & the great man',
+ m:{bible:'Joseph (administrator), Moses (reluctant prophet).',herod:'Xerxes (hubris), Themistocles (cunning), Leonidas (honor), Croesus, Solon.',thuc:'Pericles vs. Cleon, Alcibiades, Nicias.',plato:'Philosopher-king; tyrant.',arist:'Best man vs. law; godlike man; ostracism.',polyb:'Lycurgus.',livy:'Romulus, Numa, Brutus, Camillus, Coriolanus.',plut:'Caesar vs. Brutus.',tac:'Augustus, Tiberius, Nero, Seneca.',aug:'Christian emperors (Constantine, Theodosius) happy if they rule justly, humbly (V.24).',farabi:'Supreme ruler = philosopher-imam.',maim:'Prophet-legislator; Moses.',aquinas:'Ruler who cares for the community; under law\'s directive force.'}},
+{k:'empire',n:'Empire, power & justice',
+ m:{bible:'Pharaoh\'s fear & oppression; God vs. god-king.',herod:'Xerxes\' boundless empire punished.',thuc:'Empire as tyranny; Melos; Sicily.',plato:'Thrasymachus; feverish city needs war.',arist:'War for peace; mastery over others not the goal (VII).',polyb:'Rome\'s world rule as Fortune\'s design.',livy:'Expansion by incorporation (Sabines, citizenship).',plut:'Caesar\'s conquests feed ambition.',tac:'Empire secures peace, destroys liberty.',aug:'Robber kingdoms; empire as reward for glory; libido dominandi.',farabi:'Despotic city.',maim:'—',aquinas:'Law for common good, not ruler\'s advantage.'}}
+];
+
+/* ESSAY PROMPTS with ready theses and 3-author outlines */
+const PROMPTS = [
+{p:'What is the purpose of law? Does law aim to make people virtuous, or merely to keep order?',sec:'B or A',
+th:`Thesis: All three treat law as more than order, but they disagree about how high it can aim. Aristotle thinks law habituates citizens into virtue; Maimonides says the divine Law orders the body so it can perfect the soul; Aquinas keeps the goal of virtue but limits human law to what imperfect people can bear. The further the author's hope for human perfection lies beyond the city, the more modest the law's job becomes.`,
+o:[['arist','Law as reason without passion (III.16); good citizen vs. good man (III.4); city exists for living well (I.2) → law makes citizens good relative to the regime.'],['maim','III.27: two aims, welfare of body (prior) & soul (nobler); II.40 criterion: nomos only orders the city, divine Law also teaches true opinions.'],['aquinas','Q90 definition; Q92: law makes people good absolutely or relative to regime; Q96 a2: forbids only serious vices; Q91 a5: Old Law by fear, New Law by love.']],
+alt:'Swap in: Plato (520 law aims at whole city), Livy (II.1 laws > men), Bible (covenant), Augustine (earthly peace only).'},
+{p:'How do medieval authors reconcile reason and revelation (philosophy and religion)?',sec:'B',
+th:`Thesis: Farabi, Maimonides and Aquinas all say reason and revelation teach the same truth, but they rank them differently. For Farabi, religion is philosophy translated into images for the many. For Maimonides, the Law already contains philosophy, which the elite unlock by interpretation. For Aquinas, revelation completes reason where reason can't reach. Who the audience is (elite vs. everyone) decides how each one does it.`,
+o:[['farabi','AH §55: religion is an imitation of philosophy; philosophy prior in time; §58 single idea; PR revelation via Active Intellect; many virtuous religions.'],['maim','Introduction: the perplexed; II.36 prophecy = intellect + imagination; III.27–28 correct vs. necessary beliefs; III.51 palace (philosophers closer than legal scholars).'],['aquinas','Natural law = participation of reason in eternal law (Q91 a2); divine law needed because reason is fallible and our end is supernatural (Q91 a4); Aristotle cited as "the Philosopher."']],
+alt:'Augustine (Platonists closest, VIII; faith first), Plato (noble lie), Livy (Numa).'},
+{p:'How do the medieval thinkers draw on and transform the Greek political tradition?',sec:'B',
+th:`Thesis: The medievals keep the Greek claim that the city should serve human perfection, but they move the highest perfection beyond the city to God. Farabi turns Plato's philosopher-king into a prophet-legislator; Aquinas puts Aristotle's common good and virtue inside a hierarchy of eternal law; Augustine accepts Plato's ordered soul but denies that any earthly city can be truly just.`,
+o:[['farabi','Plato\'s philosopher-king → "Philosopher, Ruler, Prince, Legislator, Imam is a single idea"; Republic VIII democratic "embroidered" city reused.'],['aquinas','Aristotle: common good, law & virtue, political animal; but eternal and divine law above.'],['aug','Plato\'s order of the soul ↔ tranquillity of order (XIX.13); but two cities; Rome never had true justice (XIX.21).']],
+alt:'Maimonides (Aristotle\'s political animal in II.40; cave→palace).'},
+{p:'What is the relationship between the philosophical (contemplative) life and political life?',sec:'A or B',
+th:`Thesis: Every author here treats the philosopher's relation to the city as a problem, and each answers by putting the philosopher above the city but making him serve it. Plato forces his philosophers to go back into the cave; Farabi defines the true philosopher as one who can rule; Maimonides makes the prophet a philosopher with an imagination able to legislate. Tacitus' Seneca shows what happens when a philosopher serves a tyrant instead.`,
+o:[['plato','473 philosopher-kings; 347c penalty for not ruling; cave & 519–520 compulsion to return.'],['farabi','AH §54: theoretical sciences without power to benefit others are defective; §58 single idea; vain/false philosophers.'],['maim','II.36–37 prophet vs. philosopher vs. politician; III.27 soul vs. body; III.51 palace.']],
+alt:'Tacitus (Seneca XIV.53–56, XV.62), Aristotle VII.1–3, Plutarch (Brutus the philosopher), Augustine XIX.19.'},
+{p:'Is a mixed constitution the best regime? / Why do regimes decline?',sec:'A',
+th:`Thesis: Plato, Polybius and Aristotle all think single-principle regimes decay because each one pushes its own principle (honor, wealth, freedom) too far. Polybius' fix is a balance of one, few and many; Aristotle's is a middle class mixing oligarchy and democracy; Plato thinks only philosophic rule could stop decline, and even it fails. Tacitus doubts any mixture lasts.`,
+o:[['plato','VIII 545: timocracy → oligarchy → democracy → tyranny; 557, 564 "utmost freedom → savage slavery."'],['polyb','VI.9 anacyclosis; VI.10 Lycurgus vs. Romans; VI.11–18 consuls/Senate/people checks.'],['arist','III.7 six regimes; IV.11 middle class polity; V.1 faction from unequal claims.']],
+alt:'Herodotus III.80–82; Livy (Struggle of the Orders); Tacitus IV.33.'},
+{p:'How do historians explain the causes of events? (fortune, gods/providence, human nature, character)',sec:'A',
+th:`Thesis: The historians differ mainly in where they put the cause: Herodotus mixes divine jealousy with free human choice; Thucydides strips out the gods for power, fear and a constant human nature; Polybius credits Fortune but explains Rome by its constitution. Moving from gods to structures, they still all leave room for human decisions that could have gone otherwise.`,
+o:[['herod','I.5 fortune never abides; VII.10 god thwarts the great; VII.139 Athenians chose; VIII.83 Themistocles.'],['thuc','I.22 human nature; I.23 truest cause; III.82 war a stern teacher; II.65 Pericles vs. successors.'],['polyb','I.4 Fortune\'s single design; VI.9 law of nature; VI.10 experience.']],
+alt:'Livy (moral examples), Plutarch (character + divine power, Brutus 47), Tacitus (autocrat), Augustine (providence), Bible (Gen 50:20).'},
+{p:'Why write history? What do historians want readers to learn?',sec:'A',
+th:`Thesis: Each historian's preface promises a different use: Herodotus to preserve glory and causes, Thucydides to give a permanent tool for understanding politics, Livy to supply moral examples to imitate and avoid. History moves from memory, to analysis, to moral education, and Tacitus later shows that history itself becomes resistance under tyranny.`,
+o:[['herod','I.1 preface ("that time may not draw the color..."); VII.152 "what is said."'],['thuc','I.1, I.22 possession for ever.'],['livy','Preface: medicine, examples, "vices nor remedies."']],
+alt:'Polybius I.1–4; Tacitus I.1, IV.32–35 (Cordus); Plutarch (lives not histories).'},
+{p:'Liberty: what does it mean to be free, and what makes a people free?',sec:'A',
+th:`Thesis: For Herodotus and Livy freedom isn't the absence of rule but rule by law instead of a man, which must be learned. Exodus shows the same lesson theologically: freed slaves become a people only by accepting a covenant law. Freedom without law (Plato's democracy) collapses into tyranny.`,
+o:[['herod','VII.104 Law as despot; VII.139 chose that Greece survive free; III.80 Otanes.'],['livy','II.1 annual consuls, laws > men; premature liberty would ruin Rome; Lucretia & Brutus; tribunes.'],['bible','Exodus 16 fleshpots; Sinai covenant (19–20); golden calf (32); Deut 30 choose life.']],
+alt:'Plato 557–564; Tacitus I.2 (liberty traded for peace); Plutarch (Brutus dies for liberty).'},
+{p:'What makes a good leader? Compare figures who found or save a political community.',sec:'A',
+th:`Thesis: The texts admire founders who subordinate themselves to something larger (God, law, the city) and distrust those driven by personal glory. Moses is reluctant and humble; Themistocles' cunning saves Greece but serves the city's choice; Caesar's ambition, however brilliant, ends the Republic.`,
+o:[['bible','Moses: "send someone else" (Ex 4), intercession (Ex 32), dies outside the land (Deut 34); Joseph\'s mixed legacy.'],['herod','Themistocles (VIII.83, wooden wall), Leonidas, Xerxes\' hubris.'],['plut','Caesar\'s village, Alexander, Rubicon, dictator for life; Brutus "consecrate the act".']],
+alt:'Thucydides (Pericles vs. successors), Livy (Romulus, Numa, Brutus, Camillus), Plato (reluctant rulers), Augustine V.24.'},
+{p:'Rome: how do authors judge the Roman Republic and its fall?',sec:'A or B',
+th:`Thesis: Polybius and Livy see the Republic's greatness in balanced institutions and civic virtue; Plutarch and Tacitus describe its collapse into one-man rule through ambition and servility; Augustine judges the whole Roman achievement as love of glory rewarded with an earthly empire, never true justice.`,
+o:[['polyb','VI.11–18 constitution.'],['livy','Preface decline; Struggle of the Orders.'],['aug','IV.4, V.12–15, XIX.21, I.19.']],
+alt:'Plutarch (Caesar 57; Brutus 47), Tacitus (I.2; IV.33; IV.35).'},
+{p:'Justice: is it the advantage of the stronger?',sec:'A or B',
+th:`Thesis: Thucydides' Athenians state the thesis as a fact of nature; Plato answers that justice is the health of the soul and so good for its possessor; Augustine answers that without true justice kingdoms are just gangs, measuring every state by a standard beyond it.`,
+o:[['thuc','V.89, V.105 Melian Dialogue; I.76; III.37 Cleon; III.44 Diodotus.'],['plato','338c Thrasymachus; 359 Gyges; 433 justice; 347c.'],['aug','IV.4 robber bands; XIX.21; libido dominandi XIV.28.']],
+alt:'Aristotle III.9; Aquinas Q92 a1 ad 4 (tyrannical law = perversion); Herodotus (Xerxes).'},
+{p:'Religion and politics: how do political communities use religion?',sec:'A or B',
+th:`Thesis: Livy and Farabi both treat religion as a founder's tool to bind people to law (Numa's Egeria, images for the many), while the Bible presents law as coming from God himself. The contrast reveals whether religion serves the city or the city serves God.`,
+o:[['livy','I.19 Numa; Camillus V (don\'t move to Veii); auspices.'],['farabi','AH §55; PR many virtuous religions.'],['bible','Sinai; golden calf; covenant.']],
+alt:'Plato noble lie; Maimonides III.28 necessary beliefs; Augustine (civil theology critique).'},
+{p:'Civil strife / faction: how should a community handle internal conflict?',sec:'A',
+th:`Thesis: Thucydides shows conflict destroying a city's language and morals; Aristotle explains it as rival claims to justice and prescribes a middle class; Livy shows Rome turning conflict into new institutions through compromise.`,
+o:[['thuc','III.82 Corcyra; II.53 plague.'],['arist','V.1; IV.11.'],['livy','II.32 belly fable, tribunes; IV Canuleius; Verginia.']],
+alt:'Polybius VI.18; Plutarch (civil wars); Tacitus.'},
+{p:'Is the city natural? How are individuals related to the community (part/whole)?',sec:'A or B',
+th:`Thesis: Plato and Aristotle make the city prior to the individual (the city as a soul writ large; the whole before the part), while Augustine denies any earthly city ultimate claim, since humans belong first to one of two cities defined by love.`,
+o:[['plato','369 needs; 433; 520 whole city.'],['arist','I.2 political animal, whole prior to part.'],['aug','XIV.28; XIX.13, 17, 24.']],
+alt:'Livy belly fable; Aquinas Q90 a2 (part ordered to whole); Maimonides II.40.'}
+];
+
+const READ = [
+{a:'aquinas',time:'40 min',what:'Q90 a1–4 (you know), skim Q91 a1–5, Q94 a2, Q95 a1–2, Q96 a2 & a4, Q97 a1–3',why:'Most likely Section B essay author; read only the "I answer that" paragraphs.'},
+{a:'aug',time:'40 min',what:'IV.4 (½ page), V.12–15, XIV.28, XIX.13, XIX.17, XIX.21, XIX.24, I.19',why:'Unread & heavily cited; these chapters give you 90% of essay mileage.'},
+{a:'thuc',time:'35 min',what:'II.37–41 (Funeral Oration core), II.53, II.65, III.82, V.89–105 (Melian Dialogue)',why:'Probable ID source; you have only read Book 1.'},
+{a:'tac',time:'20 min',what:'I.1–2, IV.32–35, XV.44, XV.62–64',why:'Unread; three of these are already sample IDs.'},
+{a:'farabi',time:'20 min',what:'Attainment of Happiness §§53–58; Political Regime: supreme ruler/revelation & democratic city',why:'Sample-ID density is high.'},
+{a:'maim',time:'15 min',what:'II.40, III.27, III.51 first page',why:'Two of these are sample IDs already.'},
+{a:'plato',time:'15 min',what:'519–521 (return to cave), 545, 557–564',why:'You stopped at Book 4.'}
+];
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+P.forEach((x,i)=>x.id=x.a+'-'+i);
+let marks=store.get('hpt-marks',{});
+const TABS=[['plan','Game plan'],['ids','ID trainer'],['authors','Authors'],['essays','Essays'],['themes','Theme matrix'],['read','Reading list']];
+const chip=a=>`<span class="chip"><span class="dot" style="background:${AUTH[a].c}"></span>${esc(AUTH[a].n)}</span>`;
+
+/* theme */
+const th=document.getElementById('thm');
+const setT=t=>{document.documentElement.dataset.theme=t;th.textContent=t==='dark'?'Light':'Dark';store.set('hpt-theme',t)};
+setT(store.get('hpt-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+th.onclick=()=>setT(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+/* countdown */
+const EXAM=new Date('2026-12-15T14:00:00-05:00');
+const tick=()=>{const ms=EXAM-new Date();const el=document.getElementById('cd');
+ if(ms<=0){el.innerHTML='Exam time. Good luck.';return}
+ const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);el.innerHTML=`Exam Dec 15, 2:00 pm · <b>${h}h ${m}m</b> left`};
+tick();setInterval(tick,30000);
+
+/* ---------- PLAN ---------- */
+function plan(){return `
+<h2>Game plan</h2>
+<div class="panel"><b>The exam:</b> 8 of 10 IDs (40%, ~6 min each = 50 min) · two essays, one from A and one from B, 3 authors each, <b>6 different authors total</b> (30% each, 50 min each) · 30 min to revise. Read the whole exam first and pick your two essays <i>before</i> starting the IDs, so you know which authors are "taken."</div>
+
+<h3>The ID formula (3–5 sentences)</h3>
+<ol class="outl">
+<li><b>Source:</b> author, work, and as precise a location as you can (book/chapter or the episode). "Herodotus, <i>Histories</i> Book 7, Demaratus speaking to Xerxes before Thermopylae."</li>
+<li><b>Context:</b> who is speaking, to whom, what just happened. This is where most points come from if you're unsure of the exact book.</li>
+<li><b>What it says:</b> one plain sentence that paraphrases the claim.</li>
+<li><b>Why it matters in the work:</b> connect to the author's big idea (Herodotus: freedom under law vs. despotism).</li>
+<li><b>Bonus link:</b> one clause tying it to another author ("compare Aristotle's 'law is intellect without appetite'"). This is how you show mastery.</li>
+</ol>
+<p class="mute">If you can't place it: name the author from style and vocabulary (each author card has a "How to spot it" line), say "this passage likely comes from…", and spend your sentences on significance. A confident wrong book with a strong significance still earns most of the credit; a blank earns nothing. Skip the two you're least sure of.</p>
+
+<h3>Essay strategy: the 6-author split</h3>
+<p>You need 6 different authors. Build two "packages" now so you aren't deciding under pressure. Choose the prompt that fits a package, not the other way round.</p>
+<div class="grid">
+<div class="card"><b>Package 1: Greeks & Romans</b> (your strongest reading)<br>Herodotus · Livy · Plato or Aristotle<br><span class="mute">Backups: Thucydides (Melos, Pericles), Polybius, Plutarch</span></div>
+<div class="card"><b>Package 2: Law, God & reason</b><br>Aquinas · Maimonides · Bible (Exodus/Deut) or Farabi<br><span class="mute">Backups: Augustine (IV.4, V.15, XIV.28, XIX)</span></div>
+</div>
+<p>If Section B is clearly medieval (likely: the professor hinted at "how authors unify reason and revelation" and "how medievals draw on the Greeks"), use Farabi · Maimonides · Aquinas and keep Aristotle/Plato for Section A. If one section is about Rome: Polybius · Livy · Plutarch/Augustine.</p>
+<h3>How to write an essay that scores</h3>
+<ol class="outl">
+<li><b>Thesis that argues, not lists:</b> "All three X, but they differ on Y because Z." The Z (a reason for the difference) is what makes it a real thesis. Each prompt in the Essays tab has one.</li>
+<li><b>One paragraph per author</b>, each with 2 specific pieces of evidence (an episode + a phrase), then a sentence comparing to the previous author.</li>
+<li><b>Order for contrast:</b> put the two most opposed authors first and last; the middle author is the bridge.</li>
+<li><b>Conclusion:</b> say what the comparison reveals (e.g., "the further the end lies beyond the city, the humbler the law").</li>
+<li><b>Quote short:</b> 3–8 word phrases you're sure of beat long misquotations.</li>
+</ol>
+
+<h3>Your remaining ~20 hours</h3>
+<p class="mute">Shift the times to fit when you're reading this; keep the order. Sleep is not optional—memory consolidates while you sleep.</p>
+<div class="tw"><table class="sched">
+<tr><th>Block</th><th>Do</th></tr>
+<tr><td>1 · 60 min</td><td>Authors tab: read the cards for the authors you haven't read (Tacitus, Augustine, Thucydides, Farabi, Maimonides) and skim the rest.</td></tr>
+<tr><td>2 · 90 min</td><td>ID trainer, filter "Sample & review" (your professor's and UTAs' style). Write 2–3 answers by hand under a 6-minute timer, then compare to the model.</td></tr>
+<tr><td>3 · 2–2.5 h</td><td>Reading list tab: the targeted passages in your PDFs. Read with the matching ID cards open.</td></tr>
+<tr><td>4 · 90 min</td><td>ID trainer, all authors, shuffled. Mark each card Got it / Shaky / Missed.</td></tr>
+<tr><td>5 · 60 min</td><td>Essays tab: pick your 2 packages; for 4 prompts write the thesis + 3 topic sentences from memory.</td></tr>
+<tr><td>6 · 45 min</td><td>Full timed essay (50 min) on one prompt. Check it against the outline.</td></tr>
+<tr><td>Sleep · 7–8 h</td><td>Seriously.</td></tr>
+<tr><td>Morning · 90 min</td><td>ID trainer: "Missed & shaky" only. Then the theme matrix once through. Stop studying new things 1 hour before.</td></tr>
+</table></div>`}
+
+/* ---------- IDS ---------- */
+let fa='all',fs='all',deck=[],pos=0,shown=false;
+function buildDeck(){deck=P.filter(x=>(fa==='all'||x.a===fa)&&(fs==='all'||(fs==='sr'?x.s!=='predicted':fs==='weak'?['shaky','missed'].includes(marks[x.id]):fs==='new'?!marks[x.id]:x.s===fs)));pos=0;shown=false}
+function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}pos=0;shown=false;render()}
+function ids(){
+ const c={got:0,shaky:0,missed:0};Object.values(marks).forEach(v=>c[v]!=null&&c[v]++);
+ const opts=ORDER.map(a=>`<option value="${a}" ${fa===a?'selected':''}>${esc(AUTH[a].n)} (${P.filter(x=>x.a===a).length})</option>`).join('');
+ const x=deck[pos];
+ return `<h2>ID trainer</h2>
+<div class="row"><label>Author <select id="fa"><option value="all">All authors (${P.length})</option>${opts}</select></label>
+<label>Set <select id="fs">${[['all','Everything'],['sr','Sample & review only'],['sample','Professor samples'],['review','UTA review'],['predicted','Predicted'],['new','Not yet marked'],['weak','Missed & shaky']].map(([v,l])=>`<option value="${v}" ${fs===v?'selected':''}>${l}</option>`).join('')}</select></label>
+<button id="shuf">Shuffle</button></div>
+<div class="stat" style="margin-top:10px"><span>Card <b>${deck.length?pos+1:0}</b> of <b>${deck.length}</b></span><span class="g">Got it <b>${c.got}</b></span><span class="w">Shaky <b>${c.shaky}</b></span><span class="b">Missed <b>${c.missed}</b></span><span>of ${P.length}</span></div>
+${!x?'<div class="card">No cards match this filter.</div>':`
+<div class="card">
+<div class="row" style="justify-content:space-between;margin-bottom:10px">${shown?chip(x.a):'<span class="chip">Who wrote this?</span>'}<span class="pill">${x.s==='sample'?'Professor sample':x.s==='review'?'UTA review':'Predicted'}</span></div>
+<blockquote>${esc(x.q)}</blockquote>
+${shown?`<div class="src">${esc(x.w)}</div><p>${esc(x.ans)}</p><div class="tip"><b>Spot it:</b> ${esc(x.tip)}</div>
+<div class="row" style="margin-top:14px"><button data-m="got" class="${marks[x.id]==='got'?'pri':''}">Got it</button><button data-m="shaky" class="${marks[x.id]==='shaky'?'pri':''}">Shaky</button><button data-m="missed" class="${marks[x.id]==='missed'?'pri':''}">Missed</button></div>`:
+`<details style="margin-top:12px"><summary>Write your answer first (optional, not saved)</summary><textarea aria-label="Your answer" placeholder="Author, work, context, what it says, why it matters, link…"></textarea></details>
+<div class="row" style="margin-top:12px"><button class="pri" id="rev">Show answer</button></div>`}
+</div>
+<div class="row"><button id="prev" ${pos===0?'disabled':''}>Previous</button><button id="next" ${pos>=deck.length-1?'disabled':''}>Next</button><button id="reset" style="margin-left:auto">Clear my marks</button></div>`}
+<p class="mute" style="margin-top:20px">Model answers follow the formula: source + context, what it says, significance, link. "Predicted" passages are my picks for likely IDs, with wording checked against your PDFs where possible (Livy and some Plato/Aristotle lines paraphrase the translation closely). Professor and UTA samples are word for word.</p>`}
+function idsWire(){
+ const q=id=>document.getElementById(id);
+ q('fa')&&(q('fa').onchange=e=>{fa=e.target.value;buildDeck();render()});
+ q('fs')&&(q('fs').onchange=e=>{fs=e.target.value;buildDeck();render()});
+ q('shuf')&&(q('shuf').onclick=shuffle);
+ q('rev')&&(q('rev').onclick=()=>{shown=true;render()});
+ q('prev')&&(q('prev').onclick=()=>{pos--;shown=false;render()});
+ q('next')&&(q('next').onclick=()=>{pos++;shown=false;render()});
+ q('reset')&&(q('reset').onclick=e=>{if(e.target.dataset.c){marks={};store.set('hpt-marks',marks);render()}else{e.target.dataset.c=1;e.target.textContent='Tap again to clear'}});
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const x=deck[pos];marks[x.id]=b.dataset.m;store.set('hpt-marks',marks);
+   if(pos<deck.length-1){pos++;shown=false}render()});
+}
+document.addEventListener('keydown',e=>{if(location.hash!=='#ids'||e.target.matches('textarea,select,input'))return;
+ if(e.key===' '||e.key==='Enter'){if(!shown&&deck[pos]){e.preventDefault();shown=true;render()}}
+ if(e.key==='ArrowRight'&&pos<deck.length-1){pos++;shown=false;render()}
+ if(e.key==='ArrowLeft'&&pos>0){pos--;shown=false;render()}
+ if(shown&&['1','2','3'].includes(e.key)){const m=['got','shaky','missed'][e.key-1];marks[deck[pos].id]=m;store.set('hpt-marks',marks);if(pos<deck.length-1){pos++;shown=false}render()}});
+
+/* ---------- AUTHORS ---------- */
+let openA=null;
+function authors(){
+ if(openA){const a=AUTH[openA];const ps=P.filter(x=>x.a===openA);
+  return `<button id="back">All authors</button>
+<h2 style="margin-top:16px"><span class="dot" style="background:${a.c};width:14px;height:14px"></span> ${esc(a.n)}</h2>
+<p class="mute">${esc(a.t)} · ${esc(a.d)}</p>
+<div class="panel"><b>In one breath:</b> ${esc(a.one)}</div>
+<h3>Big ideas</h3><ul class="outl">${a.ideas.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+<h3>Key episodes, in order</h3><p>${esc(a.ep)}</p>
+<h3>How to spot it in an ID</h3><p>${esc(a.tell)}</p>
+<h3>Connections for essays</h3><p>${esc(a.conn)}</p>
+<h3>Passages (${ps.length})</h3>${ps.map(x=>`<details><summary>${esc(x.w)}</summary><blockquote style="margin-top:8px">${esc(x.q)}</blockquote><p>${esc(x.ans)}</p></details>`).join('')}
+<div class="row" style="margin-top:12px"><button class="pri" id="drill">Drill these in the trainer</button></div>`}
+ return `<h2>Authors</h2><p class="mute">In course order. Open one for the summary, ideas, episodes, how to recognize it, connections and its passages.</p>
+<div class="grid">${ORDER.map(k=>`<a class="ac" href="#authors" data-a="${k}"><span class="dot" style="background:${AUTH[k].c}"></span> <strong>${esc(AUTH[k].n)}</strong><span class="mute" style="font-size:14px">${esc(AUTH[k].t)}</span></a>`).join('')}</div>`}
+function authorsWire(){
+ document.querySelectorAll('[data-a]').forEach(el=>el.onclick=e=>{e.preventDefault();openA=el.dataset.a;render();scrollTo(0,0)});
+ const b=document.getElementById('back');b&&(b.onclick=()=>{openA=null;render()});
+ const d=document.getElementById('drill');d&&(d.onclick=()=>{fa=openA;fs='all';buildDeck();location.hash='ids'});
+}
+
+/* ---------- ESSAYS ---------- */
+function essays(){return `<h2>Essays</h2>
+<p>Each prompt has a ready thesis and a three-author outline with evidence. Practise by covering the outline, writing your own thesis, then checking. "Swap in" lists other authors who fit, so you can protect the 6-author rule.</p>
+${PROMPTS.map((x,i)=>`<details ${i===0?'open':''}><summary>${esc(x.p)} <span class="pill">Section ${esc(x.sec)}</span></summary>
+<p style="margin-top:10px"><b>${esc(x.th)}</b></p>
+<ol class="outl">${x.o.map(([a,t])=>`<li>${chip(a)} ${esc(t)}</li>`).join('')}</ol>
+<p class="mute">${esc(x.alt)}</p></details>`).join('')}
+<h3>Thesis templates that work for almost any prompt</h3>
+<ul class="outl"><li>"A, B and C all agree that ___, but they disagree about ___ because each locates ___ in a different place (the city / the soul / God)."</li>
+<li>"Read in order, A → B → C show a shift from ___ to ___, which reveals ___."</li>
+<li>"A and C are opposite answers to ___; B shows why both are partly right."</li></ul>`}
+
+/* ---------- THEMES ---------- */
+let tk='law';
+function themes(){const t=THEMES.find(x=>x.k===tk);
+ return `<h2>Theme matrix</h2><p class="mute">One-line position of every author on each big essay theme. Use it to pick your three authors fast.</p>
+<div class="row">${THEMES.map(x=>`<button data-t="${x.k}" class="${x.k===tk?'pri':''}">${esc(x.n)}</button>`).join('')}</div>
+<div class="tw" style="margin-top:12px"><table><tr><th style="width:170px">Author</th><th>${esc(t.n)}</th></tr>
+${ORDER.filter(a=>t.m[a]&&t.m[a]!=='—').map(a=>`<tr><td>${chip(a)}</td><td>${esc(t.m[a])}</td></tr>`).join('')}</table></div>`}
+function themesWire(){document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tk=b.dataset.t;render()})}
+
+/* ---------- READ ---------- */
+function read(){return `<h2>Reading list (about 3 hours)</h2>
+<p>Only passages where you need the whole paragraph, in priority order. Read with the matching ID cards open; skip anything already marked "Got it."</p>
+${READ.map(r=>`<div class="card"><div class="row" style="justify-content:space-between">${chip(r.a)}<span class="pill">${esc(r.time)}</span></div><p style="margin:10px 0 4px"><b>${esc(r.what)}</b></p><p class="mute" style="margin:0">${esc(r.why)}</p></div>`).join('')}
+<p class="mute">Lowest priority if time is left: Livy I.58 and II.1–5; Herodotus VII.101–104; Aristotle III.9–11.</p>`}
+
+/* ---------- ROUTER ---------- */
+const VIEWS={plan:[plan],ids:[ids,idsWire],authors:[authors,authorsWire],essays:[essays],themes:[themes,themesWire],read:[read]};
+function render(){const h=(location.hash||'#plan').slice(1);const k=VIEWS[h]?h:'plan';
+ document.getElementById('nav').innerHTML=TABS.map(([v,l])=>`<a href="#${v}" class="${v===k?'on':''}">${l}</a>`).join('');
+ document.getElementById('app').innerHTML=VIEWS[k][0]();VIEWS[k][1]&&VIEWS[k][1]()}
+buildDeck();
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
