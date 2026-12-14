@@ -706,73 +706,103 @@ const THEMES = [
 ];
 
 /* ESSAY PROMPTS with ready theses and 3-author outlines */
+/* ESSAY 1 = medieval: 3 of Farabi, Maimonides, Augustine, Aquinas. ESSAY 2 = open, no repeats. */
 const PROMPTS = [
-{p:'What is the purpose of law? Does law aim to make people virtuous, or merely to keep order?',sec:'B or A',
-th:`Thesis: All three treat law as more than order, but they disagree about how high it can aim. Aristotle thinks law habituates citizens into virtue; Maimonides says the divine Law orders the body so it can perfect the soul; Aquinas keeps the goal of virtue but limits human law to what imperfect people can bear. The further the author's hope for human perfection lies beyond the city, the more modest the law's job becomes.`,
-o:[['arist','Law as reason without passion (III.16); good citizen vs. good man (III.4); city exists for living well (I.2) → law makes citizens good relative to the regime.'],['maim','III.27: two aims, welfare of body (prior) & soul (nobler); II.40 criterion: nomos only orders the city, divine Law also teaches true opinions.'],['aquinas','Q90 definition; Q92: law makes people good absolutely or relative to regime; Q96 a2: forbids only serious vices; Q91 a5: Old Law by fear, New Law by love.']],
-alt:'Swap in: Plato (520 law aims at whole city), Livy (II.1 laws > men), Bible (covenant), Augustine (earthly peace only).'},
-{p:'How do medieval authors reconcile reason and revelation (philosophy and religion)?',sec:'B',
-th:`Thesis: Farabi, Maimonides and Aquinas all say reason and revelation teach the same truth, but they rank them differently. For Farabi, religion is philosophy translated into images for the many. For Maimonides, the Law already contains philosophy, which the elite unlock by interpretation. For Aquinas, revelation completes reason where reason can't reach. Who the audience is (elite vs. everyone) decides how each one does it.`,
-o:[['farabi','AH §55: religion is an imitation of philosophy; philosophy prior in time; §58 single idea; PR revelation via Active Intellect; many virtuous religions.'],['maim','Introduction: the perplexed; II.36 prophecy = intellect + imagination; III.27–28 correct vs. necessary beliefs; III.51 palace (philosophers closer than legal scholars).'],['aquinas','Natural law = participation of reason in eternal law (Q91 a2); divine law needed because reason is fallible and our end is supernatural (Q91 a4); Aristotle cited as "the Philosopher."']],
-alt:'Augustine (Platonists closest, VIII; faith first), Plato (noble lie), Livy (Numa).'},
-{p:'How do the medieval thinkers draw on and transform the Greek political tradition?',sec:'B',
-th:`Thesis: The medievals keep the Greek claim that the city should serve human perfection, but they move the highest perfection beyond the city to God. Farabi turns Plato's philosopher-king into a prophet-legislator; Aquinas puts Aristotle's common good and virtue inside a hierarchy of eternal law; Augustine accepts Plato's ordered soul but denies that any earthly city can be truly just.`,
-o:[['farabi','Plato\'s philosopher-king → "Philosopher, Ruler, Prince, Legislator, Imam is a single idea"; Republic VIII democratic "embroidered" city reused.'],['aquinas','Aristotle: common good, law & virtue, political animal; but eternal and divine law above.'],['aug','Plato\'s order of the soul ↔ tranquillity of order (XIX.13); but two cities; Rome never had true justice (XIX.21).']],
-alt:'Maimonides (Aristotle\'s political animal in II.40; cave→palace).'},
-{p:'What is the relationship between the philosophical (contemplative) life and political life?',sec:'A or B',
-th:`Thesis: Every author here treats the philosopher's relation to the city as a problem, and each answers by putting the philosopher above the city but making him serve it. Plato forces his philosophers to go back into the cave; Farabi defines the true philosopher as one who can rule; Maimonides makes the prophet a philosopher with an imagination able to legislate. Tacitus' Seneca shows what happens when a philosopher serves a tyrant instead.`,
-o:[['plato','473 philosopher-kings; 347c penalty for not ruling; cave & 519–520 compulsion to return.'],['farabi','AH §54: theoretical sciences without power to benefit others are defective; §58 single idea; vain/false philosophers.'],['maim','II.36–37 prophet vs. philosopher vs. politician; III.27 soul vs. body; III.51 palace.']],
-alt:'Tacitus (Seneca XIV.53–56, XV.62), Aristotle VII.1–3, Plutarch (Brutus the philosopher), Augustine XIX.19.'},
-{p:'Is a mixed constitution the best regime? / Why do regimes decline?',sec:'A',
-th:`Thesis: Plato, Polybius and Aristotle all think single-principle regimes decay because each one pushes its own principle (honor, wealth, freedom) too far. Polybius' fix is a balance of one, few and many; Aristotle's is a middle class mixing oligarchy and democracy; Plato thinks only philosophic rule could stop decline, and even it fails. Tacitus doubts any mixture lasts.`,
-o:[['plato','VIII 545: timocracy → oligarchy → democracy → tyranny; 557, 564 "utmost freedom → savage slavery."'],['polyb','VI.9 anacyclosis; VI.10 Lycurgus vs. Romans; VI.11–18 consuls/Senate/people checks.'],['arist','III.7 six regimes; IV.11 middle class polity; V.1 faction from unequal claims.']],
+{p:'How do these thinkers reconcile reason (philosophy) and revelation (religion)?',sec:'Essay 1',
+th:`Thesis: Farabi, Maimonides and Aquinas all say reason and revelation teach the same truth. They disagree about which comes first, and that depends on who each one thinks can reach the truth directly. For Farabi, religion is philosophy translated into images for the many, so philosophy comes first. For Maimonides, the Law already contains philosophy, and a trained elite unlocks it by interpreting it. For Aquinas, reason is open to everyone through natural law, and revelation completes reason where reason can't reach. Moving from Farabi to Aquinas, revelation rises from a copy of philosophy, to its equal, to its completion.`,
+o:[['farabi','AH §55: religion is "an imitation of philosophy" through similitudes and persuasion; "philosophy is prior to religion in time"; PR: revelation is the ruler\'s intellect joined to the Active Intellect; several virtuous religions can imitate the same truth.'],['maim','Introduction: the "perplexed" believer trained in philosophy; II.36: prophecy is an overflow through the Active Intellect to reason, then imagination; III.27–28: Law teaches correct opinions, some openly and some in parables, plus beliefs "necessary for political welfare."'],['aquinas','Q91 a2: natural law is reason\'s "participation in the eternal law"; Q91 a4: divine law is needed because human judgment errs, human law can\'t reach inner acts, and our end (eternal happiness) is above nature; Aristotle is cited as "the Philosopher".']],
+alt:'Swap in Augustine: the Platonists come closest to the truth but lack Christ and humility (VIII.5–11); faith comes first and reason serves it.'},
+{p:'What is the purpose of law, and how does divine law relate to human law?',sec:'Essay 1',
+th:`Thesis: All three think law has two jobs: keeping peace in the city, and perfecting people. They differ on whether one law can do both. Farabi's single philosopher-legislator writes laws that lead the city to happiness. Maimonides says only a divine Law, unlike a merely human nomos, aims at the soul as well as the body. Aquinas splits the work among four kinds of law and keeps human law modest because it governs imperfect people.`,
+o:[['farabi','PR: the supreme ruler legislates to lead citizens to happiness; citizens gain good habits from the actions laws assign them, as practice builds skill at writing; when there is no philosopher, the "prince of the law" rules by past imams\' written Laws, and a successor may change laws.'],['maim','II.40 criterion: a nomos orders the city only, a divine Law also teaches correct opinions; III.27: the Law aims at welfare of the body (prior in time) and the soul (nobler).'],['aquinas','Q90 a4 definition; Q91 eternal, natural, human, divine; Q92 law makes people good, absolutely or relative to the regime; Q96 a2 forbids only serious vices; Q97 a3 custom.']],
+alt:'Swap in Augustine: earthly law secures only earthly peace, the "tranquillity of order" (XIX.13); without true justice states are gangs (IV.4); eternal law orders all things.'},
+{p:'Who should rule, and what qualifies the ideal ruler / lawgiver / prophet?',sec:'Essay 1',
+th:`Thesis: Each turns Plato's philosopher-king into a religious figure, and each turns the ruler's knowledge into a channel from God. For Farabi, philosopher, ruler, legislator and imam are "a single idea." For Maimonides, the prophet needs a perfect intellect and a perfect imagination, which is what lets a lawgiver write laws for a whole people. For Aquinas, the person in charge only needs to direct the community toward the common good by reason, because God is the true lawgiver.`,
+o:[['farabi','AH §§54–58: knowing theory isn\'t enough without the power to make it real in cities; "a single idea"; PR revelation via the Active Intellect; the democratic city refuses virtuous rulers.'],['maim','II.36–37: intellect only = philosopher; imagination only = politician or diviner; both = prophet; II.40: the test of a true prophet-legislator is his way of life (contempt for bodily pleasures); Moses as unique.'],['aquinas','Q90 a3: law is made by the whole people or the one "who has the care of the community"; Q90 a1: law comes from reason, not mere will (against "what pleases the ruler has the force of law"); Q96 a5: the ruler is under the law\'s directing force.']],
+alt:'Swap in Augustine: Christian emperors are "happy" if they rule justly and humbly and fear God (V.24); good rulers serve by counsel and do not rule from lust for domination (XIV.28; XIX.14–15).'},
+{p:'How do these authors treat the difference between the few (the wise) and the many?',sec:'Essay 1',
+th:`Thesis: All three accept that people differ in what they can understand, and each designs teaching to fit that. Farabi gives demonstration to the elect and images to the vulgar. Maimonides hides philosophy inside parables and "necessary beliefs." Aquinas democratizes the basics: natural law's first principles are known to all, and divine law is given precisely so that everyone, not just philosophers, can know what they need.`,
+o:[['farabi','AH §50 elect vs. vulgar; §55 images and persuasion; PR: not everyone can receive the first intelligibles; the instruction of "imams or princes" follows "the plan described by Plato."'],['maim','Introduction: written for the perplexed few, with deliberate contradictions; III.27: opinions "set forth in parables"; III.28: necessary beliefs (God\'s anger); III.51 the palace ranks people.'],['aquinas','Q94: the first precept is known to all; Q91 a4: divine law because reason errs; Q96 a2: human law is made for a majority of imperfect virtue.']],
+alt:'Swap in Augustine: the church on earth is "mixed," reprobates among the good (XVIII.49); salvation is not a matter of intellect.'},
+{p:'What is the highest human good (happiness), and what can politics do to help us reach it?',sec:'Essay 1',
+th:`Thesis: All three put happiness beyond politics, in knowing or loving God, but they give the city a necessary supporting role. Farabi's virtuous city trains souls until they can exist apart from matter. Maimonides says the welfare of the body comes first in time so the welfare of the soul can follow. Aquinas grants that human law makes people good only in part, so divine law and grace must finish the work.`,
+o:[['farabi','PR: happiness is intellectual perfection; good actions done in the city strengthen the soul until it is free of matter; the ruler directs all activities toward happiness.'],['maim','III.27: welfare of the body is "prior in nature and time," welfare of the soul is "greater in nobility"; III.51: the palace; knowledge of God is the end of human life.'],['aquinas','Q90 a2: law aims at happiness and the common good; Q91 a4: our end is eternal happiness, beyond nature, so we need divine law; Q91 a5: the New Law orders us to heavenly goods.']],
+alt:'Swap in Augustine: true peace and happiness exist only in the heavenly city; the earthly city "uses" earthly peace (XIX.13, 17).'},
+{p:'Can law or political community make people virtuous?',sec:'Essay 1',
+th:`Thesis: All three think law shapes character, but how far depends on how far each thinks reason can govern the passions. Farabi has citizens become virtuous through habituation under a wise ruler. Maimonides makes moral qualities part of the Law's welfare of the body. Aquinas says law makes people good, but only step by step and partly, since most people have imperfect virtue.`,
+o:[['farabi','PR: habituation is like learning good writing through practice; AH: the ruler forms the character of nations "with their consent" or by compulsion.'],['maim','III.27: the second part of the welfare of the body is "the acquisition of moral qualities useful for life in society"; II.40: a nomos aims only at order.'],['aquinas','Q92 a1: making people good is law\'s proper effect; Q95 a1: training by fear of punishment leads people toward virtue; Q96 a2: law doesn\'t forbid every vice.']],
+alt:'Swap in Augustine: Roman virtue was love of glory, "a vice that suppressed other vices" (V.12–15); true virtue needs grace.'},
+{p:'How do these thinkers use and transform the Greek philosophical tradition?',sec:'Essay 1',
+th:`Thesis: Each one takes a Greek model and puts it to work for revealed religion. Farabi turns Plato's philosopher-king into the prophet-imam. Maimonides uses Aristotle's political animal and theory of the intellect to explain why prophecy and the Law are needed. Aquinas fits Aristotle's common good and practical reason into a ladder of laws that rises up to God's eternal law.`,
+o:[['farabi','Plato\'s Republic: the guardians\' education (the "plan described by Plato"); Republic VIII\'s "embroidered" democracy reused in PR; the philosophy of Plato and Aristotle passed down (AH §§53, 63).'],['maim','II.40: humans are political by nature but more varied than any other animal, so they need a ruler (Aristotle); the Active Intellect (Aristotle via Farabi); the cave turned into the palace (III.51).'],['aquinas','"The Philosopher" (Aristotle): common good, law as reason, law making people virtuous, political animal; Isidore and Augustine for the Christian frame.']],
+alt:'Swap in Augustine: Plato and the Platonists are closest to Christianity (VIII); Cicero/Scipio\'s definition of a commonwealth is turned against Rome (XIX.21).'},
+{p:'Why do human beings need government and law at all? (human nature)',sec:'Essay 1',
+th:`Thesis: All three ground government in human nature, but they disagree on whether the need comes from our gifts or our flaws. For Farabi it comes from unequal capacities and the need to cooperate toward happiness. For Maimonides, from extreme individual differences that only a ruler can harmonize. For Aquinas, from our rational nature, which wants society, but also from vice, which requires force.`,
+o:[['farabi','PR: people are made "with unequal powers"; no one can reach perfection alone; association in cities and nations.'],['maim','II.40: humans are political but naturally more diverse than any other species, so they need a ruler who "gives them laws" and makes the differences fit together.'],['aquinas','Q94 a2: natural inclination to live in society; Q95 a1: some are "prone to vice" and must be restrained by force and fear.']],
+alt:'Swap in Augustine: domination comes from sin; God made humans to rule animals, not other humans (XIX.15); libido dominandi.'},
+{p:'What are the limits of earthly politics compared with the eternal or divine?',sec:'Essay 1',
+th:`Thesis: (This one is Augustine's home ground; use him if you can.) All agree no earthly city is final. Augustine makes it a matter of love: two cities mixed together until judgment. Aquinas makes it a matter of reach: human law can't fully reach the eternal law. Maimonides makes it a matter of order: politics is prior in time but lower in nobility.`,
+o:[['aug','XIV.28 two loves; IV.4 kingdoms without justice are gangs; XIX.13 peace = tranquillity of order; XIX.21 Rome never a true commonwealth; XIX.24 a people is defined by what it loves; XVIII.49 the church is mixed.'],['aquinas','Q93 a3: human law cannot fully attain the eternal law; Q96 a2 imperfect virtue; Q91 a4 divine law reaches inner acts.'],['maim','III.27 body before soul; II.40 nomos vs. divine Law; III.51 even legal experts stand outside the palace.']],
+alt:'Without Augustine, use Farabi: the virtuous city vs. the ignorant cities; happiness after the soul is freed from matter.'},
+/* ---------- ESSAY 2: OPEN (avoid the 3 you used in essay 1) ---------- */
+{p:'What is the purpose of law? (open version)',sec:'Essay 2',
+th:`Thesis: The Bible, Herodotus/Livy and Aristotle all see law as what turns a crowd into a free people. They differ on where law's authority comes from: God's covenant, the people's own nomos, or reason itself ("intellect without appetite").`,
+o:[['bible','Sinai covenant (Ex 19–20); golden calf (32); Deut 30 "choose life"; "not too hard... not in heaven."'],['herod','VII.104 "they have as the despot over them Law"; III.38 custom is king; Otanes on equality under law (III.80).'],['arist','III.16 law is intellect without appetite; III.4 good citizen vs. good man; I.2 the city exists for living well.']],
+alt:'Or Livy II.1 (laws stronger than men), Plato 519–520 (law aims at the whole city).'},
+{p:'Is a mixed constitution the best regime? / Why do regimes decline?',sec:'Essay 2',
+th:`Thesis: Plato, Polybius and Aristotle all think regimes built on one principle decay because each pushes its principle (honor, wealth, freedom) too far. Polybius' fix is a balance of one, few and many. Aristotle's is a middle class that mixes oligarchy and democracy. Plato thinks only rule by philosophers could stop decline, and even it fails. Tacitus doubts any mixture lasts.`,
+o:[['plato','VIII 545: timocracy → oligarchy → democracy → tyranny; 557, 564 "utmost freedom → savage slavery."'],['polyb','VI.9 anacyclosis; VI.10 Lycurgus vs. Romans; VI.11–18 consuls/Senate/people checks.'],['arist','III.7 six regimes; IV.11 middle-class polity; V.1 faction from unequal claims.']],
 alt:'Herodotus III.80–82; Livy (Struggle of the Orders); Tacitus IV.33.'},
-{p:'How do historians explain the causes of events? (fortune, gods/providence, human nature, character)',sec:'A',
-th:`Thesis: The historians differ mainly in where they put the cause: Herodotus mixes divine jealousy with free human choice; Thucydides strips out the gods for power, fear and a constant human nature; Polybius credits Fortune but explains Rome by its constitution. Moving from gods to structures, they still all leave room for human decisions that could have gone otherwise.`,
-o:[['herod','I.5 fortune never abides; VII.10 god thwarts the great; VII.139 Athenians chose; VIII.83 Themistocles.'],['thuc','I.22 human nature; I.23 truest cause; III.82 war a stern teacher; II.65 Pericles vs. successors.'],['polyb','I.4 Fortune\'s single design; VI.9 law of nature; VI.10 experience.']],
-alt:'Livy (moral examples), Plutarch (character + divine power, Brutus 47), Tacitus (autocrat), Augustine (providence), Bible (Gen 50:20).'},
-{p:'Why write history? What do historians want readers to learn?',sec:'A',
-th:`Thesis: Each historian's preface promises a different use: Herodotus to preserve glory and causes, Thucydides to give a permanent tool for understanding politics, Livy to supply moral examples to imitate and avoid. History moves from memory, to analysis, to moral education, and Tacitus later shows that history itself becomes resistance under tyranny.`,
+{p:'How do historians explain the causes of events? (fortune, gods/providence, human nature, character)',sec:'Essay 2',
+th:`Thesis: The historians differ mainly on where they put the cause. Herodotus mixes divine jealousy with free human choice. Thucydides drops the gods and explains events by power, fear and a constant human nature. Polybius credits Fortune but explains Rome by its constitution. As they move from gods to structures, all three still leave room for human decisions that could have gone otherwise.`,
+o:[['herod','I.5 fortune never abides; VII.10 the god thwarts the great; VII.139 the Athenians chose; VIII.83 Themistocles.'],['thuc','I.22 human nature; I.23 truest cause; III.82 war is a stern teacher; II.65 Pericles vs. his successors.'],['polyb','I.4 Fortune\'s single design; VI.9 law of nature; VI.10 experience.']],
+alt:'Livy (moral examples), Plutarch (character + divine power, Brutus 47), Tacitus (the autocrat), Bible (Gen 50:20).'},
+{p:'Why write history? What do historians want readers to learn?',sec:'Essay 2',
+th:`Thesis: Each historian's preface promises a different use. Herodotus wants to preserve glory and causes, Thucydides to give a permanent tool for understanding politics, Livy to supply moral examples to copy and avoid. History moves from memory, to analysis, to moral education. Tacitus later shows that writing history itself becomes resistance under tyranny.`,
 o:[['herod','I.1 preface ("that time may not draw the color..."); VII.152 "what is said."'],['thuc','I.1, I.22 possession for ever.'],['livy','Preface: medicine, examples, "vices nor remedies."']],
-alt:'Polybius I.1–4; Tacitus I.1, IV.32–35 (Cordus); Plutarch (lives not histories).'},
-{p:'Liberty: what does it mean to be free, and what makes a people free?',sec:'A',
-th:`Thesis: For Herodotus and Livy freedom isn't the absence of rule but rule by law instead of a man, which must be learned. Exodus shows the same lesson theologically: freed slaves become a people only by accepting a covenant law. Freedom without law (Plato's democracy) collapses into tyranny.`,
-o:[['herod','VII.104 Law as despot; VII.139 chose that Greece survive free; III.80 Otanes.'],['livy','II.1 annual consuls, laws > men; premature liberty would ruin Rome; Lucretia & Brutus; tribunes.'],['bible','Exodus 16 fleshpots; Sinai covenant (19–20); golden calf (32); Deut 30 choose life.']],
+alt:'Polybius I.1–4; Tacitus I.1, IV.32–35 (Cordus); Plutarch (lives, not histories).'},
+{p:'Liberty: what does it mean to be free, and what makes a people free?',sec:'Essay 2',
+th:`Thesis: For Herodotus and Livy, freedom isn't the absence of rule. It is rule by law instead of by a man, and it has to be learned. Exodus teaches the same lesson in religious terms: freed slaves become a people only by accepting a covenant law. Freedom without law (Plato's democracy) collapses into tyranny.`,
+o:[['herod','VII.104 Law as despot; VII.139 chose that Greece survive free; III.80 Otanes.'],['livy','II.1 annual consuls, laws stronger than men; premature liberty would have ruined Rome; Lucretia and Brutus; tribunes.'],['bible','Exodus 16 fleshpots; Sinai covenant (19–20); golden calf (32); Deut 30 choose life.']],
 alt:'Plato 557–564; Tacitus I.2 (liberty traded for peace); Plutarch (Brutus dies for liberty).'},
-{p:'What makes a good leader? Compare figures who found or save a political community.',sec:'A',
-th:`Thesis: The texts admire founders who subordinate themselves to something larger (God, law, the city) and distrust those driven by personal glory. Moses is reluctant and humble; Themistocles' cunning saves Greece but serves the city's choice; Caesar's ambition, however brilliant, ends the Republic.`,
-o:[['bible','Moses: "send someone else" (Ex 4), intercession (Ex 32), dies outside the land (Deut 34); Joseph\'s mixed legacy.'],['herod','Themistocles (VIII.83, wooden wall), Leonidas, Xerxes\' hubris.'],['plut','Caesar\'s village, Alexander, Rubicon, dictator for life; Brutus "consecrate the act".']],
-alt:'Thucydides (Pericles vs. successors), Livy (Romulus, Numa, Brutus, Camillus), Plato (reluctant rulers), Augustine V.24.'},
-{p:'Rome: how do authors judge the Roman Republic and its fall?',sec:'A or B',
-th:`Thesis: Polybius and Livy see the Republic's greatness in balanced institutions and civic virtue; Plutarch and Tacitus describe its collapse into one-man rule through ambition and servility; Augustine judges the whole Roman achievement as love of glory rewarded with an earthly empire, never true justice.`,
-o:[['polyb','VI.11–18 constitution.'],['livy','Preface decline; Struggle of the Orders.'],['aug','IV.4, V.12–15, XIX.21, I.19.']],
-alt:'Plutarch (Caesar 57; Brutus 47), Tacitus (I.2; IV.33; IV.35).'},
-{p:'Justice: is it the advantage of the stronger?',sec:'A or B',
-th:`Thesis: Thucydides' Athenians state the thesis as a fact of nature; Plato answers that justice is the health of the soul and so good for its possessor; Augustine answers that without true justice kingdoms are just gangs, measuring every state by a standard beyond it.`,
-o:[['thuc','V.89, V.105 Melian Dialogue; I.76; III.37 Cleon; III.44 Diodotus.'],['plato','338c Thrasymachus; 359 Gyges; 433 justice; 347c.'],['aug','IV.4 robber bands; XIX.21; libido dominandi XIV.28.']],
-alt:'Aristotle III.9; Aquinas Q92 a1 ad 4 (tyrannical law = perversion); Herodotus (Xerxes).'},
-{p:'Religion and politics: how do political communities use religion?',sec:'A or B',
-th:`Thesis: Livy and Farabi both treat religion as a founder's tool to bind people to law (Numa's Egeria, images for the many), while the Bible presents law as coming from God himself. The contrast reveals whether religion serves the city or the city serves God.`,
-o:[['livy','I.19 Numa; Camillus V (don\'t move to Veii); auspices.'],['farabi','AH §55; PR many virtuous religions.'],['bible','Sinai; golden calf; covenant.']],
-alt:'Plato noble lie; Maimonides III.28 necessary beliefs; Augustine (civil theology critique).'},
-{p:'Civil strife / faction: how should a community handle internal conflict?',sec:'A',
-th:`Thesis: Thucydides shows conflict destroying a city's language and morals; Aristotle explains it as rival claims to justice and prescribes a middle class; Livy shows Rome turning conflict into new institutions through compromise.`,
+{p:'What makes a good leader? Compare figures who found or save a political community.',sec:'Essay 2',
+th:`Thesis: The texts admire founders who put themselves under something larger (God, law, the city) and distrust those driven by personal glory. Moses is reluctant and humble. Themistocles' cunning saves Greece but serves the city's own choice. Caesar's ambition, however brilliant, ends the Republic.`,
+o:[['bible','Moses: "send someone else" (Ex 4), intercession (Ex 32), dies outside the land (Deut 34); Joseph\'s mixed legacy.'],['herod','Themistocles (VIII.83, wooden wall), Leonidas, Xerxes\' hubris.'],['plut','Caesar\'s village, Alexander, Rubicon, dictator for life; Brutus "consecrate the act."']],
+alt:'Thucydides (Pericles vs. successors), Livy (Romulus, Numa, Brutus, Camillus), Plato (reluctant rulers).'},
+{p:'Rome: how do authors judge the Roman Republic and its fall?',sec:'Essay 2',
+th:`Thesis: Polybius and Livy find the Republic's greatness in balanced institutions and civic virtue. Plutarch shows it collapsing into one-man rule through ambition, in a city already so corrupt it "required a monarchy." Moving from constitution, to moral example, to character, the explanations grow darker.`,
+o:[['polyb','VI.11–18 the constitution and its checks.'],['livy','Preface on decline; Struggle of the Orders; II.1 liberty.'],['plut','Caesar 57 "acknowledged tyranny"; Caesar 28 "curable only by a monarchy"; Brutus 47.']],
+alt:'Tacitus (I.2; IV.33; IV.35). Augustine (IV.4, V.12–15, XIX.21) only if you didn\'t use him in essay 1.'},
+{p:'Justice: is it the advantage of the stronger?',sec:'Essay 2',
+th:`Thesis: Thucydides' Athenians state this view as a fact of nature. Plato answers that justice is the health of the soul and so is good for the person who has it. Aristotle answers that regimes are correct only when they serve the common good. The question moves from power, to the soul, to the city's purpose.`,
+o:[['thuc','V.89, V.105 Melian Dialogue; I.76; III.37 Cleon; III.44 Diodotus.'],['plato','338c Thrasymachus; 359 Gyges; 433 justice; 347c.'],['arist','III.6–7 correct vs. deviant regimes; III.9 justice; III.16.']],
+alt:'Herodotus (Xerxes); Augustine IV.4 if he\'s free.'},
+{p:'Religion and politics: how do political communities use religion?',sec:'Essay 2',
+th:`Thesis: Livy and Plato treat religion as a founder's tool for binding people to law (Numa's Egeria, the noble lie). The Bible presents law as coming from God himself. The contrast shows whether religion serves the city or the city serves God.`,
+o:[['livy','I.19 Numa; Camillus in Book V (don\'t move to Veii); auspices.'],['plato','414–15 noble lie; censorship of the poets\' stories about the gods (II–III).'],['bible','Sinai; golden calf; covenant.']],
+alt:'Herodotus (oracles, Themistocles\' wooden wall); Polybius VI.56 if you know it.'},
+{p:'Civil strife / faction: how should a community handle internal conflict?',sec:'Essay 2',
+th:`Thesis: Thucydides shows conflict destroying a city's language and morals. Aristotle explains it as rival claims to justice and prescribes a middle class. Livy shows Rome turning conflict into new institutions through compromise.`,
 o:[['thuc','III.82 Corcyra; II.53 plague.'],['arist','V.1; IV.11.'],['livy','II.32 belly fable, tribunes; IV Canuleius; Verginia.']],
 alt:'Polybius VI.18; Plutarch (civil wars); Tacitus.'},
-{p:'Is the city natural? How are individuals related to the community (part/whole)?',sec:'A or B',
-th:`Thesis: Plato and Aristotle make the city prior to the individual (the city as a soul writ large; the whole before the part), while Augustine denies any earthly city ultimate claim, since humans belong first to one of two cities defined by love.`,
-o:[['plato','369 needs; 433; 520 whole city.'],['arist','I.2 political animal, whole prior to part.'],['aug','XIV.28; XIX.13, 17, 24.']],
-alt:'Livy belly fable; Aquinas Q90 a2 (part ordered to whole); Maimonides II.40.'}
+{p:'The philosopher and the city: should the wise rule?',sec:'Essay 2',
+th:`Thesis: Plato says the wise must rule, but only under compulsion. Aristotle prefers the rule of law because even the best people have passions. Tacitus' Seneca shows what happens when a philosopher only advises a tyrant: at best, a "pattern" of life left behind.`,
+o:[['plato','473; 347c; 519–520 back into the cave.'],['arist','III.16 law vs. the best man; VII.1–3 active vs. contemplative life.'],['tac','XIV.53–56 Seneca asks to retire; XV.62 "the pattern of my life."']],
+alt:'Plutarch (Brutus the philosopher-assassin); Herodotus (Solon & Croesus).'},
+{p:'Is the city natural? How are individuals related to the community (part/whole)?',sec:'Essay 2',
+th:`Thesis: Plato and Aristotle make the city prior to the individual (the city as a soul writ large; the whole before the part). Livy's belly fable shows the same idea used as rhetoric, to settle class conflict.`,
+o:[['plato','369 needs; 433; 520 the whole city.'],['arist','I.2 political animal, the whole prior to the part.'],['livy','II.32 Menenius Agrippa.']],
+alt:'Augustine XIV.28, XIX.24 if he\'s free.'}
 ];
 
 const READ = [
-{a:'aquinas',time:'40 min',what:'Q90 a1–4 (you know), skim Q91 a1–5, Q94 a2, Q95 a1–2, Q96 a2 & a4, Q97 a1–3',why:'Most likely Section B essay author; read only the "I answer that" paragraphs.'},
-{a:'aug',time:'40 min',what:'IV.4 (½ page), V.12–15, XIV.28, XIX.13, XIX.17, XIX.21, XIX.24, I.19',why:'Unread & heavily cited; these chapters give you 90% of essay mileage.'},
-{a:'thuc',time:'35 min',what:'II.37–41 (Funeral Oration core), II.53, II.65, III.82, V.89–105 (Melian Dialogue)',why:'Probable ID source; you have only read Book 1.'},
-{a:'tac',time:'20 min',what:'I.1–2, IV.32–35, XV.44, XV.62–64',why:'Unread; three of these are already sample IDs.'},
-{a:'farabi',time:'20 min',what:'Attainment of Happiness §§53–58; Political Regime: supreme ruler/revelation & democratic city',why:'Sample-ID density is high.'},
-{a:'maim',time:'15 min',what:'II.40, III.27, III.51 first page',why:'Two of these are sample IDs already.'},
-{a:'plato',time:'15 min',what:'519–521 (return to cave), 545, 557–564',why:'You stopped at Book 4.'}
+{a:'aquinas',time:'40 min',what:'Q90 a1–4 (you know these), then the "I answer that" paragraphs of Q91 a1–5, Q93 a3, Q94 a2, Q95 a1–2, Q96 a2 & a4–5, Q97 a1–3',why:'Core author for essay 1.'},
+{a:'maim',time:'25 min',what:'Introduction (the perplexed reader), II.36–37 (prophecy), II.40, III.27–28, III.51 first page',why:'Core author for essay 1; two of these are already sample IDs.'},
+{a:'farabi',time:'25 min',what:'Attainment of Happiness §§50, 53–58, 60–61; Political Regime: happiness & first intelligibles, supreme ruler & revelation, several virtuous religions, democratic city',why:'Core author for essay 1; lots of sample IDs.'},
+{a:'aug',time:'35 min',what:'IV.4 (½ page), V.12–15, XIV.28, XIX.13, XIX.21, XIX.24, I.19',why:'Your 4th medieval option, insurance for a prompt that fits him best (peace, two cities, limits of politics). Also likely in the IDs.'},
+{a:'thuc',time:'30 min',what:'II.37–41 (Funeral Oration core), II.53, II.65, III.82, V.89–105 (Melian Dialogue)',why:'For IDs and as an essay-2 backup; you have only read Book 1.'},
+{a:'tac',time:'15 min',what:'I.1–2, IV.32–35, XV.62–64',why:'For IDs; you haven\'t read it, and three of these are already sample IDs.'},
+{a:'plato',time:'10 min',what:'519–521 (back into the cave), 545, 557–564',why:'Essay 2 author; you stopped at Book 4.'}
 ];
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -798,7 +828,7 @@ tick();setInterval(tick,30000);
 /* ---------- PLAN ---------- */
 function plan(){return `
 <h2>Game plan</h2>
-<div class="panel"><b>The exam:</b> 8 of 10 IDs (40%, ~6 min each = 50 min) · two essays, one from A and one from B, 3 authors each, <b>6 different authors total</b> (30% each, 50 min each) · 30 min to revise. Read the whole exam first and pick your two essays <i>before</i> starting the IDs, so you know which authors are "taken."</div>
+<div class="panel"><b>The exam:</b> 8 of 10 IDs (40%, ~6 min each = 50 min) · <b>Essay 1</b>: a topic aimed at the medievals, using 3 of Farabi, Maimonides, Augustine, Aquinas (30%) · <b>Essay 2</b>: open topic, 3 authors, none repeated from essay 1 (30%) · 30 min to revise. Read the whole exam first and plan both essays <i>before</i> the IDs.</div>
 
 <h3>The ID formula (3–5 sentences)</h3>
 <ol class="outl">
@@ -810,13 +840,13 @@ function plan(){return `
 </ol>
 <p class="mute">If you can't place it: name the author from style and vocabulary (each author card has a "How to spot it" line), say "this passage likely comes from…", and spend your sentences on significance. A confident wrong book with a strong significance still earns most of the credit; a blank earns nothing. Skip the two you're least sure of.</p>
 
-<h3>Essay strategy: the 6-author split</h3>
-<p>You need 6 different authors. Build two "packages" now so you aren't deciding under pressure. Choose the prompt that fits a package, not the other way round.</p>
+<h3>Essay strategy</h3>
 <div class="grid">
-<div class="card"><b>Package 1: Greeks & Romans</b> (your strongest reading)<br>Herodotus · Livy · Plato or Aristotle<br><span class="mute">Backups: Thucydides (Melos, Pericles), Polybius, Plutarch</span></div>
-<div class="card"><b>Package 2: Law, God & reason</b><br>Aquinas · Maimonides · Bible (Exodus/Deut) or Farabi<br><span class="mute">Backups: Augustine (IV.4, V.15, XIV.28, XIX)</span></div>
+<div class="card"><b>Essay 1 (medieval): Farabi · Maimonides · Aquinas</b><br>These are the three you've started reading, and they fit almost every prompt: reason vs. revelation, purpose of law, the ideal ruler/prophet, the few vs. the many, happiness, virtue, use of the Greeks.<br><span class="mute">Use Augustine as the 4th option, swapping out whichever of the three fits the prompt worst. You need him when the prompt is about peace, the two cities, sin and domination, or the limits of earthly politics.</span></div>
+<div class="card"><b>Essay 2 (open): Herodotus · Livy · Plato or Aristotle</b><br>Your strongest reading. Backups: Bible (Exodus), Thucydides, Polybius, Plutarch, Tacitus.<br><span class="mute">Augustine is allowed here only if you didn't use him in essay 1. Never reuse an essay-1 author.</span></div>
 </div>
-<p>If Section B is clearly medieval (likely: the professor hinted at "how authors unify reason and revelation" and "how medievals draw on the Greeks"), use Farabi · Maimonides · Aquinas and keep Aristotle/Plato for Section A. If one section is about Rome: Polybius · Livy · Plutarch/Augustine.</p>
+<p><b>Order of operations in the exam:</b> pick the essay 1 prompt first (the narrower one), note which 3 medievals you used, then pick essay 2 from what's left.</p>
+<p class="mute">Each essay-1 prompt in the Essays tab is outlined with Farabi, Maimonides and Aquinas, plus a "Swap in Augustine" line, so you're covered whichever 3 you choose.</p>
 <h3>How to write an essay that scores</h3>
 <ol class="outl">
 <li><b>Thesis that argues, not lists:</b> "All three X, but they differ on Y because Z." The Z (a reason for the difference) is what makes it a real thesis. Each prompt in the Essays tab has one.</li>
@@ -834,8 +864,8 @@ function plan(){return `
 <tr><td>2 · 90 min</td><td>ID trainer, filter "Sample & review" (your professor's and UTAs' style). Write 2–3 answers by hand under a 6-minute timer, then compare to the model.</td></tr>
 <tr><td>3 · 2–2.5 h</td><td>Reading list tab: the targeted passages in your PDFs. Read with the matching ID cards open.</td></tr>
 <tr><td>4 · 90 min</td><td>ID trainer, all authors, shuffled. Mark each card Got it / Shaky / Missed.</td></tr>
-<tr><td>5 · 60 min</td><td>Essays tab: pick your 2 packages; for 4 prompts write the thesis + 3 topic sentences from memory.</td></tr>
-<tr><td>6 · 45 min</td><td>Full timed essay (50 min) on one prompt. Check it against the outline.</td></tr>
+<tr><td>5 · 60 min</td><td>Essays tab: for 4 essay-1 prompts and 2 essay-2 prompts, write the thesis and 3 topic sentences from memory.</td></tr>
+<tr><td>6 · 50 min</td><td>One full timed essay-1 essay (Farabi, Maimonides, Aquinas). Check it against the outline.</td></tr>
 <tr><td>Sleep · 7–8 h</td><td>Seriously.</td></tr>
 <tr><td>Morning · 90 min</td><td>ID trainer: "Missed & shaky" only. Then the theme matrix once through. Stop studying new things 1 hour before.</td></tr>
 </table></div>`}
@@ -906,11 +936,11 @@ function authorsWire(){
 
 /* ---------- ESSAYS ---------- */
 function essays(){return `<h2>Essays</h2>
-<p>Each prompt has a ready thesis and a three-author outline with evidence. Practise by covering the outline, writing your own thesis, then checking. "Swap in" lists other authors who fit, so you can protect the 6-author rule.</p>
-${PROMPTS.map((x,i)=>`<details ${i===0?'open':''}><summary>${esc(x.p)} <span class="pill">Section ${esc(x.sec)}</span></summary>
+<p>Each prompt has a ready thesis and a three-author outline with evidence. Practise by covering the outline, writing your own thesis, then checking.</p>
+${['Essay 1','Essay 2'].map(sec=>`<h3>${sec==='Essay 1'?'Essay 1: medieval (3 of Farabi, Maimonides, Augustine, Aquinas)':'Essay 2: open (no authors from essay 1)'}</h3>`+PROMPTS.filter(x=>x.sec===sec).map((x,i)=>`<details ${i===0?'open':''}><summary>${esc(x.p)} </summary>
 <p style="margin-top:10px"><b>${esc(x.th)}</b></p>
 <ol class="outl">${x.o.map(([a,t])=>`<li>${chip(a)} ${esc(t)}</li>`).join('')}</ol>
-<p class="mute">${esc(x.alt)}</p></details>`).join('')}
+<p class="mute">${esc(x.alt)}</p></details>`).join('')).join('')}
 <h3>Thesis templates that work for almost any prompt</h3>
 <ul class="outl"><li>"A, B and C all agree that ___, but they disagree about ___ because each locates ___ in a different place (the city / the soul / God)."</li>
 <li>"Read in order, A → B → C show a shift from ___ to ___, which reveals ___."</li>
