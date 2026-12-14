@@ -7,58 +7,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121417);--panel:light-dark(#f4f6f8,#1b1f24);--ink:light-dark(#16202c,#e7eaee);--mute:light-dark(#566270,#9aa6b2);
---line:light-dark(#dde2e8,#2c333b);--acc:light-dark(#0b5d57,#4fc1b5);--acc2:light-dark(#b0322b,#ff8a7f);--quote:light-dark(#fbfcfd,#171b20);
---good:light-dark(#1d7a3a,#5fd38a);--warn:light-dark(#a66300,#f0b45a);--bad:light-dark(#b0322b,#ff8a7f)}
+--bg:light-dark(#f2efe8,#15161a);--panel:light-dark(#e9e4d8,#1e2026);--card:light-dark(#fbfaf6,#1b1d22);--ink:light-dark(#211c18,#ebe6dc);--mute:light-dark(#625a50,#a59d90);
+--line:light-dark(#cfc6b4,#3a3a40);--acc:light-dark(#5a1f3d,#d59ab8);--bronze:light-dark(#8a6a2e,#d6b46a);--acc2:light-dark(#8e2a1f,#ff9a8a);--quote:light-dark(#fffdf8,#191b20);
+--good:light-dark(#2e6b3a,#7fd39a);--warn:light-dark(#8a5a00,#f0c070);--bad:light-dark(#8e2a1f,#ff9a8a);
+--key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 11h10V3H4v5h3V6' fill='none' stroke='%238a6a2e' stroke-width='1.6'/%3E%3Cpath d='M12 11h10V3h-6v5h3V6' fill='none' stroke='%238a6a2e' stroke-width='1.6'/%3E%3C/svg%3E")}
 html[data-theme=light]{color-scheme:light} html[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-.top{max-width:1100px;margin:0 auto;padding:12px 16px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font:700 22px/1.1 Cinzel,serif;margin:0;letter-spacing:.02em}
-h1 span{color:var(--acc)}
-#cd{margin-left:auto;font-size:14px;color:var(--mute)} #cd b{color:var(--acc2)}
-nav{max-width:1100px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:8px 12px 0}
-nav a{padding:10px 14px;min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
-nav a.on{color:var(--ink);border-color:var(--acc)}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
-h2{font:700 26px/1.2 Cinzel,serif;margin:8px 0 12px} h3{font-size:18px;margin:22px 0 8px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;
+background-image:radial-gradient(ellipse at 20% 0%,light-dark(rgba(255,255,255,.7),rgba(255,255,255,.03)),transparent 60%),radial-gradient(ellipse at 90% 100%,light-dark(rgba(138,106,46,.08),rgba(214,180,106,.05)),transparent 55%);background-attachment:fixed}
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+header::after{content:"";display:block;height:12px;background:var(--key) repeat-x;opacity:.85;border-top:1px solid var(--bronze);border-bottom:1px solid var(--bronze)}
+.top{max-width:1100px;margin:0 auto;padding:14px 16px 2px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font:700 24px/1.1 Cinzel,serif;margin:0;letter-spacing:.08em}
+h1 span{color:var(--bronze)}
+.sub{font:italic 14px "Source Serif 4",serif;color:var(--mute)}
+#cd{margin-left:auto;font:14px Inter,sans-serif;color:var(--mute)} #cd b{color:var(--acc)}
+nav{max-width:1100px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:4px 12px 0}
+nav a{padding:10px 14px;min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--mute);font:600 14px Cinzel,serif;letter-spacing:.06em;border-bottom:3px solid transparent;white-space:nowrap}
+nav a.on{color:var(--acc);border-color:var(--bronze)}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 90px}
+h2{font:700 30px/1.2 Cinzel,serif;margin:6px 0 14px;letter-spacing:.04em;color:var(--acc)}
+h2::after{content:"";display:block;width:120px;height:8px;margin-top:8px;background:var(--key) repeat-x;background-size:16px 8px}
+h3{font:700 19px/1.3 Cinzel,serif;letter-spacing:.03em;margin:26px 0 8px;color:var(--ink)}
 p,li{max-width:75ch} .mute{color:var(--mute)}
-button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
-button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
-button.pri{background:var(--acc);color:light-dark(#fff,#08201e);border-color:var(--acc)}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-select{min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
-textarea{width:100%;min-height:110px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+button,select,input,textarea{font:16px Inter,sans-serif;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:4px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--bronze)}
+button.pri{background:var(--acc);color:light-dark(#fbf6ee,#1a0e14);border-color:var(--acc)}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+select{min-height:44px;padding:6px 10px;border-radius:4px;border:1px solid var(--line);background:var(--card)}
+textarea{width:100%;min-height:110px;padding:10px;border-radius:4px;border:1px solid var(--line);background:var(--quote);font-family:"Source Serif 4",serif}
+label{font:14px Inter,sans-serif}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);margin:12px 0}
-.panel{background:var(--panel);border-radius:12px;padding:16px;margin:12px 0}
-blockquote{margin:0;padding:18px 20px;background:var(--quote);border:1px solid var(--line);border-radius:10px;font:400 19px/1.6 "Source Serif 4",Georgia,serif}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.card{border:1px solid var(--line);outline:1px solid var(--line);outline-offset:3px;border-radius:2px;padding:20px;background:var(--card);margin:16px 4px}
+.panel{background:var(--panel);border-radius:2px;padding:16px 18px;margin:12px 0;border:1px solid var(--line)}
+blockquote{margin:0;padding:20px 24px;background:var(--quote);border:1px solid var(--line);border-radius:2px;font:italic 400 20px/1.6 "Cormorant Garamond","Source Serif 4",Georgia,serif;border-left:3px solid var(--bronze)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.src{font-weight:700;color:var(--acc);margin:14px 0 6px}
-.tip{font-size:14px;color:var(--mute);margin-top:10px}
-.stat{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)} .stat b{color:var(--ink)}
+.src{font:700 16px Cinzel,serif;letter-spacing:.03em;color:var(--acc);margin:16px 0 6px}
+.tip{font:14px Inter,sans-serif;color:var(--mute);margin-top:10px}
+.stat{display:flex;gap:14px;flex-wrap:wrap;font:14px Inter,sans-serif;color:var(--mute)} .stat b{color:var(--ink)}
 .g{color:var(--good)} .w{color:var(--warn)} .b{color:var(--bad)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.ac{border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:inherit;display:block;min-height:44px}
-.ac:hover{border-color:var(--acc)} .ac strong{display:block;font-size:17px}
-table{border-collapse:collapse;width:100%;font-size:14px} th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left} th{background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ac{border:1px solid var(--line);border-top:4px solid var(--c,var(--bronze));border-radius:2px;padding:14px;text-decoration:none;color:inherit;display:block;min-height:44px;background:var(--card)}
+.ac:hover{border-color:var(--bronze)} .ac strong{display:block;font:700 17px Cinzel,serif;letter-spacing:.03em;margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)} th,td{border:1px solid var(--line);padding:9px;vertical-align:top;text-align:left} th{background:var(--panel);font:700 14px Cinzel,serif;letter-spacing:.04em}
 .tw{overflow-x:auto}
-.outl li{margin:6px 0}
-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0} summary{cursor:pointer;font-weight:600;min-height:28px}
-.hide{display:none}
-.pill{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel);color:var(--mute);font-weight:600}
+.outl li{margin:7px 0}
+details{border:1px solid var(--line);border-radius:2px;padding:12px 16px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details[open]>summary{color:var(--acc)}
+.views{list-style:none;padding:0;margin:10px 0}
+.views li{padding:10px 0 10px 12px;border-bottom:1px dotted var(--line)}
+.views li .chip{margin-right:6px}
+.spec{font-style:italic;color:var(--mute);border-left:2px solid var(--bronze);padding-left:12px;margin:10px 0}
+.lbl{font:700 13px Cinzel,serif;letter-spacing:.1em;color:var(--bronze);margin:16px 0 4px}
+.pill{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:999px;background:var(--panel);color:var(--mute)}
 .sched td:first-child{white-space:nowrap;font-weight:600}
-@media (max-width:600px){header{position:static} h1{font-size:18px} blockquote{font-size:17px;padding:14px} #cd{width:100%;margin:0}}
+footer{text-align:center;color:var(--mute);font:italic 14px "Source Serif 4",serif;padding:30px 16px 50px}
+footer::before{content:"";display:block;height:10px;max-width:240px;margin:0 auto 14px;background:var(--key) repeat-x;background-size:20px 10px;opacity:.7}
+@media (max-width:600px){header{position:static} h1{font-size:19px} h2{font-size:24px} blockquote{font-size:18px;padding:16px 18px} #cd{width:100%;margin:0} .card{padding:14px}}
 </style>
 </head>
 <body>
-<header><div class="top"><h1>H&amp;PT <span>final</span></h1><div id="cd"></div><button id="thm" aria-label="Toggle dark mode">Dark</button></div>
+<header><div class="top"><div><h1>Historia <span>&amp;</span> Politeia</h1><div class="sub">H&amp;PT final, from Genesis to Aquinas</div></div><div id="cd"></div><button id="thm" aria-label="Toggle dark mode">Dark</button></div>
 <nav id="nav"></nav></header>
 <main id="app"></main>
+<footer>"I must tell what is said, but I am not at all bound to believe it." Herodotus VII.152</footer>
 <script>
 {
 const P = [
@@ -711,39 +729,39 @@ const PROMPTS = [
 {p:'How do these thinkers reconcile reason (philosophy) and revelation (religion)?',sec:'Essay 1',
 th:`Thesis: Farabi, Maimonides and Aquinas all say reason and revelation teach the same truth. They disagree about which comes first, and that depends on who each one thinks can reach the truth directly. For Farabi, religion is philosophy translated into images for the many, so philosophy comes first. For Maimonides, the Law already contains philosophy, and a trained elite unlocks it by interpreting it. For Aquinas, reason is open to everyone through natural law, and revelation completes reason where reason can't reach. Moving from Farabi to Aquinas, revelation rises from a copy of philosophy, to its equal, to its completion.`,
 o:[['farabi','AH §55: religion is "an imitation of philosophy" through similitudes and persuasion; "philosophy is prior to religion in time"; PR: revelation is the ruler\'s intellect joined to the Active Intellect; several virtuous religions can imitate the same truth.'],['maim','Introduction: the "perplexed" believer trained in philosophy; II.36: prophecy is an overflow through the Active Intellect to reason, then imagination; III.27–28: Law teaches correct opinions, some openly and some in parables, plus beliefs "necessary for political welfare."'],['aquinas','Q91 a2: natural law is reason\'s "participation in the eternal law"; Q91 a4: divine law is needed because human judgment errs, human law can\'t reach inner acts, and our end (eternal happiness) is above nature; Aristotle is cited as "the Philosopher".']],
-alt:'Swap in Augustine: the Platonists come closest to the truth but lack Christ and humility (VIII.5–11); faith comes first and reason serves it.'},
+alt:'Augustine: the Platonists come closest to the truth but lack Christ and humility (VIII.5–11); faith comes first and reason serves it.'},
 {p:'What is the purpose of law, and how does divine law relate to human law?',sec:'Essay 1',
 th:`Thesis: All three think law has two jobs: keeping peace in the city, and perfecting people. They differ on whether one law can do both. Farabi's single philosopher-legislator writes laws that lead the city to happiness. Maimonides says only a divine Law, unlike a merely human nomos, aims at the soul as well as the body. Aquinas splits the work among four kinds of law and keeps human law modest because it governs imperfect people.`,
 o:[['farabi','PR: the supreme ruler legislates to lead citizens to happiness; citizens gain good habits from the actions laws assign them, as practice builds skill at writing; when there is no philosopher, the "prince of the law" rules by past imams\' written Laws, and a successor may change laws.'],['maim','II.40 criterion: a nomos orders the city only, a divine Law also teaches correct opinions; III.27: the Law aims at welfare of the body (prior in time) and the soul (nobler).'],['aquinas','Q90 a4 definition; Q91 eternal, natural, human, divine; Q92 law makes people good, absolutely or relative to the regime; Q96 a2 forbids only serious vices; Q97 a3 custom.']],
-alt:'Swap in Augustine: earthly law secures only earthly peace, the "tranquillity of order" (XIX.13); without true justice states are gangs (IV.4); eternal law orders all things.'},
+alt:'Augustine: earthly law secures only earthly peace, the "tranquillity of order" (XIX.13); without true justice states are gangs (IV.4); eternal law orders all things.'},
 {p:'Who should rule, and what qualifies the ideal ruler / lawgiver / prophet?',sec:'Essay 1',
 th:`Thesis: Each turns Plato's philosopher-king into a religious figure, and each turns the ruler's knowledge into a channel from God. For Farabi, philosopher, ruler, legislator and imam are "a single idea." For Maimonides, the prophet needs a perfect intellect and a perfect imagination, which is what lets a lawgiver write laws for a whole people. For Aquinas, the person in charge only needs to direct the community toward the common good by reason, because God is the true lawgiver.`,
 o:[['farabi','AH §§54–58: knowing theory isn\'t enough without the power to make it real in cities; "a single idea"; PR revelation via the Active Intellect; the democratic city refuses virtuous rulers.'],['maim','II.36–37: intellect only = philosopher; imagination only = politician or diviner; both = prophet; II.40: the test of a true prophet-legislator is his way of life (contempt for bodily pleasures); Moses as unique.'],['aquinas','Q90 a3: law is made by the whole people or the one "who has the care of the community"; Q90 a1: law comes from reason, not mere will (against "what pleases the ruler has the force of law"); Q96 a5: the ruler is under the law\'s directing force.']],
-alt:'Swap in Augustine: Christian emperors are "happy" if they rule justly and humbly and fear God (V.24); good rulers serve by counsel and do not rule from lust for domination (XIV.28; XIX.14–15).'},
+alt:'Augustine: Christian emperors are "happy" if they rule justly and humbly and fear God (V.24); good rulers serve by counsel and do not rule from lust for domination (XIV.28; XIX.14–15).'},
 {p:'How do these authors treat the difference between the few (the wise) and the many?',sec:'Essay 1',
 th:`Thesis: All three accept that people differ in what they can understand, and each designs teaching to fit that. Farabi gives demonstration to the elect and images to the vulgar. Maimonides hides philosophy inside parables and "necessary beliefs." Aquinas democratizes the basics: natural law's first principles are known to all, and divine law is given precisely so that everyone, not just philosophers, can know what they need.`,
 o:[['farabi','AH §50 elect vs. vulgar; §55 images and persuasion; PR: not everyone can receive the first intelligibles; the instruction of "imams or princes" follows "the plan described by Plato."'],['maim','Introduction: written for the perplexed few, with deliberate contradictions; III.27: opinions "set forth in parables"; III.28: necessary beliefs (God\'s anger); III.51 the palace ranks people.'],['aquinas','Q94: the first precept is known to all; Q91 a4: divine law because reason errs; Q96 a2: human law is made for a majority of imperfect virtue.']],
-alt:'Swap in Augustine: the church on earth is "mixed," reprobates among the good (XVIII.49); salvation is not a matter of intellect.'},
+alt:'Augustine: the church on earth is "mixed," reprobates among the good (XVIII.49); salvation is not a matter of intellect.'},
 {p:'What is the highest human good (happiness), and what can politics do to help us reach it?',sec:'Essay 1',
 th:`Thesis: All three put happiness beyond politics, in knowing or loving God, but they give the city a necessary supporting role. Farabi's virtuous city trains souls until they can exist apart from matter. Maimonides says the welfare of the body comes first in time so the welfare of the soul can follow. Aquinas grants that human law makes people good only in part, so divine law and grace must finish the work.`,
 o:[['farabi','PR: happiness is intellectual perfection; good actions done in the city strengthen the soul until it is free of matter; the ruler directs all activities toward happiness.'],['maim','III.27: welfare of the body is "prior in nature and time," welfare of the soul is "greater in nobility"; III.51: the palace; knowledge of God is the end of human life.'],['aquinas','Q90 a2: law aims at happiness and the common good; Q91 a4: our end is eternal happiness, beyond nature, so we need divine law; Q91 a5: the New Law orders us to heavenly goods.']],
-alt:'Swap in Augustine: true peace and happiness exist only in the heavenly city; the earthly city "uses" earthly peace (XIX.13, 17).'},
+alt:'Augustine: true peace and happiness exist only in the heavenly city; the earthly city "uses" earthly peace (XIX.13, 17).'},
 {p:'Can law or political community make people virtuous?',sec:'Essay 1',
 th:`Thesis: All three think law shapes character, but how far depends on how far each thinks reason can govern the passions. Farabi has citizens become virtuous through habituation under a wise ruler. Maimonides makes moral qualities part of the Law's welfare of the body. Aquinas says law makes people good, but only step by step and partly, since most people have imperfect virtue.`,
 o:[['farabi','PR: habituation is like learning good writing through practice; AH: the ruler forms the character of nations "with their consent" or by compulsion.'],['maim','III.27: the second part of the welfare of the body is "the acquisition of moral qualities useful for life in society"; II.40: a nomos aims only at order.'],['aquinas','Q92 a1: making people good is law\'s proper effect; Q95 a1: training by fear of punishment leads people toward virtue; Q96 a2: law doesn\'t forbid every vice.']],
-alt:'Swap in Augustine: Roman virtue was love of glory, "a vice that suppressed other vices" (V.12–15); true virtue needs grace.'},
+alt:'Augustine: Roman virtue was love of glory, "a vice that suppressed other vices" (V.12–15); true virtue needs grace.'},
 {p:'How do these thinkers use and transform the Greek philosophical tradition?',sec:'Essay 1',
 th:`Thesis: Each one takes a Greek model and puts it to work for revealed religion. Farabi turns Plato's philosopher-king into the prophet-imam. Maimonides uses Aristotle's political animal and theory of the intellect to explain why prophecy and the Law are needed. Aquinas fits Aristotle's common good and practical reason into a ladder of laws that rises up to God's eternal law.`,
 o:[['farabi','Plato\'s Republic: the guardians\' education (the "plan described by Plato"); Republic VIII\'s "embroidered" democracy reused in PR; the philosophy of Plato and Aristotle passed down (AH §§53, 63).'],['maim','II.40: humans are political by nature but more varied than any other animal, so they need a ruler (Aristotle); the Active Intellect (Aristotle via Farabi); the cave turned into the palace (III.51).'],['aquinas','"The Philosopher" (Aristotle): common good, law as reason, law making people virtuous, political animal; Isidore and Augustine for the Christian frame.']],
-alt:'Swap in Augustine: Plato and the Platonists are closest to Christianity (VIII); Cicero/Scipio\'s definition of a commonwealth is turned against Rome (XIX.21).'},
+alt:'Augustine: Plato and the Platonists are closest to Christianity (VIII); Cicero/Scipio\'s definition of a commonwealth is turned against Rome (XIX.21).'},
 {p:'Why do human beings need government and law at all? (human nature)',sec:'Essay 1',
 th:`Thesis: All three ground government in human nature, but they disagree on whether the need comes from our gifts or our flaws. For Farabi it comes from unequal capacities and the need to cooperate toward happiness. For Maimonides, from extreme individual differences that only a ruler can harmonize. For Aquinas, from our rational nature, which wants society, but also from vice, which requires force.`,
 o:[['farabi','PR: people are made "with unequal powers"; no one can reach perfection alone; association in cities and nations.'],['maim','II.40: humans are political but naturally more diverse than any other species, so they need a ruler who "gives them laws" and makes the differences fit together.'],['aquinas','Q94 a2: natural inclination to live in society; Q95 a1: some are "prone to vice" and must be restrained by force and fear.']],
-alt:'Swap in Augustine: domination comes from sin; God made humans to rule animals, not other humans (XIX.15); libido dominandi.'},
+alt:'Augustine: domination comes from sin; God made humans to rule animals, not other humans (XIX.15); libido dominandi.'},
 {p:'What are the limits of earthly politics compared with the eternal or divine?',sec:'Essay 1',
 th:`Thesis: (This one is Augustine's home ground; use him if you can.) All agree no earthly city is final. Augustine makes it a matter of love: two cities mixed together until judgment. Aquinas makes it a matter of reach: human law can't fully reach the eternal law. Maimonides makes it a matter of order: politics is prior in time but lower in nobility.`,
 o:[['aug','XIV.28 two loves; IV.4 kingdoms without justice are gangs; XIX.13 peace = tranquillity of order; XIX.21 Rome never a true commonwealth; XIX.24 a people is defined by what it loves; XVIII.49 the church is mixed.'],['aquinas','Q93 a3: human law cannot fully attain the eternal law; Q96 a2 imperfect virtue; Q91 a4 divine law reaches inner acts.'],['maim','III.27 body before soul; II.40 nomos vs. divine Law; III.51 even legal experts stand outside the palace.']],
-alt:'Without Augustine, use Farabi: the virtuous city vs. the ignorant cities; happiness after the soul is freed from matter.'},
+alt:'Farabi: the virtuous city vs. the ignorant cities; happiness after the soul is freed from matter.'},
 /* ---------- ESSAY 2: OPEN (avoid the 3 you used in essay 1) ---------- */
 {p:'What is the purpose of law? (open version)',sec:'Essay 2',
 th:`Thesis: The Bible, Herodotus/Livy and Aristotle all see law as what turns a crowd into a free people. They differ on where law's authority comes from: God's covenant, the people's own nomos, or reason itself ("intellect without appetite").`,
@@ -796,14 +814,157 @@ alt:'Augustine XIV.28, XIX.24 if he\'s free.'}
 ];
 
 const READ = [
-{a:'aquinas',time:'40 min',what:'Q90 a1–4 (you know these), then the "I answer that" paragraphs of Q91 a1–5, Q93 a3, Q94 a2, Q95 a1–2, Q96 a2 & a4–5, Q97 a1–3',why:'Core author for essay 1.'},
+{a:'aquinas',time:'40 min',what:'Q90 a1–4 (you know these), then the "I answer that" paragraphs of Q91 a1–5, Q93 a3, Q94 a2, Q95 a1–2, Q96 a2 & a4–5, Q97 a1–3',why:'Essay-1 author who fits almost any law prompt.'},
 {a:'maim',time:'25 min',what:'Introduction (the perplexed reader), II.36–37 (prophecy), II.40, III.27–28, III.51 first page',why:'Core author for essay 1; two of these are already sample IDs.'},
 {a:'farabi',time:'25 min',what:'Attainment of Happiness §§50, 53–58, 60–61; Political Regime: happiness & first intelligibles, supreme ruler & revelation, several virtuous religions, democratic city',why:'Core author for essay 1; lots of sample IDs.'},
-{a:'aug',time:'35 min',what:'IV.4 (½ page), V.12–15, XIV.28, XIX.13, XIX.21, XIX.24, I.19',why:'Your 4th medieval option, insurance for a prompt that fits him best (peace, two cities, limits of politics). Also likely in the IDs.'},
+{a:'aug',time:'35 min',what:'IV.4 (½ page), V.12–15, XIV.28, XIX.13, XIX.21, XIX.24, I.19',why:'A full essay-1 option, best on peace, the two cities, Rome and the limits of politics. Also likely in the IDs.'},
 {a:'thuc',time:'30 min',what:'II.37–41 (Funeral Oration core), II.53, II.65, III.82, V.89–105 (Melian Dialogue)',why:'For IDs and as an essay-2 backup; you have only read Book 1.'},
 {a:'tac',time:'15 min',what:'I.1–2, IV.32–35, XV.62–64',why:'For IDs; you haven\'t read it, and three of these are already sample IDs.'},
 {a:'plato',time:'10 min',what:'519–521 (back into the cave), 545, 557–564',why:'Essay 2 author; you stopped at Book 4.'}
 ];
+/* Per-prompt "where every author stands" bullets. Key = text that appears in the prompt. */
+const PV = {
+'reconcile reason':{
+ farabi:`<b>Philosophy first, religion is its picture-book.</b> The same truths are known two ways: by intellect and proof (philosophy) or by images and persuasion (religion). "Religion is an imitation of philosophy"; "philosophy is prior to religion in time" (AH §55). Revelation is just the perfect intellect joining the Active Intellect.`,
+ maim:`<b>They agree, but the Law hides philosophy for the few.</b> Scripture and Aristotle say the same thing once you read Scripture's language (God's "hand," "anger") figuratively. The Guide is for the believer "perplexed" by the clash. Prophecy needs a perfect intellect <i>and</i> imagination (II.36), so the prophet is more than a philosopher.`,
+ aug:`<b>Faith first, then reason serves it.</b> The Platonists came closest to the truth (one God, immaterial soul) but lacked humility and Christ (VIII.5–11). Reason alone can't save, since sin darkens the intellect and weakens the will; grace and Scripture must lead.`,
+ aquinas:`<b>Reason and revelation are two floors of one building.</b> Reason reaches natural law ("participation in the eternal law," Q91 a2); revelation (divine law) adds what reason can't reach: our supernatural end, inner acts, certainty without error (Q91 a4). Grace completes nature, it doesn't cancel it.`,
+ _:`Spectrum: Farabi ranks philosophy above religion → Maimonides makes them equal partners inside the Law → Aquinas keeps them in harmony with revelation on top → Augustine puts faith clearly ahead.`},
+'purpose of law, and how divine':{
+ farabi:`<b>Law is the philosopher-legislator's tool for leading a city to happiness.</b> Laws assign actions that build good habits (like practice making you good at writing). When there's no philosopher, rule by past imams' written laws ("prince of the law"), and successors can change laws.`,
+ maim:`<b>Law has two jobs: body and soul.</b> Welfare of the body (order, no violence, good moral habits) comes first in time; welfare of the soul (true opinions about God) is nobler (III.27). A merely human <i>nomos</i> does only the first; a divine Law does both (II.40).`,
+ aug:`<b>Earthly law only keeps earthly peace.</b> Laws of the earthly city secure "tranquillity of order" (XIX.13) that both cities use, but can't make people truly just; without true justice states are "gangs of criminals on a large scale" (IV.4). Eternal law orders everything; earthly law is a pale copy.`,
+ aquinas:`<b>Law is reason aimed at the common good, in four layers.</b> "An ordination of reason for the common good by one who has care of the community, and promulgated" (Q90 a4). Eternal → natural → human → divine. Human law makes people good step by step and forbids only serious, harmful vices (Q96 a2).`,
+ _:`Spectrum: Augustine (law = order only) → Aquinas (law makes people good, partly) → Maimonides (divine Law perfects body and soul) → Farabi (law is philosophy put into practice).`},
+'Who should rule':{
+ farabi:`<b>The philosopher-prophet.</b> "Philosopher, Supreme Ruler, Prince, Legislator and Imam is but a single idea" (AH §58). He knows the truth and can make others live by it through persuasion and images; revelation comes through the Active Intellect.`,
+ maim:`<b>The prophet-lawgiver, Moses above all.</b> Intellect only = philosopher; imagination only = politician or soothsayer; both = prophet (II.37). Test a claimed lawgiver by his Law's aims and his contempt for bodily pleasure (II.40).`,
+ aug:`<b>Whoever rules should serve, not dominate.</b> Good rulers command by counsel out of love, not "lust for domination" (XIV.28; XIX.14). Christian emperors are "happy" if they rule justly, humbly and fear God (V.24); God gives power to good and bad alike (V.21).`,
+ aquinas:`<b>The person or people with care of the community, ruling by reason.</b> Law comes from reason, not mere will ("what pleases the prince" is law only if reasonable, Q90 a1); the ruler is under the law's directive force (Q96 a5); God is the ultimate lawgiver.`,
+ _:`Farabi & Maimonides: the ruler is defined by knowledge (Plato's legacy). Augustine & Aquinas: the ruler is defined by right purpose (serving others / the common good).`},
+'the few':{
+ farabi:`<b>Elect get proofs; the vulgar get images.</b> Nations are made of the elect and the vulgar (AH §50); people are born with unequal powers to receive the first intelligibles (PR). Religion exists for the many.`,
+ maim:`<b>Write for the few, hide it from the many.</b> The Guide uses parables and deliberate contradictions; the Law gives the multitude correct opinions "according to their capacity," some in parables (III.27), and "necessary beliefs" like God's anger (III.28). Palace parable ranks people (III.51).`,
+ aug:`<b>Salvation isn't for the clever.</b> The heavenly city is defined by love, not knowledge; the church is mixed with reprobates until judgment (XVIII.49). Philosophers' pride is a danger (VIII).`,
+ aquinas:`<b>The basics are for everyone.</b> Natural law's first precept is known to all (Q94); divine law was given so that all, not just a few after long study, can know what they need without error (Q91 a4); human law is set for a majority of imperfect virtue (Q96 a2).`,
+ _:`Spectrum: Farabi & Maimonides are elitist (Platonic) → Aquinas and Augustine are universal (Christian), though for different reasons (reason vs. grace).`},
+'highest human good':{
+ farabi:`<b>Happiness = perfecting the intellect.</b> The soul, trained by good actions in the virtuous city, becomes free of matter. The city is the tool; the ruler directs everything to this end.`,
+ maim:`<b>Knowing God.</b> Body comes first in time, soul is nobler (III.27); the four perfections end in rational perfection (III.54); the palace parable: the closer to understanding God, the closer to the king (III.51).`,
+ aug:`<b>Eternal peace with God; nothing earthly satisfies.</b> Peace is what everything seeks; true peace is only in the heavenly city; earthly happiness is "hope," not reality (XIX). Romans got earthly glory as their only reward (V.15).`,
+ aquinas:`<b>Beatitude (seeing God), beyond nature.</b> Law aims at happiness and the common good (Q90 a2); since our end is supernatural, human law isn't enough and divine law is needed (Q91 a4); the New Law orders us to heavenly goods (Q91 a5).`,
+ _:`All four put the highest good beyond the city; they differ on whether it's reached by intellect (Farabi, Maimonides) or by love and grace (Augustine, Aquinas).`},
+'make people virtuous':{
+ farabi:`<b>Yes, through habit under a wise ruler.</b> Doing assigned actions builds good states of soul, like practice builds skill; rulers form nations' character by persuasion or compulsion.`,
+ maim:`<b>Yes, partly: moral qualities are part of the Law.</b> The welfare of the body includes acquiring "moral qualities useful for life in society" (III.27); the commandments train character.`,
+ aug:`<b>No, not true virtue.</b> Roman virtues were real restraint but driven by love of glory, "a vice that suppressed other vices" (V.12–15); without God there is no true virtue or justice (XIX.21, 25).`,
+ aquinas:`<b>Yes, but gradually and imperfectly.</b> Making people good is law's proper effect (Q92 a1); fear of punishment trains people toward virtue (Q95 a1); human law doesn't forbid every vice (Q96 a2); full virtue needs grace (New Law).`,
+ _:`Spectrum: Farabi (most hopeful) → Maimonides → Aquinas (partly) → Augustine (only grace).`},
+'Greek philosophical tradition':{
+ farabi:`<b>Plato's heir.</b> Philosopher-king → prophet-imam; guardians' education → "the plan described by Plato"; Republic VIII's democracy reused as the "embroidered" democratic city; philosophy passed down from the Greeks (AH §53).`,
+ maim:`<b>Aristotle's heir (with limits).</b> Uses the political animal, the intellect and the Active Intellect to explain prophecy and Law (II.36–40); rejects Aristotle where Scripture requires (creation of the world); cave → palace (III.51).`,
+ aug:`<b>Plato's admirer and critic.</b> The Platonists are closest to Christianity (VIII), yet proud; uses Cicero/Scipio's definition of a commonwealth to show Rome was never truly one (XIX.21).`,
+ aquinas:`<b>Aristotle baptized.</b> "The Philosopher": common good, law as reason, law making people good, political animal; fitted under eternal and divine law.`,
+ _:`The two Platonists (Farabi, Augustine) vs. the two Aristotelians (Maimonides, Aquinas) is an easy structure.`},
+'need government':{
+ farabi:`<b>Because we're unequal and can't perfect ourselves alone.</b> People are born with unequal powers; cooperation in cities and nations is needed to reach happiness.`,
+ maim:`<b>Because humans differ more than any other species.</b> Humans are political by nature but so varied that a ruler must harmonize them with a Law (II.40).`,
+ aug:`<b>Because of sin.</b> God made humans to rule animals, not each other; slavery and domination come from sin (XIX.15); government restrains evil and keeps earthly peace; libido dominandi drives the earthly city.`,
+ aquinas:`<b>Because of nature and because of vice.</b> Natural inclination to live in society (Q94 a2) plus the need to restrain those "prone to vice" by force and fear (Q95 a1).`,
+ _:`Gifts (Farabi, Maimonides, partly Aquinas) vs. flaws (Augustine, partly Aquinas).`},
+'limits of earthly politics':{
+ farabi:`<b>The virtuous city is rare; most cities are "ignorant."</b> True happiness comes after the soul is freed from matter; the democratic city has the most good and evil.`,
+ maim:`<b>Politics is first in time, last in rank.</b> Body before soul (III.27); a nomos that only orders the city is not divine (II.40); even legal experts are outside the palace (III.51).`,
+ aug:`<b>His home ground.</b> Two cities by two loves (XIV.28), mixed until judgment; earthly peace is real but partial (XIX.13, 17); Rome never had true justice (XIX.21); a people is judged by what it loves (XIX.24).`,
+ aquinas:`<b>Human law can't reach eternal law.</b> It can't judge inner acts or punish all evil (Q93 a3, Q91 a4); divine law and grace cover the rest.`,
+ _:`Augustine is the natural lead author here.`},
+/* ---- ESSAY 2 ---- */
+'purpose of law? (open':{
+ bible:`<b>Law makes a people God's people.</b> Sinai covenant; obedience brings blessing (Deut 30 "choose life"); law is "not too hard... not in heaven."`,
+ herod:`<b>Law is what makes Greeks free.</b> "They have as the despot over them Law" (VII.104); custom is king (III.38).`,
+ thuc:`<b>Law is fragile.</b> In plague and civil war "no fear of god or law of man" restrains anyone (II.53, III.82).`,
+ plato:`<b>Law aims at the happiness of the whole city</b> (520), but education does more than law.`,
+ arist:`<b>Law is reason without passion and makes citizens good</b> (III.16); the good citizen is relative to the regime (III.4).`,
+ polyb:`<b>The constitution, not single laws, explains success</b>; balance and checks (VI.18).`,
+ livy:`<b>Liberty means laws stronger than men</b> (II.1); laws won through class struggle (Twelve Tables, tribunes).`,
+ tac:`<b>Law becomes a weapon</b>: treason trials; Augustus "absorbed... even the law" (I.2).`},
+'mixed constitution':{
+ herod:`<b>First debate:</b> Otanes (many), Megabyzus (few), Darius (one) (III.80–82); Darius wins.`,
+ plato:`<b>Decline from the best:</b> timocracy → oligarchy → democracy → tyranny (VIII); only philosopher-rule is truly good.`,
+ arist:`<b>Six regimes; polity (oligarchy + democracy) with a middle class is best for most</b> (III.7, IV.11).`,
+ polyb:`<b>Simple regimes cycle (anacyclosis); a mix of consuls, Senate and people escapes it</b> (VI.9–18).`,
+ livy:`<b>Shows the mix being built through conflict:</b> consuls, tribunes, Senate, assemblies.`,
+ tac:`<b>Skeptic:</b> a mixed regime is "easier to applaud than to achieve, and... cannot last long" (IV.33).`,
+ plut:`<b>The Republic was so corrupt it "required a monarchy"</b> (Brutus 47).`},
+'causes of events':{
+ bible:`<b>Providence:</b> God works through human evil (Gen 50:20).`,
+ herod:`<b>Divine jealousy + fortune + human choice</b> (I.5, VII.10, VII.139).`,
+ thuc:`<b>Power, fear, constant human nature</b> (I.22–23); no gods.`,
+ polyb:`<b>Fortune's design + the Roman constitution</b> (I.4, VI).`,
+ livy:`<b>Virtue and vice; the gods reward piety</b> (Camillus, Veii).`,
+ plut:`<b>Character, plus a divine power</b> (Brutus 47; Caesar's genius).`,
+ tac:`<b>The autocrat's character and fear</b>; small events cause big ones (IV.32).`},
+'Why write history':{
+ herod:`<b>Preserve glory and find causes</b> (I.1); report what is said (VII.152).`,
+ thuc:`<b>Accurate, useful forever because human nature is constant</b> (I.22).`,
+ polyb:`<b>Learn to bear fortune; see the whole design</b> (I.1, I.4).`,
+ livy:`<b>Moral medicine: examples to copy and avoid</b> (Preface).`,
+ plut:`<b>"Not histories but lives":</b> character revealed in small acts.`,
+ tac:`<b>Record virtue and infamy without bias; history outlives tyrants</b> (I.1, IV.35).`},
+'Liberty':{
+ bible:`<b>Freedom from Egypt only becomes real under covenant law;</b> freed slaves long for the fleshpots (Ex 16).`,
+ herod:`<b>Freedom = obeying law, not a man</b> (VII.104); Athenians "chose that Greece should survive free" (VII.139).`,
+ thuc:`<b>Pericles' Athens: freedom in public and private life</b> (II.37), which turns into empire as tyranny.`,
+ plato:`<b>Too much freedom → tyranny</b> (557–564).`,
+ livy:`<b>Liberty = annual consuls and laws stronger than men</b> (II.1); must be learned slowly.`,
+ plut:`<b>Brutus dies "for her liberty";</b> Romans "accepted the bridle" (Caesar 57).`,
+ tac:`<b>Liberty traded for peace</b> (I.2); free speech crushed (Cordus).`},
+'good leader':{
+ bible:`<b>Moses: reluctant, humble, intercedes; Joseph: clever administrator with a mixed legacy.</b>`,
+ herod:`<b>Themistocles (cunning, saves Greece); Leonidas (honor); Xerxes (hubris).</b>`,
+ thuc:`<b>Pericles restrains the people; successors flatter them</b> (II.65); Alcibiades' ambition.`,
+ plato:`<b>The best ruler doesn't want to rule</b> (347c, 520).`,
+ arist:`<b>Law should rule; a godlike man would be above it</b> (III.13–17).`,
+ livy:`<b>Founders: Romulus, Numa, Brutus, Camillus.</b>`,
+ plut:`<b>Caesar's ambition vs. Brutus' virtue.</b>`,
+ tac:`<b>Augustus' mask; Nero's tyranny; Seneca's failure.</b>`},
+'Rome:':{
+ polyb:`<b>Greatness from the balanced constitution</b> (VI).`,
+ livy:`<b>Rise by virtue, decline by luxury; concord through compromise.</b>`,
+ plut:`<b>Fall through ambition; monarchy needed</b> (Caesar 57, Brutus 47).`,
+ tac:`<b>Republic survives only as a mask; servility</b> (I.2).`,
+ aug:`<b>Rome = love of glory rewarded with empire; never truly just</b> (V.15, XIX.21). Only if free.`},
+'Justice:':{
+ thuc:`<b>Yes, as a fact:</b> "the strong do what they have the power to do" (V.89).`,
+ plato:`<b>No:</b> justice is the soul's health, each part doing its job (433).`,
+ arist:`<b>No:</b> correct regimes serve the common good (III.6–7).`,
+ herod:`<b>The gods punish the overreaching strong</b> (Xerxes).`,
+ aug:`<b>Without justice, kingdoms are gangs</b> (IV.4). Only if free.`},
+'Religion and politics':{
+ bible:`<b>The law comes from God; politics serves God.</b>`,
+ herod:`<b>Oracles steer events, but humans interpret them</b> (wooden wall).`,
+ plato:`<b>The noble lie; censoring stories about the gods.</b>`,
+ livy:`<b>Numa invents religion to tame Rome</b> (I.19); Camillus: Rome's gods are tied to the city (V).`,
+ tac:`<b>Christians as scapegoats</b> (XV.44).`},
+'Civil strife':{
+ thuc:`<b>Corcyra: civil war destroys morals and language</b> (III.82).`,
+ plato:`<b>Faction within the ruling class starts each decline</b> (VIII).`,
+ arist:`<b>Faction comes from rival ideas of equality; a middle class prevents it</b> (V.1, IV.11).`,
+ polyb:`<b>Checks turn rivalry into balance</b> (VI.18).`,
+ livy:`<b>Rome turns conflict into institutions</b> (II.32, IV).`,
+ plut:`<b>Civil wars end in monarchy.</b>`},
+'philosopher and the city':{
+ herod:`<b>Solon's wisdom ignored by Croesus</b> (I.32).`,
+ plato:`<b>Philosophers must rule, under compulsion</b> (473, 520).`,
+ arist:`<b>Law over the best man; the contemplative vs. political life</b> (III.16, VII).`,
+ plut:`<b>Brutus the philosopher turned assassin.</b>`,
+ tac:`<b>Seneca advising Nero: a "pattern of life" left behind</b> (XV.62).`},
+'Is the city natural':{
+ plato:`<b>The city is the soul written large</b> (369, 433).`,
+ arist:`<b>Natural; the whole is prior to the part; political animal</b> (I.2).`,
+ livy:`<b>The belly fable: city as a body</b> (II.32).`,
+ bible:`<b>A people formed by God's covenant, not nature.</b>`}
+};
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -842,11 +1003,10 @@ function plan(){return `
 
 <h3>Essay strategy</h3>
 <div class="grid">
-<div class="card"><b>Essay 1 (medieval): Farabi · Maimonides · Aquinas</b><br>These are the three you've started reading, and they fit almost every prompt: reason vs. revelation, purpose of law, the ideal ruler/prophet, the few vs. the many, happiness, virtue, use of the Greeks.<br><span class="mute">Use Augustine as the 4th option, swapping out whichever of the three fits the prompt worst. You need him when the prompt is about peace, the two cities, sin and domination, or the limits of earthly politics.</span></div>
+<div class="card"><b>Essay 1 (medieval): pick the 3 of Farabi, Maimonides, Augustine and Aquinas that fit the prompt best.</b><br>Don't be afraid of Augustine: he is a full option, not a last resort. He is strongest on peace, the two cities, sin and domination, Rome, the limits of politics and whether earthly virtue is real. Farabi and Maimonides are strongest on prophecy, the few vs. the many, and philosophy vs. religion. Aquinas fits nearly everything about law.<br><span class="mute">Each essay-1 prompt in the Essays tab lists where all four stand, so you can pick your three in a minute.</span></div>
 <div class="card"><b>Essay 2 (open): Herodotus · Livy · Plato or Aristotle</b><br>Your strongest reading. Backups: Bible (Exodus), Thucydides, Polybius, Plutarch, Tacitus.<br><span class="mute">Augustine is allowed here only if you didn't use him in essay 1. Never reuse an essay-1 author.</span></div>
 </div>
 <p><b>Order of operations in the exam:</b> pick the essay 1 prompt first (the narrower one), note which 3 medievals you used, then pick essay 2 from what's left.</p>
-<p class="mute">Each essay-1 prompt in the Essays tab is outlined with Farabi, Maimonides and Aquinas, plus a "Swap in Augustine" line, so you're covered whichever 3 you choose.</p>
 <h3>How to write an essay that scores</h3>
 <ol class="outl">
 <li><b>Thesis that argues, not lists:</b> "All three X, but they differ on Y because Z." The Z (a reason for the difference) is what makes it a real thesis. Each prompt in the Essays tab has one.</li>
@@ -865,7 +1025,7 @@ function plan(){return `
 <tr><td>3 · 2–2.5 h</td><td>Reading list tab: the targeted passages in your PDFs. Read with the matching ID cards open.</td></tr>
 <tr><td>4 · 90 min</td><td>ID trainer, all authors, shuffled. Mark each card Got it / Shaky / Missed.</td></tr>
 <tr><td>5 · 60 min</td><td>Essays tab: for 4 essay-1 prompts and 2 essay-2 prompts, write the thesis and 3 topic sentences from memory.</td></tr>
-<tr><td>6 · 50 min</td><td>One full timed essay-1 essay (Farabi, Maimonides, Aquinas). Check it against the outline.</td></tr>
+<tr><td>6 · 50 min</td><td>One full timed essay-1 essay, using whichever 3 medievals fit the prompt. Check it against the outline.</td></tr>
 <tr><td>Sleep · 7–8 h</td><td>Seriously.</td></tr>
 <tr><td>Morning · 90 min</td><td>ID trainer: "Missed & shaky" only. Then the theme matrix once through. Stop studying new things 1 hour before.</td></tr>
 </table></div>`}
@@ -927,7 +1087,7 @@ function authors(){
 <h3>Passages (${ps.length})</h3>${ps.map(x=>`<details><summary>${esc(x.w)}</summary><blockquote style="margin-top:8px">${esc(x.q)}</blockquote><p>${esc(x.ans)}</p></details>`).join('')}
 <div class="row" style="margin-top:12px"><button class="pri" id="drill">Drill these in the trainer</button></div>`}
  return `<h2>Authors</h2><p class="mute">In course order. Open one for the summary, ideas, episodes, how to recognize it, connections and its passages.</p>
-<div class="grid">${ORDER.map(k=>`<a class="ac" href="#authors" data-a="${k}"><span class="dot" style="background:${AUTH[k].c}"></span> <strong>${esc(AUTH[k].n)}</strong><span class="mute" style="font-size:14px">${esc(AUTH[k].t)}</span></a>`).join('')}</div>`}
+<div class="grid">${ORDER.map(k=>`<a class="ac" href="#authors" data-a="${k}" style="--c:${AUTH[k].c}"><span class="dot" style="background:${AUTH[k].c}"></span> <strong>${esc(AUTH[k].n)}</strong><span class="mute" style="font-size:14px">${esc(AUTH[k].t)}</span></a>`).join('')}</div>`}
 function authorsWire(){
  document.querySelectorAll('[data-a]').forEach(el=>el.onclick=e=>{e.preventDefault();openA=el.dataset.a;render();scrollTo(0,0)});
  const b=document.getElementById('back');b&&(b.onclick=()=>{openA=null;render()});
@@ -936,10 +1096,11 @@ function authorsWire(){
 
 /* ---------- ESSAYS ---------- */
 function essays(){return `<h2>Essays</h2>
-<p>Each prompt has a ready thesis and a three-author outline with evidence. Practise by covering the outline, writing your own thesis, then checking.</p>
+<p>For each prompt: where every relevant author stands, then a sample thesis and three-author outline. To practise, pick your three from the list, write a thesis, then compare it with the sample.</p>
 ${['Essay 1','Essay 2'].map(sec=>`<h3>${sec==='Essay 1'?'Essay 1: medieval (3 of Farabi, Maimonides, Augustine, Aquinas)':'Essay 2: open (no authors from essay 1)'}</h3>`+PROMPTS.filter(x=>x.sec===sec).map((x,i)=>`<details ${i===0?'open':''}><summary>${esc(x.p)} </summary>
-<p style="margin-top:10px"><b>${esc(x.th)}</b></p>
-<ol class="outl">${x.o.map(([a,t])=>`<li>${chip(a)} ${esc(t)}</li>`).join('')}</ol>
+${(()=>{const k=Object.keys(PV).find(k=>x.p.includes(k));const v=k?PV[k]:null;return v?`<div class="lbl">Where each author stands</div><ul class="views">${ORDER.filter(a=>v[a]).map(a=>`<li>${chip(a)} ${v[a]}</li>`).join('')}</ul>${v._?`<p class="spec">${v._}</p>`:''}`:''})()}
+<div class="lbl">Sample thesis</div><p><b>${esc(x.th)}</b></p>
+<div class="lbl">Sample outline</div><ol class="outl">${x.o.map(([a,t])=>`<li>${chip(a)} ${esc(t)}</li>`).join('')}</ol>
 <p class="mute">${esc(x.alt)}</p></details>`).join('')).join('')}
 <h3>Thesis templates that work for almost any prompt</h3>
 <ul class="outl"><li>"A, B and C all agree that ___, but they disagree about ___ because each locates ___ in a different place (the city / the soul / God)."</li>
