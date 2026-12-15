@@ -1353,6 +1353,146 @@ o:[['herod','I.1; VII.152.'],['thuc','I.1; I.22.'],['livy','Preface.']],
 alt:'Polybius I.1–4; Tacitus I.1, IV.32–35; Plutarch.'}
 ].map(x=>({...x,sec:'Essay 2'}));
 PROMPTS.splice(0,PROMPTS.length,...PROMPTS.filter(x=>x.sec==='Essay 1'),...P2);
+/* Final prompt set: professor's sample prompts first, then a few high-value extras. */
+{
+const byP=s=>PROMPTS.find(x=>x.p.includes(s));
+const pv=s=>{const k=Object.keys(PV).find(k=>k===s);return PV[k]};
+const A=[
+/* A1 */ {...byP('reconcile reason'),v:pv('reconcile reason'),_:pv('reconcile reason')._,
+ p:'How do three of the four understand the relationship between reason (philosophy) and revelation (religion)?'},
+/* A2 */ {p:'What is the highest human end, what role does the political community play in reaching it, and how does each judge the political life?',
+ v:{farabi:`<b>End: perfecting the intellect (happiness), until the soul is free of matter.</b> The city is the indispensable tool: actions assigned by the ruler build good states of soul. <b>Political life is the philosopher's completion:</b> theory without the power to benefit others is "defective" (AH §54); the true philosopher <i>is</i> the ruler (§58).`,
+ maim:`<b>End: knowing God</b> (III.27's "last perfection" of the intellect; III.51 palace). <b>The community secures the welfare of the body</b>, which is "prior in nature and time." <b>Political life is necessary but lower:</b> those perfect only in imagination are "those who govern cities" (II.37); the prophet must legislate, but the goal is contemplation.`,
+ aug:`<b>End: eternal peace with God</b>, which no earthly city gives (XIX). <b>The earthly city's peace is useful to pilgrims</b>, who "use" it on the way (XIX.17). <b>Political life is a duty of love, not a home:</b> "no one ought to be so leisured as to take no thought... for the interest of his neighbour, nor so active as to feel no need for the contemplation of God" (XIX.19); love of glory corrupts it (V.12–15).`,
+ aquinas:`<b>End: beatitude, seeing God</b>, beyond nature. <b>Law and community aim at happiness and the common good</b> (Q90 a2) and make people good (Q92), but can't reach the final end, hence divine law (Q91 a4). <b>Political life is natural and good:</b> living in society is a natural inclination (Q94 a2).`,
+ _:`Spectrum on political life: Farabi (completes philosophy) → Aquinas (natural and good, not final) → Maimonides (necessary, lower) → Augustine (a pilgrim's duty of love).`},
+ th:`Thesis: All four put the highest end beyond the city, in knowing or loving God, but they rank political life very differently depending on whether that end is reached by intellect or by love. Farabi makes political rule the completion of philosophy. Maimonides makes it the necessary but lower first stage, the welfare of the body. Augustine makes it a duty pilgrims perform for their neighbours while their real city is elsewhere.`,
+ o:[['farabi','PR: happiness = the soul freed from matter; habituation like good writing; AH §54 "defective" philosophy; §58 single idea.'],['maim','III.27 two perfections, body prior, soul nobler; II.37 politicians = imagination only; III.51 palace.'],['aug','XIX.13, 17 earthly peace "used"; XIX.19 leisure vs. action; V.12–15 love of glory; XIV.28 two loves.']],
+ alt:'Aquinas: Q90 a2 (happiness, common good), Q91 a4 (supernatural end), Q94 a2 (inclination to society).'},
+/* A3 */ {p:'How do three of the four account for differences among human beings, and what follows politically from those differences?',
+ v:{farabi:`<b>Differences are natural and intellectual.</b> People are made "with unequal powers," so not all can receive the first intelligibles (PR); nations differ by climate and language; elect vs. vulgar (AH §50). <b>Politically:</b> a hierarchy topped by the philosopher-ruler; persuasion for some, compulsion for others; different religions for different nations.`,
+ maim:`<b>Humans are the most varied species.</b> "You can hardly find two individuals who are in any accord" in moral habits (II.40); differences of intellect and imagination make philosophers, prophets and politicians (II.37). <b>Politically:</b> a ruler and a Law are needed to make the differences fit; the Law teaches each "according to their capacity" (III.27).`,
+ aug:`<b>The difference that matters is what people love</b> (two cities, XIV.28), not intellect or rank. By nature humans are equal: God made man to rule animals, not men; slavery comes from sin (XIX.15). <b>Politically:</b> hierarchy exists only for peace and should be service (XIX.14–16); the church is mixed, good and bad (XVIII.49).`,
+ aquinas:`<b>Differences in virtue and in situation.</b> Most have "imperfect virtue"; some are "prone to vice" (Q95 a1, Q96 a2); customs differ (the Germans and robbery, Q94 a4). <b>Politically:</b> laws fit to the people, its customs, time and place; but natural law's first principles are the same for all.`,
+ _:`Natural hierarchy of minds (Farabi, Maimonides) vs. moral differences resting on basic equality (Aquinas, Augustine).`},
+ th:`Thesis: Farabi and Maimonides locate human difference in natural capacity of mind, so their politics is a hierarchy with the wise at the top; Augustine locates it in the will (what we love), so he denies that any natural rank entitles one human to rule another. Aquinas stands between them, fitting law to differences in virtue while insisting on a natural law common to all.`,
+ o:[['farabi','PR first intelligibles & unequal powers; nations differ; AH §50 elect/vulgar; persuasion vs. compulsion.'],['maim','II.40 most varied species → ruler and Law; II.37 three classes; III.27 "according to their capacity."'],['aug','XIV.28 two loves; XIX.15 slavery from sin; XIX.14–16 rule as service.']],
+ alt:'Aquinas: Q94 a4 (same first principles, distorted conclusions), Q95 a1, Q96 a2.'},
+/* A4 */ {p:'How do three of the four use images, parables or figurative language to teach the many, and why can\'t the truth be told plainly?',
+ v:{farabi:`<b>Religion <i>is</i> philosophy in images.</b> The many grasp things "through similitudes that imitate them" and are moved by persuasion, not proof (AH §55); images differ by nation, and some are closer to the truth than others (PR). <b>Why not plainly:</b> most people can't understand essences; images are the only way to get the truth to them.`,
+ maim:`<b>Scripture speaks in equivocal terms and parables</b> (Introduction); the Law gives opinions "some explicitly, some in parables" (III.27) plus beliefs "necessary for political welfare" like God's anger (III.28). He invents his own palace parable (III.51) and writes the Guide with hidden contradictions. <b>Why not plainly:</b> the multitude can't grasp it, and the half-trained would be confused, the "perplexed."`,
+ aug:`<b>The outlier: figures explain, they don't hide.</b> He reads Cain and Abel, Romulus and Remus as figures of the two cities (XV) and the whole work as an image (two cities, pilgrimage). But he attacks Rome's useful religious fictions, and the truth (Christ) is for the humble and simple, not a few experts.`,
+ aquinas:`<b>The Old Law taught through figures</b> of what the New Law makes plain ("foreshadowed in the Old Law," Q91 a5), like a tutor for children. <b>But the basics aren't hidden:</b> natural law is known to all (Q94), and divine law was given so that everyone can know what they need without error (Q91 a4).`,
+ _:`Hide the truth in images for the many's sake (Farabi, Maimonides) vs. reveal it to everyone, using figures to explain (Aquinas, Augustine).`},
+ th:`Thesis: Farabi and Maimonides both think most people can only receive the truth as images, but they disagree about whose images they are. For Farabi the philosopher-legislator makes them; for Maimonides they are already in God's Law and the elite must decode them. Aquinas turns figurative teaching into a stage in history, the Old Law's figures fulfilled by the New Law, so that in the end the truth is meant for everyone.`,
+ o:[['farabi','AH §55 similitudes; §59 "religion for others... philosophy" for himself; PR images closer and further from truth, many religions.'],['maim','Introduction (equivocal terms, perplexity); III.27 parables; III.28 necessary beliefs; III.51 palace parable.'],['aquinas','Q91 a5 Old Law foreshadows the New; tutor for children; Q91 a4 divine law so all can know; Q94 natural law known to all.']],
+ alt:'Augustine: figures of the two cities (XV.1–7); against pagan civil theology; truth for the humble.'},
+/* A5 */ {p:'What is the relationship between earthly and divine (heavenly) rule? Can a political community imitate the order of God or the cosmos?',
+ v:{farabi:`<b>Yes, that is the point of the virtuous city.</b> The universe is a ladder from the First Cause down (PR); the city should copy it, the supreme ruler at the top like the First Cause, ranks below. Revelation flows from the First Cause through the Active Intellect to the ruler.`,
+ maim:`<b>Through the prophet and the divine Law.</b> The prophet receives God's overflow (II.36) and gives a Law that is perfectly balanced, "equibalanced" (II.39); a divine Law aims at the soul as well as the city (II.40). God is the king in the palace (III.51).`,
+ aug:`<b>Only as a shadow.</b> The heavenly city's peace is "perfectly ordered and perfectly harmonious fellowship in the enjoyment of God"; earthly peace is a partial copy (XIX.13). The universe's peace is "the tranquillity of order." Earthly rulers can serve in love (XIV.28) but no earthly city is the city of God.`,
+ aquinas:`<b>By participation.</b> God's reason "governs the entire community of the universe" like a ruler (Q91 a1): the eternal law. Natural law is our share in it, human law derives from it, and every just law comes from it (Q93 a3); but human law can't attain it fully.`,
+ _:`Copy by structure (Farabi) → by divine Law (Maimonides) → by participation (Aquinas) → only a shadow (Augustine).`},
+ th:`Thesis: All four describe a cosmos ruled by God, but they differ on how closely a city can mirror it. Farabi's virtuous city copies the cosmic hierarchy directly through a ruler joined to the Active Intellect. Aquinas has human law share in God's eternal law at one remove. Augustine denies that any earthly city can do more than keep a shadow of heavenly peace. The more an author trusts human reason, the closer the city comes to God.`,
+ o:[['farabi','PR cosmic ladder; supreme ruler & revelation; virtuous city ranks.'],['aquinas','Q91 a1 God governs "the entire community of the universe"; Q91 a2 participation; Q93 a3; Q96 a2 limits.'],['aug','XIX.13 peace & tranquillity of order; XIX.17 earthly peace used; XIV.28 two loves; XVIII.49 mixed church.']],
+ alt:'Maimonides: II.36–40 prophecy and divine Law; II.39 "equibalanced"; III.51 palace.'},
+/* A6 */ {p:'How do three of the four judge non-ideal regimes or cities, and how do they describe the ideal one?',
+ v:{farabi:`<b>The most detailed map of bad cities.</b> Ignorant cities (chasing necessities, wealth, pleasure, honor, domination or freedom), immoral cities (know the truth, act badly), erring cities (false images), and the weeds. The democratic city has the most good and evil and is the easiest to rebuild into a virtuous one. <b>Ideal:</b> the virtuous city under the philosopher-imam; second best, the "prince of the law."`,
+ maim:`<b>Judges laws rather than cities.</b> A nomos aims only at order and is made by men perfect only in imagination; false prophets plagiarize (II.40). <b>Ideal:</b> the Law of Moses, perfect, balanced, never to be replaced (II.39), aiming at body and soul (III.27).`,
+ aug:`<b>Every earthly city falls short.</b> Without justice, kingdoms are gangs (IV.4); Rome was never a true commonwealth by Cicero's standard (XIX.21), but is a "people" united by what it loves, judged by how good those loves are (XIX.24). <b>Ideal:</b> the heavenly city, not on earth; Christian emperors can rule well (V.24).`,
+ aquinas:`<b>Grades of law, not just good and bad.</b> Law serving the ruler makes people good only "relative to the regime"; tyrannical law is "a perversion of law" but keeps some nature of law (Q92 a1); unjust laws don't bind in conscience (Q96 a4). <b>Ideal:</b> law that is reasonable, for the common good, suited to an imperfect people (Q90, Q96 a2).`,
+ _:`Farabi and Augustine judge whole cities by their ends (happiness / love); Maimonides and Aquinas judge their laws.`},
+ th:`Thesis: Farabi, Augustine and Aquinas all judge regimes by what they aim at, but differ on whether the ideal can exist on earth. Farabi's virtuous city is possible, and even a democracy contains its seeds. Augustine's ideal city exists only beyond history, so every earthly regime is measured by the quality of its loves. Aquinas grades real regimes by how far their laws serve the common good.`,
+ o:[['farabi','PR ignorant/immoral/erring cities, weeds; democratic city; virtuous city; prince of the law.'],['aug','IV.4; XIX.21; XIX.24; V.24; XIV.28.'],['aquinas','Q92 a1 ad 4; Q96 a2, a4; Q95 a3 Isidore\'s qualities.']],
+ alt:'Maimonides: II.39 perfect Law; II.40 nomos vs. divine Law.'}
+].map(x=>({...x,sec:'Essay 1',sample:true}));
+
+/* Essay 1 extras */
+const A_extra=[
+ {...byP('purpose of law, and how does divine'),v:pv('purpose of law, and how does divine'),_:pv('purpose of law, and how does divine')._,
+  p:'What is the purpose of law, and can law make people virtuous? (the professor hinted at "the role of law in inculcating virtue")'},
+ {...byP('Greek philosophical tradition'),v:pv('Greek philosophical tradition'),_:pv('Greek philosophical tradition')._}
+].map(x=>({...x,sec:'Essay 1'}));
+
+const rel=P2.find(x=>x.p.startsWith('Religion and political order'));
+const hist=P2.find(x=>x.p.startsWith('Why write history'));
+const fort=P2.find(x=>x.p.startsWith('What drives history'));
+const found=P2.find(x=>x.p.startsWith('Becoming a people'));
+const B=[
+/* B1 */ {...found,p:'How do the authors use the founding of a people or city to explain its character?',
+ v:{...found.v,thuc:`<b>Athens' character comes from its Persian War choices:</b> abandoning the city for the ships made them restless, daring innovators (I.70, I.73–75).`},
+ th:`Thesis: Exodus, Livy and Plato all treat the founding as the moment that stamps a people's lasting character. Israel's birth in slavery and covenant makes a people that is "stiff-necked" yet bound to God's law. Rome's founding in an asylum of outsiders, stolen Sabine wives and a fratricide makes it violent but open to outsiders and good at compromise. Plato's founders know this, which is why they invent a founding myth.`},
+/* B2 */ {...rel,p:'What role does religion or piety play in holding a political community together?',
+ v:{...rel.v,aug:`<b>Roman piety couldn't save Rome</b> (the gods didn't prevent the sack) or make it just; only worship of the true God gives true justice (XIX.21).`}},
+/* B3 */ {p:'Are free peoples stronger or weaker than those ruled by one man?',
+ v:{bible:`<b>Freed Israel is weak at first:</b> it murmurs for Egypt (Ex 16) and builds the calf (Ex 32) until bound by covenant law under Moses; Pharaoh's Egypt, run by Joseph, is powerful but enslaved (Gen 47).`,
+ herod:`<b>Stronger.</b> Free Greeks obey law and fight for themselves, while Persians are driven by the whip (VII.103–104); Athens' free choice decides the war (VII.139). Otanes: one man is unaccountable (III.80).`,
+ thuc:`<b>Stronger but unstable.</b> Athenian daring and innovation (I.70; II.37–41) vs. a democracy that changes its mind (Mytilene), can't govern an empire (Cleon, III.37) and follows demagogues into Sicily; at its best under one "first citizen" (II.65).`,
+ plato:`<b>Weaker:</b> democracy's freedom slides into tyranny (557–564).`,
+ arist:`<b>The many together can judge better than one</b> (III.11), but law, not the many or one man, should rule (III.16).`,
+ polyb:`<b>Strongest is the mix:</b> Rome's balance makes it irresistible in crisis (VI.18).`,
+ livy:`<b>Stronger once ready:</b> the Republic grows great after the kings (II.1), but liberty given too early would have ruined Rome; dictators in emergencies.`,
+ plut:`<b>Freedom collapses into civil war</b>, so Rome "required a monarchy" (Brutus 47).`,
+ tac:`<b>One-man rule brings peace and weakness:</b> the elite grows servile (I.2); "monotonous" downfalls (IV.33).`},
+ _:`Free peoples have more energy and courage (Herodotus, Thucydides, Livy); one-man rule has more stability but less virtue (Plutarch, Tacitus).`,
+ th:`Thesis: Herodotus, Thucydides and Tacitus all suggest freedom gives a people energy that one-man rule cannot, but they disagree on whether freedom can last. Herodotus' free Greeks defeat Persia because each man fights for his own law. Thucydides' Athens shows the same energy turning reckless without a Pericles. Tacitus shows the price of the alternative: one man brings peace but drains the people of courage and honesty.`,
+ o:[['herod','VII.103–104 Demaratus; VII.139; III.80 Otanes; VIII.83 Salamis.'],['thuc','I.70; II.37–41; II.65; III.37; VII.87.'],['tac','I.2; IV.33; IV.35 Cordus; XV.62 Seneca.']],
+ alt:'Livy II.1; Polybius VI.18; Plutarch (Caesar 57, Brutus 47); Plato 557–564.'},
+/* B4 */ {...hist,p:'How do historians claim authority for their accounts, and how does each one\'s method shape what he teaches?',
+ v:{herod:`<b>Authority from inquiry</b> (historia): traveling, asking, comparing what he saw and heard; he reports several versions (VII.152). <b>So he teaches</b> wonder at many peoples' customs, and the pattern of fortune.`,
+ thuc:`<b>Authority from being there and checking:</b> a participant who tested every report; speeches give "what was called for" (I.22). <b>So he teaches</b> lasting patterns of power and human nature, a "possession for ever."`,
+ polyb:`<b>Authority from the whole view:</b> only universal history shows Fortune's design (I.4); he criticizes partisan historians. <b>So he teaches</b> causes, the constitution, and how to bear fortune (I.1).`,
+ livy:`<b>Authority from tradition:</b> he admits the founding stories are closer to poetry than to records but lets them stand (Preface). <b>So he teaches</b> moral examples to imitate and avoid.`,
+ plut:`<b>Authority from character:</b> "not histories but lives"; a small saying reveals more than a battle. <b>So he teaches</b> virtue and vice.`,
+ tac:`<b>Authority from impartiality:</b> "without indignation or partisanship" (I.1); senate records. <b>So he teaches</b> moral judgment of rulers, and that history outlives tyranny (IV.35).`,
+ bible:`<b>Authority from God and tradition:</b> an all-knowing narrator; "never since has there arisen a prophet... like Moses" (Deut 34).`},
+ _:`Hearsay checked by inquiry (Herodotus) → eyewitness accuracy (Thucydides) → whole-world view (Polybius) → tradition and moral use (Livy, Plutarch) → impartial judgment (Tacitus).`,
+ th:`Thesis: Herodotus, Thucydides and Livy each base their authority on a different source, and that source decides what lesson they can teach. Herodotus' inquiry into many peoples' stories teaches the variety of custom and the turning of fortune. Thucydides' insistence on checked facts lets him claim lessons about human nature that hold "for ever." Livy's open reliance on tradition frees him to teach by moral example rather than by proof.`,
+ o:[['herod','I.1; VII.152; III.38.'],['thuc','I.1; I.22; I.23.'],['livy','Preface.']],
+ alt:'Polybius I.1–4; Plutarch; Tacitus I.1, IV.32–35.'},
+/* B5 */ {p:'What causes empires to grow and to decay?',
+ v:{herod:`<b>Grow by ambition; fall by hubris and fortune.</b> "Great cities become small" (I.5); Xerxes' borderless empire (VII.8) and the god who thwarts the great (VII.10).`,
+ thuc:`<b>Grow by fear, honor and interest</b> (I.75–76); <b>decay by overreach and internal division:</b> Pericles' successors, Sicily (II.65; VII.87).`,
+ plato:`<b>The "feverish" city's appetites demand more land, so war</b> (373); regimes decay by their own excess (VIII).`,
+ polyb:`<b>Grow by a balanced constitution and Fortune</b> (I.4; VI); <b>decay by the natural cycle</b> (VI.9).`,
+ livy:`<b>Grow by virtue, piety and absorbing outsiders; decay by wealth and luxury</b> (Preface).`,
+ plut:`<b>One man's ambition</b> (Caesar) in a Republic already corrupt (Caesar 28).`,
+ tac:`<b>The empire survives but rots inside:</b> servility, informers, tyranny (I.2; IV.32–35).`,
+ aug:`<b>Empires are given by God</b>; Rome grew through love of glory (V.12–15) and lust for domination; without justice, great robberies (IV.4).`},
+ _:`Natural cycle (Herodotus, Polybius, Plato) vs. human psychology (Thucydides) vs. morals (Livy) vs. providence (Augustine).`,
+ th:`Thesis: Herodotus, Thucydides and Livy agree that the forces that build an empire also destroy it, but they name different forces. For Herodotus it is ambition that turns into hubris. For Thucydides it is fear, honour and interest, which drive expansion and then overreach. For Livy it is the wealth conquest brings, which corrupts the virtue that won it.`,
+ o:[['herod','I.5; VII.8–10; I.32 Croesus.'],['thuc','I.23; I.75–76; II.65; V.89; VII.87.'],['livy','Preface; Book V (Veii, the Gauls).']],
+ alt:'Polybius VI.9; Plato 373 and VIII; Plutarch; Tacitus; Augustine IV.4, V.12–15 (if not used in essay 1).'},
+/* B6 */ {p:'How do these texts portray the relationship between private virtue or family and public duty?',
+ v:{bible:`<b>Family becomes nation.</b> Joseph forgives his brothers and saves the family (Gen 45, 50); at the calf the Levites must kill "your brother, your friend, and your neighbor" for God (Ex 32:27–29).`,
+ herod:`<b>Happiest is the citizen-father:</b> Tellus had good sons and died for Athens (I.32); Cleobis and Biton honor their mother. Candaules' private desire destroys his throne (I.8–12).`,
+ thuc:`<b>Private grief serves public glory:</b> parents should have more children for the city; widows should be "least talked about" (II.44–45). Alcibiades' private extravagance makes Athens distrust him (VI.15).`,
+ plato:`<b>Abolish the family</b> for the guardians so private loyalty can't rival the city (V).`,
+ arist:`<b>The household is the city's building block;</b> against Plato, "what is common to the greatest number gets the least care" (II.3); good man vs. good citizen (III.4).`,
+ livy:`<b>Public duty over family:</b> Brutus executes his sons (II.5); Horatius kills his sister (I.26); Lucretia and Verginia: private virtue founds public liberty.`,
+ plut:`<b>Brutus kills his friend and benefactor Caesar for Rome;</b> Porcia claims a share in public danger (Brutus 13).`,
+ tac:`<b>Family destroyed by power:</b> Nero kills his mother (XIV.8); Seneca's private virtue vs. public complicity (XV.62).`,
+ aug:`<b>Roman sacrifice of family for glory</b> (Brutus' sons, V.18; Lucretia, I.19) shows how much more Christians owe the heavenly city.`},
+ _:`Family sacrificed to the city (Livy, Plato, Thucydides) vs. family as the city's foundation (Aristotle, Herodotus, Bible) vs. family destroyed by power (Tacitus).`,
+ th:`Thesis: Livy, Plato and Aristotle all see family loyalty as a rival to public duty, but they handle the rivalry differently. Livy's heroes win Roman greatness by sacrificing their own children. Plato removes the rivalry by abolishing the family for rulers. Aristotle objects that a city without households loses the private attachments that make people care at all.`,
+ o:[['livy','II.5 Brutus\' sons; I.26 Horatius; I.58 Lucretia; Verginia.'],['plato','V guardians, no private families or property.'],['arist','I.2 household → city; II.3 critique of common property; III.4.']],
+ alt:'Thucydides II.44–45; Herodotus I.32; Plutarch (Brutus, Porcia); Tacitus (Agrippina, Seneca); Bible (Joseph; Ex 32).'},
+/* B7 */ {...fort,p:'Is fortune or human choice the stronger force in political life?',
+ v:{...fort.v,aug:`<b>Neither, it's providence:</b> not fortune or fate but God gives kingdoms (V.1–11, 21).`,
+ plato:`<b>Choice:</b> regimes decay through human excess (VIII); the guardians' education is meant to shape choices.`,
+ arist:`<b>Choice and prudence:</b> regimes change through faction that wise legislators can prevent (V).`}}
+].map(x=>({...x,sec:'Essay 2',sample:true}));
+
+/* Essay 2 extras */
+const who=P2.find(x=>x.p.startsWith('Who should rule'));
+const B_extra=[
+ {...who,p:'Who should rule, and what is the best constitution? (one, few, many, the wise, or the law)'},
+ P2.find(x=>x.p.startsWith('Part and whole')),
+ P2.find(x=>x.p.startsWith('Leadership'))
+].map(x=>({...x,sec:'Essay 2'}));
+
+PROMPTS.splice(0,PROMPTS.length,...A,...A_extra,...B,...B_extra);
+}
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1484,8 +1624,8 @@ function authorsWire(){
 
 /* ---------- ESSAYS ---------- */
 function essays(){return `<h2>Essays</h2>
-<p>For each prompt: where every relevant author stands, then a sample thesis and three-author outline. To practise, pick your three from the list, write a thesis, then compare it with the sample.</p>
-${['Essay 1','Essay 2'].map(sec=>`<h3>${sec==='Essay 1'?'Essay 1: medieval (3 of Farabi, Maimonides, Augustine, Aquinas)':'Essay 2: open (no authors from essay 1)'}</h3>`+PROMPTS.filter(x=>x.sec===sec).map((x,i)=>`<details ${i===0?'open':''}><summary>${esc(x.p)} </summary>
+<p>Your professor's sample prompts come first in each section, then a few extra high-value ones. Each has where every relevant author stands, a spectrum line, a sample thesis and a three-author outline. To practise, pick your three authors from the list, write a thesis, then compare it with the sample.</p>
+${['Essay 1','Essay 2'].map(sec=>`<h3>${sec==='Essay 1'?'Essay 1: medieval (3 of Farabi, Maimonides, Augustine, Aquinas)':'Essay 2: open (no authors from essay 1)'}</h3>`+PROMPTS.filter(x=>x.sec===sec).map((x,i,arr)=>`${i===0?'<div class="lbl">From your sample prompts</div>':''}${!x.sample&&arr[i-1]&&arr[i-1].sample?'<div class="lbl" style="margin-top:22px">More high-value practice</div>':''}<details><summary>${x.sample?'<span class="pill">Sample prompt</span> ':''}${esc(x.p)}</summary>
 ${(()=>{const k=x.v?null:Object.keys(PV).find(k=>x.p.includes(k));const v=x.v?{...x.v,_:x._}:(k?PV[k]:null);return v?`<div class="lbl">Where each author stands</div><ul class="views">${ORDER.filter(a=>v[a]).map(a=>`<li>${chip(a)} ${v[a]}</li>`).join('')}</ul>${v._?`<p class="spec">${v._}</p>`:''}`:''})()}
 <div class="lbl">Sample thesis</div><p><b>${esc(x.th)}</b></p>
 <div class="lbl">Sample outline</div><ol class="outl">${x.o.map(([a,t])=>`<li>${chip(a)} ${esc(t)}</li>`).join('')}</ol>
