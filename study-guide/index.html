@@ -56,6 +56,9 @@ blockquote{margin:0;padding:20px 24px;background:var(--quote);border:1px solid v
 .ac:hover{border-color:var(--bronze)} .ac strong{display:block;font:700 17px Cinzel,serif;letter-spacing:.03em;margin:2px 0}
 table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)} th,td{border:1px solid var(--line);padding:9px;vertical-align:top;text-align:left} th{background:var(--panel);font:700 14px Cinzel,serif;letter-spacing:.04em}
 .tw{overflow-x:auto}
+.cmp{min-width:1000px}.cmp th:nth-child(1){width:105px}.cmp th:nth-child(3){width:32%}.cmp td{vertical-align:top;font-size:.93em}.cmp td ul{margin:0;padding-left:1.1em}.cmp td li{margin-bottom:4px}
+@media (max-width:760px){.cmp{min-width:0}.cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:auto}.cmp tr{border:1px solid var(--line,#ccc);border-radius:10px;margin:12px 0;padding:6px 10px}.cmp td{border:0;padding:6px 0}.cmp td::before{content:attr(data-l);display:block;font-family:Cinzel,serif;font-size:.75em;letter-spacing:.06em;color:var(--acc);margin-bottom:2px}}
+
 .outl li{margin:7px 0}
 details{border:1px solid var(--line);border-radius:2px;padding:12px 16px;margin:10px 0;background:var(--card)}
 summary{cursor:pointer;font-weight:600;min-height:28px}
@@ -1525,12 +1528,118 @@ const RUB=[
 const gradeOf=(sc,auth)=>{let g=sc>=10?'A':sc>=9?'A-':sc>=8?'B+':sc>=7?'B':sc>=6?'B-':sc>=5?'C+':sc>=4?'C':'Needs work';
  if(auth===0&&['A','A-','B+','B','B-'].includes(g))g='C+';return g};
 const GDESC={'A':'Full credit: precise source, clear context, and real insight into how the passage fits the course.','A-':'Excellent; one element (often location or a connection) a little thin.','B+':'Solid identification and understanding; significance could go deeper or link outward.','B':'Right author and work, adequate context, but significance is generic.','B-':'Identified, but context or understanding has gaps.','C+':'Partial: misattributed or thin, with some understanding shown.','C':'Mostly summary or guesswork.','Needs work':'Reread the card and the author page.'};
+/* Deep comparison tables (essay 2; at most one medieval per table) */
+const CMP=[
+{k:'best',n:'The best city',q:'What is the best city or society, and what makes it best?',
+ spec:'One wise ruler (Farabi, Plato) → rule of law resting on the middle many (Aristotle) → balance of power among one, few and many (Polybius).',
+ th:'Plato and Farabi judge the best city by whether it makes people wise and good, and so hand it to one rare knower; Aristotle and Polybius judge it by whether it can work and last, and so build it out of ordinary people and checks. The deeper split is whether the best city is designed from knowledge of the Good or assembled from human weakness.',
+ rows:[
+ ['plato','The "city in speech": each of three classes does the one job its nature fits it for, and philosophers who know the Good rule without wanting to. The guardians own nothing and share wives and children so nothing private divides them.',
+  `<ul><li>"Doing one's own job, and not trying to do other people's jobs for them, is justice" (IV, 433a–b).</li><li>Rulers / auxiliaries / producers mirror reason / spirit / appetite (IV, 441–444).</li><li>"No end to suffering… unless either philosophers become kings… or… kings and rulers become real, true philosophers" (V, 473c–d).</li><li>The noble lie of the metals keeps everyone content in his class (III, 414–415).</li><li>Only possible if rulers have "a better life than ruling": a city "ruled by those who are truly rich. Not rich in money, but in a good and wise life" (VII, 521a).</li></ul>`,
+  'The city is the soul written large. A good soul is one ruled by reason, so the good city is one ruled by the wisest. Unity is the greatest good and private property and family the greatest source of faction, so they are abolished for the rulers.',
+  'Rests on a philosopher who may never appear, a lie told to the citizens, and the end of the family. Socrates calls it a pattern "in speech," and in VIII admits even it will decay.',
+  'Aristotle II.2–5 (too much unity destroys a city). Farabi copies it. Augustine: true justice only in the city of God.'],
+ ['arist','Two answers. In principle, a city where citizens have leisure for virtue (VII). In practice, a "polity": a mix of oligarchy and democracy, ruled by law and anchored by a large middle class.',
+  `<ul><li>The city exists "not only for the sake of living but rather primarily for the sake of living well," not for trade or alliance (III.9); "for the sake of noble actions, not for the sake of living together" (III.9).</li><li>"Man is the best of the animals when completed, [but] when separated from law and adjudication he is the worst of all" (I.2).</li><li>"The middling sort of life is best"; the middle is "readiest to obey reason"; without it you get "a city not of free persons but of slaves and masters, the ones consumed by envy, the others by contempt" (IV.11).</li><li>"Law is intellect without appetite" (III.16). The many, pooled, can judge better than the few (the potluck, III.11).</li></ul>`,
+  'Humans are political animals, so the city completes them. Virtue is a mean, and the middle class is the political mean: neither arrogant nor envious, it can rule and be ruled, which is what friendship among equal citizens needs.',
+  'Its citizens exclude natural slaves, women and laborers (I.4–7, III.5). The "best regime" and the "best for most cities" pull apart.',
+  'Plato (rule of law and the many vs. rule of wisdom). Polybius (also a mix, but for stability rather than virtue). Aquinas borrows the common good.'],
+ ['polyb','The mixed constitution: Rome balances consuls (the monarchic part), Senate (the aristocratic part) and people (the democratic part) so each checks the others. The best regime is the one that lasts and wins.',
+  `<ul><li>Every simple constitution has "its own inherent and inseparable vice," "just as rust eats away iron" (VI.10).</li><li>Lycurgus "combined in it all the virtues and distinctive features of the best governments, so that no one principle should become preponderant" (VI.10).</li><li>Rome reached the same result not by theory but through long struggle (VI.10); the powers of consuls, Senate and people (VI.11–17).</li><li>In a crisis the parts cooperate, so the constitution "possesses an irresistible power to achieve any goal it has set itself" (VI.18).</li></ul>`,
+  'Every simple regime decays along a natural cycle, so the best regime is one built to stall the cycle. The proof is success: Rome conquered the known world in under 53 years (I.1).',
+  'Even the mix decays: in prosperity the people "are corrupted by flattery and idleness and become insolent and overbearing" (VI.18). It measures a city by power and durability, not by the souls of its citizens.',
+  'Aristotle (polity). Herodotus III.80–82 (one / few / many). Tacitus IV.33: a mix is "easier to applaud than to achieve… it cannot last long."'],
+ ['farabi','The "virtuous city": a community whose members cooperate toward true happiness (perfecting the intellect), ruled by one supreme ruler who is philosopher, prince, legislator and imam at once. Religion teaches the many the same truths in images.',
+  `<ul><li>"The idea of the Philosopher, Supreme Ruler, Prince, Legislator, and Imam is but a single idea" (AH §58).</li><li>Religion is an imitation of philosophy, and philosophy comes first (AH §55).</li><li>Revelation = the ruler's intellect joined to the Active Intellect (PR).</li><li>There can be "virtuous nations and virtuous cities whose religions are different" (PR).</li><li>Without a living philosopher, rule by a "prince of the law" who follows past rulers' written laws (PR).</li><li>Ranking of bad cities: ignorant (incl. timocratic, despotic, democratic), immoral, erring; plus "Weeds" inside the virtuous city (PR).</li></ul>`,
+  'The city should copy the order of the cosmos: one first cause at the top, everything arranged beneath it. People differ in nature, so each is taught truth in the form they can take in: demonstration for the few, images for the many.',
+  'Depends on a ruler as rare as Plato\'s. Most citizens hold the truth only as images. He admits the democratic city, though ignorant, looks like "an embroidered garment" and can breed philosophers.',
+  'Plato (direct heir). Aristotle (rule of equals vs. rule of one). Augustine (no earthly city is truly virtuous).']],
+ also:'Herodotus III.80–82 (constitutional debate); Livy II.32 (Menenius Agrippa\'s belly fable: concord between orders) and II.1 (laws "more powerful than men"); Augustine XIX.13 and XIX.17 (earthly peace as the most any earthly city can reach).'},
+
+{k:'ruler',n:'The ideal ruler',q:'Who is the ideal ruler, and what qualifies him to rule?',
+ spec:'Knowledge alone (Plato) → knowledge plus the power to persuade (Pericles) → knowledge plus imagination that turns truth into law (Maimonides) → distrust of any ruler; let law rule (Aristotle).',
+ th:'Every author agrees the ideal ruler must know what is good; they split on how that knowledge reaches everyone else. Plato bridges the gap with a lie, Thucydides with speech, Maimonides with prophecy and law, and Aristotle doubts any person can be trusted with it and puts law in the ruler\'s place.',
+ rows:[
+ ['plato','The philosopher-king: someone who knows the Good itself, and who for that very reason does not want to rule.',
+  `<ul><li>Philosophers must become kings or kings philosophers (V, 473c–d).</li><li>Ship of state: the true navigator is mocked as a "stargazer" by sailors fighting for the helm (VI, 488).</li><li>Rulers approach ruling "as something unavoidable – just the opposite of the people who rule in every city at the moment" (VII, 520e).</li><li>"Ruling must be courted only by those who are not in love with her" (VII, 521b).</li><li>Guardians like good dogs: gentle to friends, fierce to enemies (II, 375); rulers may use the noble lie (III, 414).</li></ul>`,
+  'Only knowledge of the Good qualifies anyone to rule. Someone who wants office wants to take something from it; "beggars" who see office as plunder make ruling "something to be fought over" (521a). The unwilling ruler cannot be bought.',
+  'The philosopher must be forced back down into the Cave (520). Knowledge is not enough to persuade, so the ruler lies.',
+  'Aristotle (law over persons). Thucydides\' Pericles (persuasion rather than lies). Farabi and Maimonides (philosopher plus imagination).'],
+ ['arist','Ideally law rules, with officials as its guardians. Among free equals, citizens take turns ruling and being ruled. Only a person so superior he is "like a god among human beings" should rule as king.',
+  `<ul><li>"One who asks law to rule… seems to be asking god and intellect alone to rule, while one who asks man adds the beast… spiritedness perverts rulers and the best men. Hence law is intellect without appetite" (III.16).</li><li>Correct regimes rule for "the common advantage," deviant ones for the rulers (III.6–7).</li><li>For the person of outstanding virtue "there is no law—they themselves are law" (III.13).</li><li>The good man and the good citizen coincide only in the ruler, whose special virtue is prudence (III.4).</li></ul>`,
+  'Even the best human ruler has appetite and anger, while law is reason without passion. But law is general and cannot foresee every case, so prudent rulers must apply it.',
+  'The god-among-men exception reopens the door to Plato\'s king. Law needs human judgment to work.',
+  'Plato (wisdom above law). Herodotus\' Darius (III.82, monarchy best). Aquinas Q96 (the ruler is under the "directive force" of law).'],
+ ['thuc','Pericles: the statesman who combines foresight, eloquence, patriotism and honesty, and so can lead a democracy instead of following it.',
+  `<ul><li>"It was he who led them, rather than they who led him… he never sought power from any wrong motive… he was under no necessity of flattering them… able to speak angrily to them and to contradict them" (II.65).</li><li>"In what was nominally a democracy, power was really in the hands of the first citizen" (II.65).</li><li>His own claim: "as much ability as anyone else to see what ought to be done and to explain what he sees, one who loves his city and one who is above being influenced by money" (II.60).</li><li>His successors "each… aimed at occupying the first place, adopted methods of demagogy" and lost Sicily (II.65).</li></ul>`,
+  'In a democracy a ruler\'s only power is persuasion. The ideal ruler checks the crowd\'s moods: deflating overconfidence and lifting despair. Knowing what is right without being able to explain it is useless (II.60).',
+  'Pericles still rules an empire he admits Athens holds "down by force: it may have been wrong to take it" (II.63), and his war plan crowded Athens before the plague. The ideal ruler depends on one irreplaceable man.',
+  'Plato (philosopher who lies vs. statesman who persuades). Plutarch (Caesar\'s ambition vs. Brutus\' virtue). Herodotus\' Themistocles.'],
+ ['maim','The prophet-lawgiver, above all Moses: a perfect intellect joined to a perfect imagination and good character, who gives a Law that orders society and teaches true beliefs.',
+  `<ul><li>Prophecy is "an overflow overflowing from God… through the intermediation of the Active Intellect, toward the rational faculty in the first place and thereafter toward the imaginative faculty" (II.36).</li><li>Philosophers have intellect only; legislators, diviners and politicians have imagination only; prophets have both (II.37).</li><li>"Man is political by nature," yet individuals differ so much that "you can hardly find two… in any accord," so society needs a ruler who sets one measure for all (II.40).</li><li>The Law is "equibalanced," free of excess and deficiency (II.39), and aims at the welfare of the body and the welfare of the soul (III.27).</li><li>A merely human nomos aims only at bodily order; a divine Law also aims at correct opinions (II.40).</li></ul>`,
+  'Knowledge reaches the many only if it is put into images and commandments. The ideal ruler is the person who can do both, so his laws make people orderly first and wise second.',
+  'The ideal ruler lies in the past: the Law of Moses is final and "there never will be" another (II.39). Later leaders interpret; they do not legislate.',
+  'Farabi (same model, but several religions possible). Plato (philosopher without imagination). Exodus and Deuteronomy (Moses).']],
+ also:'Livy (Romulus, Numa, Brutus, Camillus: Rome needed different founders in turn); Plutarch (Caesar\'s ambition vs. Brutus\' virtue; Rome "curable only by a monarchy," Caesar 28); Herodotus (Darius III.82; Xerxes vs. Artabanus VII.10); Farabi; Aquinas Q90 a3 (only the whole people or one who has care of it can make law).'},
+
+{k:'justice',n:'What justice is',q:'What is justice? Natural order, human convention, or the interest of the strong?',
+ spec:'Justice as the right order of the soul, completed only by God (Augustine) → the right order of soul and city (Plato) → proportional equality within a city (Aristotle) → the rule of the stronger, with justice only between equals (Thucydides\' Athenians).',
+ th:'Thucydides\' Athenians say justice is real only between equals in power. Plato, Aristotle and Augustine each answer them by locating justice in an order deeper than power: the soul (Plato), the city\'s purpose (Aristotle), and God (Augustine). But each answer is harder to achieve on earth than the last.',
+ rows:[
+ ['plato','Justice is each part doing its own job: in the city, each class; in the soul, reason ruling spirit and appetite. It is good in itself and makes its possessor happy.',
+  `<ul><li>Rejected views: Cephalus (tell the truth, pay debts), Polemarchus (help friends, harm enemies), Thrasymachus (justice is "what is good for the stronger," I, 338c).</li><li>Glaucon's Ring of Gyges: people are just only out of fear of being caught (II, 359).</li><li>"Justice is this business of everyone performing his own task" (IV, 433b).</li><li>Justice in the soul is its health; injustice is civil war among its parts (IV, 441–444).</li></ul>`,
+  'Justice is an inner order, not a set of rules for behavior. A person whose reason rules is at peace with himself, while the tyrant who has everything is the most enslaved.',
+  'In the city it requires classes fixed by a lie and rulers forced to rule. Is it just to the producers, who never share in ruling?',
+  'Thucydides\' Athenians (Thrasymachus in practice). Aristotle (distribution rather than inner order). Augustine (adds God to the top of the order).'],
+ ['thuc','For the Athenians in his speeches, justice applies only between equals in power. Between unequals, the strong rule by a law of nature that no one made.',
+  `<ul><li>"The standard of justice depends on the equality of power to compel and that in fact the strong do what they have the power to do and the weak accept what they have to accept" (V.89, Melian Dialogue).</li><li>"A general and necessary law of nature to rule wherever one can. This is not a law that we made ourselves" (V.105).</li><li>"It has always been a rule that the weak should be subject to the strong"; they hold empire from "security, honour, and self-interest" (I.76).</li><li>At Corcyra "words, too, had to change their usual meanings"; "love of power, operating through greed and through personal ambition, was the cause of all these evils" (III.82).</li></ul>`,
+  'Fear, honor and interest drive states (I.75–76), so appeals to justice are a luxury of equals. But Thucydides places Melos just before the Sicilian disaster, which reads like a silent judgment on Athenian overreach.',
+  'Are these Thucydides\' views or his characters\'? The Funeral Oration praises obedience to law, "especially those which are for the protection of the oppressed" (II.37).',
+  'Plato\'s Thrasymachus. Augustine IV.4 (agrees states act like robbers, but calls it injustice). Herodotus (nemesis for hubris).'],
+ ['arist','Justice is equality, but for equals. It means giving equal things to equals and unequal things to unequals, judged by what each contributes to the city\'s purpose: living well.',
+  `<ul><li>"Justice is held to be equality, and it is, but for equals and not for all; and inequality is held to be just and is indeed, but for unequals" (III.9).</li><li>Oligarchs think inequality in wealth means inequality in everything; democrats think equality in freedom means equality in everything. Both hold a partial truth (III.9).</li><li>The city exists "for the sake of noble actions," so those who contribute most to them deserve more honor (III.9).</li><li>"The political good is justice, and this is the common advantage" (III.12).</li></ul>`,
+  'Justice is political: it depends on what the city is for. Because the city aims at virtue, virtue is the right measure for distributing offices, not wealth or free birth alone.',
+  'The equality-for-equals principle also justifies natural slavery (I.5) and excluding women. Who decides who is "equal"?',
+  'Plato (inner order vs. fair distribution). Aquinas (common good, from "the Philosopher"). Thucydides (power vs. merit as the measure).'],
+ ['aug','True justice "assigns to everyone his due," and God is owed worship. So no state that turns people from God, Rome included, has true justice; without justice a kingdom is just a robber band.',
+  `<ul><li>"Remove justice, and what are kingdoms but gangs of criminals on a large scale?" A gang becomes a kingdom "not by the renouncing of aggression but by the attainment of impunity" (IV.4).</li><li>The pirate to Alexander: "Because I do it with a tiny craft, I'm called a pirate: because you have a mighty navy, you're called an emperor" (IV.4).</li><li>"Justice is that virtue which assigns to everyone his due. Then what kind of justice is it that takes a man away from the true God…?" So "there never was a Roman commonwealth" (XIX.21).</li><li>Redefined: a people is "a multitude of rational beings united by a common agreement on the objects of their love" (XIX.24).</li></ul>`,
+  'Justice is right order: soul over body, reason over vice, and the whole person under God. Remove the top of the order and every lower justice is counterfeit. The earthly city is "devoid of true justice" (XIX.24).',
+  'If no earthly state is just, what do Christians owe it? Augustine settles for earthly peace, which both cities use (XIX.13, 17).',
+  'Plato (soul order, but without God). Thucydides (same facts, opposite verdict). Aquinas (an unjust law is no law).']],
+ also:'Herodotus (custom is king, III.38; Greeks\' "master is law," VII.104); Livy (Lucretia I.57–59; laws "more powerful than men," II.1); Exodus and Deuteronomy (justice as covenant law, care for the stranger); Aquinas Q96 a4 if you did not use him in essay 1.'},
+
+{k:'decay',n:'Why regimes decay',q:'How and why do governments and regimes decay?',
+ spec:'A natural cycle no one can stop (Polybius, Plato) → human ambition released by war and success (Thucydides) → rulers\' lust violating citizens\' homes, and moral softening from wealth (Livy).',
+ th:'All four agree decay starts inside, in the desires of the people who rule, not from outside enemies. They differ on whether it is a law of nature (Polybius, Plato), a result of pressure and ambition (Thucydides), or a moral failure that memory and good examples can slow (Livy).',
+ rows:[
+ ['plato','Each regime is destroyed by too much of the very thing it prizes. Aristocracy falls to timocracy, then oligarchy, democracy and finally tyranny.',
+  `<ul><li>Change always starts "in the sovereign body itself – when civil war arises within this group" (VIII, 545d).</li><li>Even the best city will fall, because the rulers will miscalculate births and breed unfit children (VIII, 546).</li><li>"It was the insatiable longing for wealth… which destroyed oligarchy"; democracy is destroyed by an insatiable longing for freedom (VIII, 562).</li><li>"The only likely reaction to excessive freedom, whether for an individual or for a city, is excessive slavery": tyranny grows out of democracy (VIII, 564).</li></ul>`,
+  'Each regime matches a type of soul. As a regime\'s ruling desire grows without limit it turns into its opposite, just as a soul ruled by appetite ends up enslaved to it.',
+  'If even the best city decays, is Plato\'s city a plan or only a standard to measure against? His order of decline is a moral ranking more than a history.',
+  'Polybius (cycle, but democracy before mob rule). Aristotle V (faction from unequal claims). Thucydides III.82.'],
+ ['polyb','Anacyclosis: kingship → tyranny → aristocracy → oligarchy → democracy → mob rule → a despot again. Each simple regime decays into its "kindred vice," and later generations forget why their regime was founded.',
+  `<ul><li>Heirs of good kings indulge their appetites (special dress, food, "love affairs, however lawless"), so kingship becomes tyranny (VI.7).</li><li>Grandchildren of democracy's founders, "so accustomed to equality and freedom of speech that they cease to value them," bribe the masses until rule passes to "violence and strong-arm methods" (VI.9).</li><li>"Such is the cycle of political revolution, the law of nature according to which constitutions change" (VI.9).</li><li>"Just as rust eats away iron, and woodworms… eat away timber… so each constitution possesses its own inherent and inseparable vice" (VI.10).</li></ul>`,
+  'Decay is natural and predictable because success and inheritance breed complacency, and memory of past suffering fades with each generation. A mixed constitution only slows it.',
+  'Even Rome will fall: prosperity makes the people "insolent and overbearing" (VI.18). Fortune and nature seem to govern, so what can a statesman do except delay?',
+  'Plato VIII. Herodotus III.80–82. Tacitus I.1–2 (Rome after the Republic). Augustine (providence instead of a cycle).'],
+ ['thuc','War and success unleash ambition. Once a single leader of judgment is gone, rival politicians chase private gain, and in civil war the words that held a city together lose their meaning.',
+  `<ul><li>After Pericles, "private ambition and private profit led to policies which were bad"; his successors "adopted methods of demagogy," leading to Sicily (II.65).</li><li>"War is a stern teacher; in depriving them of the power of easily satisfying their daily wants, it brings most people's minds down to the level of their actual circumstances" (III.82).</li><li>"Words, too, had to change their usual meanings": recklessness became courage, moderation cowardice (III.82).</li><li>"Love of power, operating through greed and through personal ambition, was the cause of all these evils" (III.82).</li><li>The plague dissolves respect for law and gods (II.53).</li></ul>`,
+  'Human nature is constant (I.22), so under pressure the same passions always come out. Decay is political and psychological, not a fixed cycle: it can be delayed by a Pericles but not abolished.',
+  'Did Athens fall from its democracy, or from its empire? Pericles\' own imperial policy set the stage for its overreach.',
+  'Plato (desire unbounded). Augustine (libido dominandi). Polybius (generational forgetting).'],
+ ['livy','Rome decays morally as discipline slackens and wealth and luxury arrive. Regimes fall when a ruler\'s lust violates a citizen\'s household: Lucretia ends the kings, Verginia ends the decemvirs.',
+  `<ul><li>Preface: as discipline relaxed, morals sank "lower and lower," down to "the present times, when we can endure neither our vices nor their remedies"; no state was one "into which avarice and luxury entered so late" (wording close to your translation).</li><li>Tarquin the Proud's arrogance, and Sextus Tarquinius' rape of Lucretia, lead Brutus to expel the kings (I.49–60).</li><li>Liberty = annual magistrates and laws "more powerful than men" (II.1). Brutus executes his own sons for plotting to restore the kings (II.3–5).</li><li>Appius Claudius' lust for Verginia brings down the decemvirs (III.44–48).</li></ul>`,
+  'Decay is a failure of character, not a natural law, so history can be medicine: examples "to imitate" and "to avoid" (Preface). Rome renews itself through refounders such as Brutus and Camillus.',
+  'Livy writes under Augustus, so the lost Republic\'s liberty is both mourned and held up as a model. Is moral decline reversible, or only describable?',
+  'Polybius (structure vs. morals). Augustine (Roman virtue was love of glory; Lucretia I.19). Tacitus (the end point). Plutarch (Rome "curable only by a monarchy").']],
+ also:'Tacitus I.1–2 (Augustus "seduced the army with bonuses… slavish obedience was the way to succeed"; "nothing left of the fine old Roman character," I.4); Plutarch, Caesar 28 (bribery and riots make monarchy the cure); Aristotle V.1 (faction from unequal claims) and IV.11 (no middle class → envy and contempt); Augustine V.12 ("love of liberty" became "love of domination") if you did not use him in essay 1.'}
+];
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 P.forEach((x,i)=>x.id=x.a+'-'+i);
 let marks=store.get('hpt-marks',{});
-const TABS=[['plan','Game plan'],['ids','ID trainer'],['authors','Authors'],['essays','Essays'],['themes','Theme matrix'],['read','Reading list']];
+const TABS=[['plan','Game plan'],['ids','ID trainer'],['authors','Authors'],['essays','Essays'],['themes','Comparisons'],['read','Reading list']];
 const chip=a=>`<span class="chip"><span class="dot" style="background:${AUTH[a].c}"></span>${esc(AUTH[a].n)}</span>`;
 
 /* theme */
@@ -1742,12 +1851,20 @@ ${(()=>{const k=x.v?null:Object.keys(PV).find(k=>x.p.includes(k));const v=x.v?{.
 
 /* ---------- THEMES ---------- */
 let tk='law';
+let ck=store.get('hpt-cmp','best');
+function cmpView(){const c=CMP.find(x=>x.k===ck)||CMP[0];const H=['Their answer','Evidence','The logic','Tension or weak spot','Contrast with'];
+ return `<h2>Deep comparisons for essay 2</h2><p class="mute">Four authors per question, at most one medieval in each. Every quote is checked against your texts unless marked.</p>
+<div class="row">${CMP.map(x=>`<button data-ck="${x.k}" class="${x.k===c.k?'pri':''}">${esc(x.n)}</button>`).join('')}</div>
+<div class="card" style="margin-top:12px"><p style="margin:0 0 8px"><b>${esc(c.q)}</b></p><div class="spec"><b>Spectrum:</b> ${esc(c.spec)}</div><div class="panel" style="margin-top:10px"><b>Thesis to steal:</b> ${esc(c.th)}</div></div>
+<div class="tw"><table class="cmp"><thead><tr><th>Author</th>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
+${c.rows.map(r=>`<tr><td data-l="Author">${chip(r[0])}</td>${r.slice(1).map((v,i)=>`<td data-l="${H[i]}">${i===1?v:esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p class="mute"><b>Also usable:</b> ${esc(c.also)}</p>`}
 function themes(){const t=THEMES.find(x=>x.k===tk);
- return `<h2>Theme matrix</h2><p class="mute">One-line position of every author on each big essay theme. Use it to pick your three authors fast.</p>
+ return `${cmpView()}<h2>Theme matrix</h2><p class="mute">One-line position of every author on each big essay theme. Use it to pick your three authors fast.</p>
 <div class="row">${THEMES.map(x=>`<button data-t="${x.k}" class="${x.k===tk?'pri':''}">${esc(x.n)}</button>`).join('')}</div>
 <div class="tw" style="margin-top:12px"><table><tr><th style="width:170px">Author</th><th>${esc(t.n)}</th></tr>
 ${ORDER.filter(a=>t.m[a]&&t.m[a]!=='—').map(a=>`<tr><td>${chip(a)}</td><td>${esc(t.m[a])}</td></tr>`).join('')}</table></div>`}
-function themesWire(){document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tk=b.dataset.t;render()})}
+function themesWire(){document.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{ck=b.dataset.ck;store.set('hpt-cmp',ck);render()});document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tk=b.dataset.t;render()})}
 
 /* ---------- READ ---------- */
 function read(){return `<h2>Reading list (about 3 hours)</h2>
