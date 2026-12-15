@@ -71,6 +71,11 @@ details[open]>summary{color:var(--acc)}
 .ep p{margin:8px 0 0}
 .epq{font:italic 18px/1.5 "Cormorant Garamond","Source Serif 4",serif;color:var(--ink);opacity:.9}
 .eplist li{margin:6px 0}
+.rub{display:grid;gap:10px;margin:8px 0}
+.rr{border-bottom:1px dotted var(--line);padding-bottom:8px}
+.rn{font:700 14px Cinzel,serif;letter-spacing:.04em;margin-bottom:6px}
+.rb{font-size:14px;font-weight:500;text-align:left;flex:1 1 180px}
+.grade{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:36px;padding:0 8px;border:2px solid var(--bronze);border-radius:2px;font:700 18px Cinzel,serif;color:var(--acc);margin-right:6px}
 footer{text-align:center;color:var(--mute);font:italic 14px "Source Serif 4",serif;padding:30px 16px 50px}
 footer::before{content:"";display:block;height:10px;max-width:240px;margin:0 auto 14px;background:var(--key) repeat-x;background-size:20px 10px;opacity:.7}
 @media (max-width:600px){header{position:static} h1{font-size:19px} h2{font-size:24px} blockquote{font-size:18px;padding:16px 18px} #cd{width:100%;margin:0} .card{padding:14px}}
@@ -1493,6 +1498,33 @@ const B_extra=[
 
 PROMPTS.splice(0,PROMPTS.length,...A,...A_extra,...B,...B_extra);
 }
+/* Farabi vs Maimonides panel */
+const VSFM=`<div class="panel"><b>Fastest test:</b> is the passage about a <b>city and its ruler</b> (Farabi) or about <b>the Law and its prophet</b> (Maimonides)? Maimonides is a rabbi talking to "you" about <i>our Law</i>; Farabi is a philosopher laying out a system of cities with no particular religion in view.</div>
+<ol class="outl">
+<li><b>Scripture, Moses, "our Law," "the Sages," "may He be exalted," Hebrew words, a biblical verse in italics → Maimonides.</b> Farabi never quotes Scripture or names a prophet.</li>
+<li><b>"You" and "know that…" → Maimonides</b> ("you should have a criterion," "you must know that this Law is divine"). Farabi is impersonal ("it follows that…," "the ancients call…").</li>
+<li><b>"Imam," "prince," "legislator," "supreme ruler," "nations and cities," "the elect / the vulgar," "virtuous / ignorant / immoral / erring city," "weeds" → Farabi.</b></li>
+<li><b>"Prophecy," "overflow," "imaginative faculty," "nomos / nomoi," "commandments," "welfare of the body / soul," "correct opinions," "the perplexed," "Sabians" → Maimonides.</b></li>
+</ol>
+<div class="tw"><table><tr><th>Shared word</th><th>Farabi</th><th>Maimonides</th></tr>
+<tr><td>Active Intellect</td><td>gives the "first intelligibles"; the ruler's union with it <i>is</i> revelation</td><td>channel of the "overflow" to the rational, then imaginative faculty, i.e. a definition of prophecy</td></tr>
+<tr><td>Images / parables</td><td>religion <i>imitates</i> philosophy; philosophy came first</td><td>the <i>Law</i> speaks in parables, and the elite decode them</td></tr>
+<tr><td>Religion</td><td>generic and plural ("virtuous nations… whose religions are different")</td><td>one, specific, final ("there never will be a Law except… the Law of Moses")</td></tr>
+<tr><td>Main topic</td><td>kinds of cities and rulers (sorting, ranking)</td><td>prophecy, reasons for commandments, reading Scripture</td></tr>
+<tr><td>Feel</td><td>abstract, numbered, classifying; names Plato and Aristotle</td><td>personal, teacherly; cites Torah and the rabbis</td></tr></table></div>
+<p class="mute">Still stuck? Choose one, then put your effort into the significance sentences. A well-explained idea earns most of the credit even if you pick the wrong one of the two.</p>`;
+
+/* ID rubric */
+const RUB=[
+ ['author','Author',['Wrong or none','Right tradition, wrong author (e.g. Farabi for Maimonides)','Correct author']],
+ ['work','Work & location',['None or wrong','Title only','Title + book/section or the named episode']],
+ ['ctx','Context',['None','Vague situation','Who is speaking, to whom, and what is happening']],
+ ['und','Understanding',['Misreads the passage','Paraphrase with gaps','Explains the claim accurately, with the text\'s key terms']],
+ ['sig','Significance & connections',['None, or generic ("this is important")','Ties to the work\'s argument OR to another text','Ties to the work\'s big argument AND to a course theme or another author']]
+];
+const gradeOf=(sc,auth)=>{let g=sc>=10?'A':sc>=9?'A-':sc>=8?'B+':sc>=7?'B':sc>=6?'B-':sc>=5?'C+':sc>=4?'C':'Needs work';
+ if(auth===0&&['A','A-','B+','B','B-'].includes(g))g='C+';return g};
+const GDESC={'A':'Full credit: precise source, clear context, and real insight into how the passage fits the course.','A-':'Excellent; one element (often location or a connection) a little thin.','B+':'Solid identification and understanding; significance could go deeper or link outward.','B':'Right author and work, adequate context, but significance is generic.','B-':'Identified, but context or understanding has gaps.','C+':'Partial: misattributed or thin, with some understanding shown.','C':'Mostly summary or guesswork.','Needs work':'Reread the card and the author page.'};
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1529,6 +1561,20 @@ function plan(){return `
 </ol>
 <p class="mute">If you can't place it: name the author from style and vocabulary (each author card has a "How to spot it" line), say "this passage likely comes from…", and spend your sentences on significance. A confident wrong book with a strong significance still earns most of the credit; a blank earns nothing. Skip the two you're least sure of.</p>
 
+<h3>How IDs are graded (rough, holistic)</h3>
+<p>Graders expect five things: <b>author, work, rough context, a solid understanding of the passage, and its significance</b>, ideally in conversation with the work's larger argument or the course's themes. The trainer's "Grade yourself" scores each from 0 to 2:</p>
+<div class="tw"><table><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr>
+${RUB.map(([k,n,lv])=>`<tr><td><b>${n}</b></td>${lv.map(d=>`<td>${esc(d)}</td>`).join('')}</tr>`).join('')}</table></div>
+<p class="mute">10 = A · 9 = A- · 8 = B+ · 7 = B · 6 = B- · 5 = C+ · 4 = C. A wrong author caps the grade at C+. Saving a grade also marks the card: 9–10 "Got it," 6–8 "Shaky," 5 or less "Missed."</p>
+<details><summary>See an A, a B and a C answer to the same passage</summary>
+<blockquote style="margin-top:10px">One who asks law to rule, therefore, seems to be asking god and intellect alone to rule, while one who asks man adds the beast… Hence law is intellect without appetite.</blockquote>
+<p><span class="grade">A</span> "This is from Aristotle's <i>Politics</i> Book III, in his discussion of whether it is better to be ruled by the best man or the best laws. Aristotle argues that every human ruler has appetite and spiritedness, which pervert judgment, while law is reason free of passion, so law should rule, with men as its guardians. This fits his larger claim that correct regimes aim at the common good, not the rulers' advantage, though he admits law is general and needs human judgment in particular cases. It answers Plato's philosopher-king and echoes Herodotus' Demaratus, for whom the Spartans' only despot is Law."</p>
+<p class="mute">Author ✓, work + book ✓, context ✓, understanding with key terms ✓, significance inside the work and across the course ✓ = 10.</p>
+<p><span class="grade">B-</span> "This is from Aristotle's <i>Politics</i>, where he discusses whether a city should be ruled by laws or by men. Aristotle says law is better than human rulers because humans have desires and law doesn't. This shows that he thinks the rule of law is important for a good city."</p>
+<p class="mute">Author 2 + title only 1 + vague context 1 + accurate but thin 1 + generic significance 1 = 6 → B-. To reach an A-: add "Book III, best man vs. best laws," use his terms (appetite, spiritedness), and link to Plato or Herodotus.</p>
+<p><span class="grade">C−</span> "This is from Plato's <i>Republic</i>, where Socrates argues that the city should be ruled by law instead of by philosophers because people are selfish."</p>
+<p class="mute">Wrong author 0 + wrong work 0 + invented context 0 + half-right idea 1 + no real significance 0 = 1, below a C. A grader might still give a C− for the partial understanding. Note that Plato argues the <i>opposite</i>: the wise should rule. Knowing an author's signature position is the best guard against misattributing.</p>
+</details>
 <h3>Essay strategy</h3>
 <div class="grid">
 <div class="card"><b>Essay 1 (medieval): pick the 3 of Farabi, Maimonides, Augustine and Aquinas that fit the prompt best.</b><br>Don't be afraid of Augustine: he is a full option, not a last resort. He is strongest on peace, the two cities, sin and domination, Rome, the limits of politics and whether earthly virtue is real. Farabi and Maimonides are strongest on prophecy, the few vs. the many, and philosophy vs. religion. Aquinas fits nearly everything about law.<br><span class="mute">Each essay-1 prompt in the Essays tab lists where all four stand, so you can pick your three in a minute.</span></div>
@@ -1559,7 +1605,9 @@ function plan(){return `
 </table></div>`}
 
 /* ---------- IDS ---------- */
-let fa='all',fs='all',deck=[],pos=0,shown=false;
+let fa='all',fs='all',deck=[],pos=0,shown=false,draft='',rub={};
+let grades=store.get('hpt-grades',{});
+function resetCard(){shown=false;draft='';rub={}}
 function buildDeck(){deck=P.filter(x=>(fa==='all'||x.a===fa)&&(fs==='all'||(fs==='sr'?x.s!=='predicted':fs==='weak'?['shaky','missed'].includes(marks[x.id]):fs==='new'?!marks[x.id]:x.s===fs)));pos=0;shown=false}
 function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}pos=0;shown=false;render()}
 function ids(){
@@ -1570,14 +1618,20 @@ function ids(){
 <div class="row"><label>Author <select id="fa"><option value="all">All authors (${P.length})</option>${opts}</select></label>
 <label>Set <select id="fs">${[['all','Everything'],['sr','Sample & review only'],['sample','Professor samples'],['review','UTA review'],['predicted','Predicted'],['new','Not yet marked'],['weak','Missed & shaky']].map(([v,l])=>`<option value="${v}" ${fs===v?'selected':''}>${l}</option>`).join('')}</select></label>
 <button id="shuf">Shuffle</button></div>
-<div class="stat" style="margin-top:10px"><span>Card <b>${deck.length?pos+1:0}</b> of <b>${deck.length}</b></span><span class="g">Got it <b>${c.got}</b></span><span class="w">Shaky <b>${c.shaky}</b></span><span class="b">Missed <b>${c.missed}</b></span><span>of ${P.length}</span></div>
+<div class="stat" style="margin-top:10px"><span>Card <b>${deck.length?pos+1:0}</b> of <b>${deck.length}</b></span><span class="g">Got it <b>${c.got}</b></span><span class="w">Shaky <b>${c.shaky}</b></span><span class="b">Missed <b>${c.missed}</b></span><span>of ${P.length}</span>${Object.keys(grades).length?`<span>Graded <b>${Object.keys(grades).length}</b></span>`:''}</div>
 ${!x?'<div class="card">No cards match this filter.</div>':`
 <div class="card">
 <div class="row" style="justify-content:space-between;margin-bottom:10px">${shown?chip(x.a):'<span class="chip">Who wrote this?</span>'}<span class="pill">${x.s==='sample'?'Professor sample':x.s==='review'?'UTA review':'Predicted'}</span></div>
 <blockquote>${esc(x.q)}</blockquote>
-${shown?`<div class="src">${esc(x.w)}</div><p>${esc(x.ans)}</p><div class="tip"><b>Spot it:</b> ${esc(x.tip)}</div>
-<div class="row" style="margin-top:14px"><button data-m="got" class="${marks[x.id]==='got'?'pri':''}">Got it</button><button data-m="shaky" class="${marks[x.id]==='shaky'?'pri':''}">Shaky</button><button data-m="missed" class="${marks[x.id]==='missed'?'pri':''}">Missed</button></div>`:
-`<details style="margin-top:12px"><summary>Write your answer first (optional, not saved)</summary><textarea aria-label="Your answer" placeholder="Author, work, context, what it says, why it matters, link…"></textarea></details>
+${shown?`${draft.trim()?`<div class="lbl">Your answer</div><div class="panel" style="white-space:pre-wrap">${esc(draft)}</div>`:''}<div class="lbl">Model answer</div><div class="src" style="margin-top:4px">${esc(x.w)}</div><p>${esc(x.ans)}</p><div class="tip"><b>Spot it:</b> ${esc(x.tip)}</div>
+${['farabi','maim'].includes(x.a)?`<details style="margin-top:12px"><summary>Farabi or Maimonides? How to tell</summary>${VSFM}</details>`:''}
+<div class="lbl" style="margin-top:20px">Grade yourself</div>
+<div class="rub">${RUB.map(([k,n,lv])=>`<div class="rr"><div class="rn">${n}</div><div class="row">${lv.map((d,i)=>`<button class="rb ${rub[k]===i?'pri':''}" data-r="${k}" data-v="${i}" title="${esc(d)}">${i===0?'0':i===1?'1':'2'} · ${esc(d)}</button>`).join('')}</div></div>`).join('')}</div>
+${(()=>{const done=RUB.every(([k])=>rub[k]!=null);if(!done)return `<p class="mute">Pick a level for all five rows to get a grade.${grades[x.id]?` Last time: <b>${grades[x.id]}</b>.`:''}</p>`;
+ const sc=RUB.reduce((t,[k])=>t+rub[k],0),g=gradeOf(sc,rub.author);
+ return `<div class="panel"><span class="grade">${g}</span> <b>${sc}/10</b>. ${GDESC[g]}${rub.author===0?' <i>(Capped: a wrong author limits the grade.)</i>':''}</div><div class="row"><button class="pri" id="saveg" data-g="${g}" data-s="${sc}">Save grade and next</button></div>`})()}
+<details style="margin-top:12px"><summary>Or just mark it quickly</summary><div class="row" style="margin-top:8px"><button data-m="got" class="${marks[x.id]==='got'?'pri':''}">Got it</button><button data-m="shaky" class="${marks[x.id]==='shaky'?'pri':''}">Shaky</button><button data-m="missed" class="${marks[x.id]==='missed'?'pri':''}">Missed</button></div></details>`:
+`<details style="margin-top:12px" ${draft?'open':''}><summary>Write your answer first, then grade it</summary><textarea id="draft" aria-label="Your answer" placeholder="Author, work, context, what it says, why it matters, link…">${esc(draft)}</textarea></details>
 <div class="row" style="margin-top:12px"><button class="pri" id="rev">Show answer</button></div>`}
 </div>
 <div class="row"><button id="prev" ${pos===0?'disabled':''}>Previous</button><button id="next" ${pos>=deck.length-1?'disabled':''}>Next</button><button id="reset" style="margin-left:auto">Clear my marks</button></div>`}
@@ -1588,16 +1642,20 @@ function idsWire(){
  q('fs')&&(q('fs').onchange=e=>{fs=e.target.value;buildDeck();render()});
  q('shuf')&&(q('shuf').onclick=shuffle);
  q('rev')&&(q('rev').onclick=()=>{shown=true;render()});
- q('prev')&&(q('prev').onclick=()=>{pos--;shown=false;render()});
- q('next')&&(q('next').onclick=()=>{pos++;shown=false;render()});
+ q('prev')&&(q('prev').onclick=()=>{pos--;resetCard();render()});
+ q('next')&&(q('next').onclick=()=>{pos++;resetCard();render()});
+ q('draft')&&(q('draft').oninput=e=>{draft=e.target.value});
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rub[b.dataset.r]=+b.dataset.v;render()});
+ q('saveg')&&(q('saveg').onclick=e=>{const x=deck[pos],sc=+e.target.dataset.s;grades[x.id]=e.target.dataset.g;store.set('hpt-grades',grades);
+   marks[x.id]=sc>=9?'got':sc>=6?'shaky':'missed';store.set('hpt-marks',marks);if(pos<deck.length-1){pos++;resetCard()}render()});
  q('reset')&&(q('reset').onclick=e=>{if(e.target.dataset.c){marks={};store.set('hpt-marks',marks);render()}else{e.target.dataset.c=1;e.target.textContent='Tap again to clear'}});
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const x=deck[pos];marks[x.id]=b.dataset.m;store.set('hpt-marks',marks);
-   if(pos<deck.length-1){pos++;shown=false}render()});
+   if(pos<deck.length-1){pos++;resetCard()}render()});
 }
 document.addEventListener('keydown',e=>{if(location.hash!=='#ids'||e.target.matches('textarea,select,input'))return;
  if(e.key===' '||e.key==='Enter'){if(!shown&&deck[pos]){e.preventDefault();shown=true;render()}}
- if(e.key==='ArrowRight'&&pos<deck.length-1){pos++;shown=false;render()}
- if(e.key==='ArrowLeft'&&pos>0){pos--;shown=false;render()}
+ if(e.key==='ArrowRight'&&pos<deck.length-1){pos++;resetCard();render()}
+ if(e.key==='ArrowLeft'&&pos>0){pos--;resetCard();render()}
  if(shown&&['1','2','3'].includes(e.key)){const m=['got','shaky','missed'][e.key-1];marks[deck[pos].id]=m;store.set('hpt-marks',marks);if(pos<deck.length-1){pos++;shown=false}render()}});
 
 /* ---------- AUTHORS ---------- */
@@ -1610,7 +1668,7 @@ function authors(){
 <div class="panel"><b>In one breath:</b> ${esc(a.one)}</div>
 <h3>Big ideas</h3><ul class="outl">${a.ideas.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
 <h3>Key episodes, in order</h3>${EP[openA]?EP[openA].map(e=>e.h?`<div class="lbl" style="margin-top:22px">${esc(e.h)}</div>`:`<div class="ep"><div class="src" style="margin-top:0">${esc(e.w)}</div>${e.q?`<div class="epq">${esc(e.q)}</div>`:''}<p>${e.t}</p></div>`).join(''):`<ul class="eplist">${a.ep.split(/;\s+/).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
-<h3>How to spot it in an ID</h3><p>${esc(a.tell)}</p>
+<h3>How to spot it in an ID</h3><p>${esc(a.tell)}</p>${['farabi','maim'].includes(openA)?`<h3>Farabi vs. Maimonides: telling them apart</h3>${VSFM}`:''}
 <h3>Connections for essays</h3><p>${esc(a.conn)}</p>
 <h3>Passages (${ps.length})</h3>${ps.map(x=>`<details><summary>${esc(x.w)}</summary><blockquote style="margin-top:8px">${esc(x.q)}</blockquote><p>${esc(x.ans)}</p></details>`).join('')}
 <div class="row" style="margin-top:12px"><button class="pri" id="drill">Drill these in the trainer</button></div>`}
