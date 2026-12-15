@@ -1517,8 +1517,8 @@ const VSFM=`<div class="panel"><b>Fastest test:</b> is the passage about a <b>ci
 /* ID rubric */
 const RUB=[
  ['author','Author',['Wrong or none','Right tradition, wrong author (e.g. Farabi for Maimonides)','Correct author']],
- ['work','Work & location',['None or wrong','Title only','Title + book/section or the named episode']],
- ['ctx','Context',['None','Vague situation','Who is speaking, to whom, and what is happening']],
+ ['work','Work',['None or wrong','Close: the author\'s other work, or a famous episode left unnamed where it really matters','Correct title (exact book or chapter is a bonus, not required)']],
+ ['ctx','Rough context',['None, or invented','Vague situation','Roughly where we are: who is speaking or what is going on']],
  ['und','Understanding',['Misreads the passage','Paraphrase with gaps','Explains the claim accurately, with the text\'s key terms']],
  ['sig','Significance & connections',['None, or generic ("this is important")','Ties to the work\'s argument OR to another text','Ties to the work\'s big argument AND to a course theme or another author']]
 ];
@@ -1562,16 +1562,16 @@ function plan(){return `
 <p class="mute">If you can't place it: name the author from style and vocabulary (each author card has a "How to spot it" line), say "this passage likely comes from…", and spend your sentences on significance. A confident wrong book with a strong significance still earns most of the credit; a blank earns nothing. Skip the two you're least sure of.</p>
 
 <h3>How IDs are graded (rough, holistic)</h3>
-<p>Graders expect five things: <b>author, work, rough context, a solid understanding of the passage, and its significance</b>, ideally in conversation with the work's larger argument or the course's themes. The trainer's "Grade yourself" scores each from 0 to 2:</p>
+<p>Graders expect five things: <b>author, work, rough context, a solid understanding of the passage, and its significance</b>, ideally in conversation with the work's larger argument or the course's themes. The trainer scores each from 0 to 2 (Claude grades your typed answer; you can also grade yourself). Author and title are what count most; the exact book or chapter is a bonus unless the passage is a famous episode (the Melian Dialogue, the Funeral Oration, the Golden Calf).</p>
 <div class="tw"><table><tr><th>Criterion</th><th>0</th><th>1</th><th>2</th></tr>
 ${RUB.map(([k,n,lv])=>`<tr><td><b>${n}</b></td>${lv.map(d=>`<td>${esc(d)}</td>`).join('')}</tr>`).join('')}</table></div>
 <p class="mute">10 = A · 9 = A- · 8 = B+ · 7 = B · 6 = B- · 5 = C+ · 4 = C. A wrong author caps the grade at C+. Saving a grade also marks the card: 9–10 "Got it," 6–8 "Shaky," 5 or less "Missed."</p>
 <details><summary>See an A, a B and a C answer to the same passage</summary>
 <blockquote style="margin-top:10px">One who asks law to rule, therefore, seems to be asking god and intellect alone to rule, while one who asks man adds the beast… Hence law is intellect without appetite.</blockquote>
 <p><span class="grade">A</span> "This is from Aristotle's <i>Politics</i> Book III, in his discussion of whether it is better to be ruled by the best man or the best laws. Aristotle argues that every human ruler has appetite and spiritedness, which pervert judgment, while law is reason free of passion, so law should rule, with men as its guardians. This fits his larger claim that correct regimes aim at the common good, not the rulers' advantage, though he admits law is general and needs human judgment in particular cases. It answers Plato's philosopher-king and echoes Herodotus' Demaratus, for whom the Spartans' only despot is Law."</p>
-<p class="mute">Author ✓, work + book ✓, context ✓, understanding with key terms ✓, significance inside the work and across the course ✓ = 10.</p>
-<p><span class="grade">B-</span> "This is from Aristotle's <i>Politics</i>, where he discusses whether a city should be ruled by laws or by men. Aristotle says law is better than human rulers because humans have desires and law doesn't. This shows that he thinks the rule of law is important for a good city."</p>
-<p class="mute">Author 2 + title only 1 + vague context 1 + accurate but thin 1 + generic significance 1 = 6 → B-. To reach an A-: add "Book III, best man vs. best laws," use his terms (appetite, spiritedness), and link to Plato or Herodotus.</p>
+<p class="mute">Author ✓, work ✓ (book III is a bonus), context ✓, understanding with key terms ✓, significance inside the work and across the course ✓ = 10.</p>
+<p><span class="grade">B</span> "This is from Aristotle's <i>Politics</i>, where he discusses whether a city should be ruled by laws or by men. Aristotle says law is better than human rulers because humans have desires and law doesn't. This shows that he thinks the rule of law is important for a good city."</p>
+<p class="mute">Author 2 + title 2 + vague context 1 + accurate but thin 1 + generic significance 1 = 7 → B. The title earns full credit; "Book III" would only be a bonus. To reach an A-: add the context (best man vs. best laws), use his terms (appetite, spiritedness), and link to Plato or Herodotus.</p>
 <p><span class="grade">C−</span> "This is from Plato's <i>Republic</i>, where Socrates argues that the city should be ruled by law instead of by philosophers because people are selfish."</p>
 <p class="mute">Wrong author 0 + wrong work 0 + invented context 0 + half-right idea 1 + no real significance 0 = 1, below a C. A grader might still give a C− for the partial understanding. Note that Plato argues the <i>opposite</i>: the wise should rule. Knowing an author's signature position is the best guard against misattributing.</p>
 </details>
@@ -1605,9 +1605,10 @@ ${RUB.map(([k,n,lv])=>`<tr><td><b>${n}</b></td>${lv.map(d=>`<td>${esc(d)}</td>`)
 </table></div>`}
 
 /* ---------- IDS ---------- */
-let fa='all',fs='all',deck=[],pos=0,shown=false,draft='',rub={};
+let fa='all',fs='all',deck=[],pos=0,shown=false,draft='',rub={},ai=null,aiBusy=false,aiErr='',aiCtl=null,SAMPLE=null;
+try{window.claude&&window.claude.use&&window.claude.use('sample').then(s=>{SAMPLE=s;if(location.hash==='#ids')render()}).catch(()=>{})}catch(e){}
 let grades=store.get('hpt-grades',{});
-function resetCard(){shown=false;draft='';rub={}}
+function resetCard(){shown=false;draft='';rub={};ai=null;aiErr='';aiBusy=false;if(aiCtl){try{aiCtl.abort()}catch(e){}aiCtl=null}}
 function buildDeck(){deck=P.filter(x=>(fa==='all'||x.a===fa)&&(fs==='all'||(fs==='sr'?x.s!=='predicted':fs==='weak'?['shaky','missed'].includes(marks[x.id]):fs==='new'?!marks[x.id]:x.s===fs)));pos=0;shown=false}
 function shuffle(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}pos=0;shown=false;render()}
 function ids(){
@@ -1625,17 +1626,61 @@ ${!x?'<div class="card">No cards match this filter.</div>':`
 <blockquote>${esc(x.q)}</blockquote>
 ${shown?`${draft.trim()?`<div class="lbl">Your answer</div><div class="panel" style="white-space:pre-wrap">${esc(draft)}</div>`:''}<div class="lbl">Model answer</div><div class="src" style="margin-top:4px">${esc(x.w)}</div><p>${esc(x.ans)}</p><div class="tip"><b>Spot it:</b> ${esc(x.tip)}</div>
 ${['farabi','maim'].includes(x.a)?`<details style="margin-top:12px"><summary>Farabi or Maimonides? How to tell</summary>${VSFM}</details>`:''}
-<div class="lbl" style="margin-top:20px">Grade yourself</div>
+${aiPanel(x)}
+<div class="lbl" style="margin-top:20px">${ai?'Scores (Claude\'s grade; tap to change)':'Grade yourself'}</div>
 <div class="rub">${RUB.map(([k,n,lv])=>`<div class="rr"><div class="rn">${n}</div><div class="row">${lv.map((d,i)=>`<button class="rb ${rub[k]===i?'pri':''}" data-r="${k}" data-v="${i}" title="${esc(d)}">${i===0?'0':i===1?'1':'2'} · ${esc(d)}</button>`).join('')}</div></div>`).join('')}</div>
 ${(()=>{const done=RUB.every(([k])=>rub[k]!=null);if(!done)return `<p class="mute">Pick a level for all five rows to get a grade.${grades[x.id]?` Last time: <b>${grades[x.id]}</b>.`:''}</p>`;
  const sc=RUB.reduce((t,[k])=>t+rub[k],0),g=gradeOf(sc,rub.author);
  return `<div class="panel"><span class="grade">${g}</span> <b>${sc}/10</b>. ${GDESC[g]}${rub.author===0?' <i>(Capped: a wrong author limits the grade.)</i>':''}</div><div class="row"><button class="pri" id="saveg" data-g="${g}" data-s="${sc}">Save grade and next</button></div>`})()}
 <details style="margin-top:12px"><summary>Or just mark it quickly</summary><div class="row" style="margin-top:8px"><button data-m="got" class="${marks[x.id]==='got'?'pri':''}">Got it</button><button data-m="shaky" class="${marks[x.id]==='shaky'?'pri':''}">Shaky</button><button data-m="missed" class="${marks[x.id]==='missed'?'pri':''}">Missed</button></div></details>`:
-`<details style="margin-top:12px" ${draft?'open':''}><summary>Write your answer first, then grade it</summary><textarea id="draft" aria-label="Your answer" placeholder="Author, work, context, what it says, why it matters, link…">${esc(draft)}</textarea></details>
-<div class="row" style="margin-top:12px"><button class="pri" id="rev">Show answer</button></div>`}
+`<details style="margin-top:12px" ${draft||SAMPLE?'open':''}><summary>Write your answer first${SAMPLE?', then have it graded':', then grade it'}</summary><textarea id="draft" aria-label="Your answer" placeholder="Author, work, context, what it says, why it matters, link…">${esc(draft)}</textarea></details>
+<div class="row" style="margin-top:12px">${SAMPLE?`<button class="pri" id="aig">Grade my answer</button><button id="rev">Just show answer</button>`:`<button class="pri" id="rev">Show answer</button>`}</div>${SAMPLE?'<p class="mute" style="margin-top:6px">Type your answer above, then "Grade my answer": Claude scores it against the rubric and the model answer.</p>':''}`}
 </div>
 <div class="row"><button id="prev" ${pos===0?'disabled':''}>Previous</button><button id="next" ${pos>=deck.length-1?'disabled':''}>Next</button><button id="reset" style="margin-left:auto">Clear my marks</button></div>`}
 <p class="mute" style="margin-top:20px">Model answers follow the formula: source + context, what it says, significance, link. "Predicted" passages are my picks for likely IDs, with wording checked against your PDFs where possible (Livy and some Plato/Aristotle lines paraphrase the translation closely). Professor and UTA samples are word for word.</p>`}
+
+function aiPanel(x){
+ if(aiBusy)return `<div class="panel" style="margin-top:16px" aria-live="polite"><b>Claude is grading your answer…</b></div>`;
+ if(aiErr)return `<div class="panel" style="margin-top:16px">${esc(aiErr)} ${draft.trim()&&SAMPLE?'<button id="aire">Try again</button>':''}</div>`;
+ if(!ai)return (SAMPLE&&draft.trim()&&shown)?`<div class="row" style="margin-top:16px"><button class="pri" id="aire">Grade my answer</button></div>`:'';
+ const L=(t,v)=>v?`<p style="margin:6px 0"><b>${t}</b> ${esc(v)}</p>`:'';
+ return `<div class="lbl" style="margin-top:20px">Claude's feedback</div><div class="panel">${L('Did well:',ai.good)}${L('To improve:',ai.improve)}${L('Missing idea to add:',ai.missing)}${ai.rewrite?`<details><summary>A stronger version of your answer</summary><p style="white-space:pre-wrap">${esc(ai.rewrite)}</p></details>`:''}</div>`;
+}
+async function aiGrade(){
+ const x=deck[pos];if(!x||!SAMPLE)return;
+ shown=true;
+ if(!draft.trim()){aiErr='Type an answer first, then ask for a grade.';render();return}
+ aiBusy=true;aiErr='';ai=null;render();
+ const rubric=RUB.map(([k,n,lv])=>`- ${k} (${n}): 0 = ${lv[0]}; 1 = ${lv[1]}; 2 = ${lv[2]}`).join('\n');
+ const prompt=`You are grading a Yale Directed Studies (Historical & Political Thought) passage identification, written by a student under exam time pressure. The exam asks for one paragraph of 3–5 sentences giving the source (author and title) and explaining the significance of the passage. Grading is holistic: graders expect the author and work title, rough context, a solid understanding of the passage, and its significance in connection with the text's or the course's larger themes. The exact book or chapter number is only a bonus and must NOT cost points, unless the passage is a famous named episode (e.g. the Melian Dialogue) where naming the episode shows understanding. Be fair, not harsh: brief answers can earn full marks if they hit each element. Don't penalize spelling or minor slips.
+
+Rubric (score each 0, 1 or 2):
+${rubric}
+
+PASSAGE:
+"""${x.q}"""
+
+CORRECT SOURCE: ${x.w}
+MODEL ANSWER (for reference; the student need not match it): ${x.ans}
+
+STUDENT ANSWER:
+"""${draft}"""
+
+Return ONLY a JSON object with these keys:
+{"author":0-2,"work":0-2,"ctx":0-2,"und":0-2,"sig":0-2,"good":"one short sentence on what the answer did well","improve":"one or two short sentences: the single most valuable fix","missing":"one key idea or connection from the passage the student left out, or empty string","rewrite":"the student's answer improved to an A, 3-5 sentences, keeping their wording where possible"}`;
+ aiCtl=new AbortController();const myCtl=aiCtl,myId=x.id;
+ try{
+  const r=await SAMPLE.json(prompt,{signal:myCtl.signal,modelTier:'default'});
+  if(aiCtl!==myCtl||!deck[pos]||deck[pos].id!==myId)return;
+  const n={};for(const [k] of RUB){let v=Math.round(+r[k]);n[k]=v>=0&&v<=2?v:0}
+  rub=n;ai={good:String(r.good||''),improve:String(r.improve||''),missing:String(r.missing||''),rewrite:String(r.rewrite||'')};
+ }catch(e){
+  if(aiCtl!==myCtl)return;
+  aiErr=e&&e.code==='not_granted'?'Claude grading isn\'t available here. Grade yourself below.':e&&e.code==='rate_limited'?'Too many grading requests just now. Wait a minute, then try again, or grade yourself below.':'Grading didn\'t work this time. Try again, or grade yourself below.';
+  if(e&&e.code==='not_granted')SAMPLE=null;
+ }
+ aiBusy=false;aiCtl=null;render();
+}
 function idsWire(){
  const q=id=>document.getElementById(id);
  q('fa')&&(q('fa').onchange=e=>{fa=e.target.value;buildDeck();render()});
@@ -1645,6 +1690,8 @@ function idsWire(){
  q('prev')&&(q('prev').onclick=()=>{pos--;resetCard();render()});
  q('next')&&(q('next').onclick=()=>{pos++;resetCard();render()});
  q('draft')&&(q('draft').oninput=e=>{draft=e.target.value});
+ q('aig')&&(q('aig').onclick=()=>aiGrade());
+ q('aire')&&(q('aire').onclick=()=>aiGrade());
  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rub[b.dataset.r]=+b.dataset.v;render()});
  q('saveg')&&(q('saveg').onclick=e=>{const x=deck[pos],sc=+e.target.dataset.s;grades[x.id]=e.target.dataset.g;store.set('hpt-grades',grades);
    marks[x.id]=sc>=9?'got':sc>=6?'shaky':'missed';store.set('hpt-marks',marks);if(pos<deck.length-1){pos++;resetCard()}render()});
