@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>DS Philosophy final study guide</title>
+<meta name="claude:search" content="Interactive study guide for the Directed Studies Philosophy final, from Plato and Aristotle through the Hellenistic schools to Anselm, Aquinas and Porete. Argument cards, timed short-answer practice graded by Claude, essay comparison tables, and a place to ask Claude about difficult arguments.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2efe8,#15161a);--panel:light-dark(#e9e4d8,#1e2026);--card:light-dark(#fbfaf6,#1b1d22);--ink:light-dark(#211c18,#ebe6dc);--mute:light-dark(#625a50,#a59d90);
+--line:light-dark(#cfc6b4,#3a3a40);--acc:light-dark(#5a1f3d,#d59ab8);--bronze:light-dark(#8a6a2e,#d6b46a);--acc2:light-dark(#8e2a1f,#ff9a8a);--quote:light-dark(#fffdf8,#191b20);
+--good:light-dark(#2e6b3a,#7fd39a);--warn:light-dark(#8a5a00,#f0c070);--bad:light-dark(#8e2a1f,#ff9a8a);
+--key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 11h10V3H4v5h3V6' fill='none' stroke='%238a6a2e' stroke-width='1.6'/%3E%3Cpath d='M12 11h10V3h-6v5h3V6' fill='none' stroke='%238a6a2e' stroke-width='1.6'/%3E%3C/svg%3E")}
+html[data-theme=light]{color-scheme:light} html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;
+background-image:radial-gradient(ellipse at 20% 0%,light-dark(rgba(255,255,255,.7),rgba(255,255,255,.03)),transparent 60%),radial-gradient(ellipse at 90% 100%,light-dark(rgba(138,106,46,.08),rgba(214,180,106,.05)),transparent 55%);background-attachment:fixed}
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+header::after{content:"";display:block;height:12px;background:var(--key) repeat-x;opacity:.85;border-top:1px solid var(--bronze);border-bottom:1px solid var(--bronze)}
+.top{max-width:1100px;margin:0 auto;padding:14px 16px 2px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font:700 24px/1.1 Cinzel,serif;margin:0;letter-spacing:.08em}
+h1 span{color:var(--bronze)}
+.sub{font:italic 14px "Source Serif 4",serif;color:var(--mute)}
+#cd{margin-left:auto;font:14px Inter,sans-serif;color:var(--mute)} #cd b{color:var(--acc)}
+nav{max-width:1100px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:4px 12px 0}
+nav a{padding:10px 14px;min-height:44px;display:flex;align-items:center;text-decoration:none;color:var(--mute);font:600 14px Cinzel,serif;letter-spacing:.06em;border-bottom:3px solid transparent;white-space:nowrap}
+nav a.on{color:var(--acc);border-color:var(--bronze)}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 90px}
+h2{font:700 30px/1.2 Cinzel,serif;margin:6px 0 14px;letter-spacing:.04em;color:var(--acc)}
+h2::after{content:"";display:block;width:120px;height:8px;margin-top:8px;background:var(--key) repeat-x;background-size:16px 8px}
+h3{font:700 19px/1.3 Cinzel,serif;letter-spacing:.03em;margin:26px 0 8px;color:var(--ink)}
+p,li{max-width:75ch} .mute{color:var(--mute)}
+button,select,input,textarea{font:16px Inter,sans-serif;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:4px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--bronze)}
+button.pri{background:var(--acc);color:light-dark(#fbf6ee,#1a0e14);border-color:var(--acc)}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+select{min-height:44px;padding:6px 10px;border-radius:4px;border:1px solid var(--line);background:var(--card)}
+textarea{width:100%;min-height:110px;padding:10px;border-radius:4px;border:1px solid var(--line);background:var(--quote);font-family:"Source Serif 4",serif}
+label{font:14px Inter,sans-serif}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{border:1px solid var(--line);outline:1px solid var(--line);outline-offset:3px;border-radius:2px;padding:20px;background:var(--card);margin:16px 4px}
+.panel{background:var(--panel);border-radius:2px;padding:16px 18px;margin:12px 0;border:1px solid var(--line)}
+blockquote{margin:0;padding:20px 24px;background:var(--quote);border:1px solid var(--line);border-radius:2px;font:italic 400 20px/1.6 "Cormorant Garamond","Source Serif 4",Georgia,serif;border-left:3px solid var(--bronze)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.src{font:700 16px Cinzel,serif;letter-spacing:.03em;color:var(--acc);margin:16px 0 6px}
+.tip{font:14px Inter,sans-serif;color:var(--mute);margin-top:10px}
+.stat{display:flex;gap:14px;flex-wrap:wrap;font:14px Inter,sans-serif;color:var(--mute)} .stat b{color:var(--ink)}
+.g{color:var(--good)} .w{color:var(--warn)} .b{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ac{border:1px solid var(--line);border-top:4px solid var(--c,var(--bronze));border-radius:2px;padding:14px;text-decoration:none;color:inherit;display:block;min-height:44px;background:var(--card)}
+.ac:hover{border-color:var(--bronze)} .ac strong{display:block;font:700 17px Cinzel,serif;letter-spacing:.03em;margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)} th,td{border:1px solid var(--line);padding:9px;vertical-align:top;text-align:left} th{background:var(--panel);font:700 14px Cinzel,serif;letter-spacing:.04em}
+.tw{overflow-x:auto}
+.cmp{min-width:1000px}.cmp th:nth-child(1){width:105px}.cmp th:nth-child(3){width:32%}.cmp td{vertical-align:top;font-size:.93em}.cmp td ul{margin:0;padding-left:1.1em}.cmp td li{margin-bottom:4px}
+@media (max-width:760px){.cmp{min-width:0}.cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:auto}.cmp tr{border:1px solid var(--line,#ccc);border-radius:10px;margin:12px 0;padding:6px 10px}.cmp td{border:0;padding:6px 0}.cmp td::before{content:attr(data-l);display:block;font-family:Cinzel,serif;font-size:.75em;letter-spacing:.06em;color:var(--acc);margin-bottom:2px}}
+
+.outl li{margin:7px 0}
+details{border:1px solid var(--line);border-radius:2px;padding:12px 16px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details[open]>summary{color:var(--acc)}
+.views{list-style:none;padding:0;margin:10px 0}
+.views li{padding:10px 0 10px 12px;border-bottom:1px dotted var(--line)}
+.views li .chip{margin-right:6px}
+.spec{font-style:italic;color:var(--mute);border-left:2px solid var(--bronze);padding-left:12px;margin:10px 0}
+.lbl{font:700 13px Cinzel,serif;letter-spacing:.1em;color:var(--bronze);margin:16px 0 4px}
+.pill{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:999px;background:var(--panel);color:var(--mute)}
+.sched td:first-child{white-space:nowrap;font-weight:600}
+.ep{border:1px solid var(--line);border-left:3px solid var(--bronze);background:var(--card);padding:14px 16px;margin:10px 0;border-radius:2px}
+.ep p{margin:8px 0 0}
+.epq{font:italic 18px/1.5 "Cormorant Garamond","Source Serif 4",serif;color:var(--ink);opacity:.9}
+.eplist li{margin:6px 0}
+.rub{display:grid;gap:10px;margin:8px 0}
+.rr{border-bottom:1px dotted var(--line);padding-bottom:8px}
+.rn{font:700 14px Cinzel,serif;letter-spacing:.04em;margin-bottom:6px}
+.rb{font-size:14px;font-weight:500;text-align:left;flex:1 1 180px}
+.grade{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:36px;padding:0 8px;border:2px solid var(--bronze);border-radius:2px;font:700 18px Cinzel,serif;color:var(--acc);margin-right:6px}
+footer{text-align:center;color:var(--mute);font:italic 14px "Source Serif 4",serif;padding:30px 16px 50px}
+footer::before{content:"";display:block;height:10px;max-width:240px;margin:0 auto 14px;background:var(--key) repeat-x;background-size:20px 10px;opacity:.7}
+@media (max-width:600px){header{position:static} h1{font-size:19px} h2{font-size:24px} blockquote{font-size:18px;padding:16px 18px} #cd{width:100%;margin:0} .card{padding:14px}}
+.arg ol{margin:6px 0 6px;padding-left:1.4em}.arg li{margin-bottom:4px}
+.k{display:grid;grid-template-columns:130px 1fr;gap:4px 14px;font-size:16px}.k dt{font:700 13px Inter,sans-serif;color:var(--bronze);text-transform:uppercase;letter-spacing:.06em;padding-top:3px}.k dd{margin:0}
+@media (max-width:640px){.k{grid-template-columns:1fr}}
+.chat{margin-top:12px}.msg{padding:10px 14px;border-radius:2px;margin:8px 0;white-space:pre-wrap;max-width:75ch}.msg.u{background:var(--panel)}.msg.a{background:var(--quote);border:1px solid var(--line)}
+.tier{font:700 12px Inter,sans-serif;padding:2px 8px;border-radius:999px;border:1px solid var(--bronze);color:var(--bronze)}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+<header><div class="top"><div><h1>Sophia <span>&amp;</span> Logos</h1><div class="sub">DS Philosophy final, from Plato to Porete</div></div><div id="cd"></div><button id="thm" aria-label="Toggle dark mode">Dark</button></div>
+<nav id="nav"></nav></header>
+<main id="app"></main>
+<footer>"The unexamined life is not worth living for a human being." Apology 38a</footer>
+<script>
+const C=[
+// ===================== A: PLATO =====================
+{id:'euth',s:'A',t:1,au:'Plato',w:'Euthyphro',title:'What is piety? Five failed definitions and the dilemma',
+gist:'Socrates wants the one form that makes every pious act pious. Each of Euthyphro\'s answers is an example, inconsistent, or circular.',
+claim:'Socrates seeks a definition of piety: the single form (eidos, idea) by which all pious things are pious, a model (paradeigma) he can look to and judge any action by (6d–e). None of Euthyphro\'s answers supplies one.',
+steps:[
+'Def. 1 (5d–e): piety is "what I am doing now," prosecuting a wrongdoer, even one\'s father. Reply: that is an example, not the form that all pious acts share.',
+'Def. 2 (7a): piety is what is dear to the gods. Reply: the gods quarrel, and they quarrel about just and unjust, good and bad, so the same act would be both pious and impious (7b–8a).',
+'Def. 3 (9e): piety is what all the gods love. Reply, the Euthyphro dilemma (10a): "Is the pious loved by the gods because it is pious, or is it pious because it is loved?"',
+'Socrates\' argument: something is "carried" because someone carries it, not the reverse. Likewise "god-loved" is a state the thing is in because the gods love it. But Euthyphro agrees the gods love the pious because it is pious. So pious ≠ god-loved. Being loved by all the gods is an affection (pathos) of piety, not its essence (ousia) (11a).',
+'Def. 4 (12e): piety is the part of justice concerned with care (therapeia) of the gods. Reply: care improves its object (horses, dogs). Do we improve the gods? Euthyphro switches to service (like slaves to masters), but cannot say what product the service helps the gods achieve.',
+'Def. 5 (14c–e): piety is knowledge of sacrifice and prayer, giving to and asking from the gods: a kind of trading. Reply: the gods gain nothing; we give "honor, reverence, and gratitude," i.e. what is pleasing (dear) to them. This is Def. 2 again: the argument has come full circle (15b–c).',
+'Ending: Socrates says the arguments won\'t stay put, like the moving statues of his ancestor Daedalus (11b–d). Euthyphro leaves; aporia.'],
+obj:'The dilemma\'s force: if piety = whatever the gods love, piety becomes arbitrary (they could love anything); if the gods love it because it is pious, piety has a nature independent of the gods, and that nature is what Socrates is asking for. Context: Socrates is on his way to face his own impiety charge, so knowing what piety is has real stakes.',
+terms:'eidos / idea (form, look); paradeigma (model, standard); ousia (essence, being) vs pathos (affection, attribute); therapeia (care); aporia (perplexity); elenchus (refutation by question)',
+p:'"Consider this: Is the pious being loved by the gods because it is pious, or is it pious because it is being loved by the gods?"',
+q:'Explain the question Socrates poses here. Which horn does Euthyphro accept, and why does it defeat his definition of piety?',
+cx:'Compare the Meno\'s demand for one virtue, not a "swarm" (72a), and Phaedo\'s Forms. Later, divine-command theory vs natural-law theory (Aquinas).'},
+
+{id:'apol',s:'A',t:1,au:'Plato',w:'Apology',title:'Socrates\' defense: human wisdom, the gadfly, and the examined life',
+gist:'Socrates is "wise" only in knowing he does not know. Philosophy is a god-given mission he will not abandon, even to save his life.',
+claim:'Socrates answers two sets of accusers. His philosophizing is a service to the god and the city, and he cannot stop it because "the unexamined life is not worth living" (38a).',
+steps:[
+'The old accusers (18a–19d): rumors that he studies things in the sky and below the earth, makes the weaker argument the stronger, and teaches for pay (Aristophanes\' Clouds). He denies all three.',
+'The oracle (21a): Chaerephon asked Delphi whether anyone was wiser than Socrates; the answer was no. Puzzled, Socrates tested politicians, poets and craftsmen. Each thought he knew things he did not.',
+'Human wisdom (21d, 23a–b): "I do not think I know what I do not know." He is wiser only in this. The god uses him as an example: human wisdom is worth little or nothing.',
+'The new charges (24b): Meletus says he corrupts the youth and does not believe in the city\'s gods but in new spiritual things (daimonia).',
+'Refuting Meletus by elenchus: (a) no one corrupts his associates willingly, since they would harm him back; so either he doesn\'t corrupt them or does so unwillingly, which deserves instruction, not prosecution (25c–26a). (b) Meletus calls him a complete atheist, yet says he believes in daimonia, which are children of gods: a contradiction, like believing in mules but not horses or donkeys (27b–e).',
+'Why he won\'t stop: fearing death is thinking you know what you don\'t (29a). If acquitted on condition he stop, "I will obey the god rather than you" (29d). He is a gadfly sent to rouse the sluggish horse of Athens (30e).',
+'His daimonion (inner sign) only ever holds him back, and it held him back from politics, because a just man in public life would be killed (31c–32a). He served the city privately, one person at a time.',
+'Penalty: he proposes free meals in the Prytaneum, as a benefactor (36d). After the death sentence: death is either dreamless sleep or a journey where he can examine the heroes; either way, not bad (40c–41c). "No evil can come to a good man" (41d).'],
+obj:'How can someone who claims to know nothing know that he must not stop, or that injustice is worse than death? Answer: his ignorance is about the highest things (what virtue is); he still has convictions earned by testing, and the god\'s command is something he has examined, not a doctrine he teaches.',
+terms:'elenchus; daimonion (divine sign); gadfly; human wisdom; "the unexamined life is not worth living" (38a); care for the soul (29e)',
+p:'"I am wiser than this man; it is likely that neither of us knows anything worthwhile, but he thinks he knows something when he does not, whereas when I do not know, neither do I think I know."',
+q:'What does Socrates mean by claiming this kind of wisdom? How does it arise from the oracle, and how does it shape his role in the city?',
+cx:'Philosophy as a mission and care of the soul → Phaedo (practice for dying); the philosopher\'s duty to the city → Republic\'s return to the Cave; Seneca on public vs private life.'},
+
+{id:'menodef',s:'A',t:1,au:'Plato',w:'Meno 70a–80b',title:'Meno\'s definitions of virtue and their refutations',
+gist:'Meno keeps giving lists or partial definitions; Socrates keeps showing they presuppose the very thing (virtue) they define.',
+claim:'Before asking whether virtue can be taught, we must know what virtue is (71b, priority of definition). Meno\'s three attempts fail.',
+steps:[
+'Socrates\' priority claim (71b): you cannot know what qualities something has (e.g. teachable?) without knowing what it is, just as you cannot know whether Meno is handsome without knowing who Meno is.',
+'Def. 1 (71e): a list: a man\'s virtue is managing public affairs, a woman\'s managing the household, and so on for children, slaves, the old. Reply: a "swarm" of virtues (72a); we want the one form they all share, as all bees are bees. Shapes and colors are given as models of a single definition (shape = the limit of a solid, 76a).',
+'Def. 2 (73c): virtue is the ability to rule over people. Reply: not for a child or slave; and must it be justly? Meno agrees justice is a virtue, which makes justice "a virtue," a part, not virtue itself.',
+'Def. 3 (77b, from a poet): virtue is to desire fine (beautiful) things and be able to get them. Reply: no one desires bad things knowing they are bad, since bad things harm and no one wants to be miserable (77c–78b). So the "desire" part is common to everyone, and virtue would just be the ability to get good things.',
+'But must they be acquired justly, piously, moderately? If so, virtue = acquiring goods with a part of virtue: defining the whole by its part, which is circular (78d–79e).',
+'Meno: Socrates is like a torpedo fish (stingray) that numbs whoever touches it (80a). Socrates: yes, but only because he is numb himself; he does not know either.'],
+obj:'The structure of the "no one desires the bad" argument matters: wrongdoing comes from ignorance about what is good, which supports "virtue is knowledge" later (87c–89a).',
+terms:'priority of definition; "swarm" of virtues; form/eidos; aporia; torpedo fish',
+p:'"Even if they are many and various, all of them have one and the same form which makes them virtues, and it is right to look to this when one is asked to make clear what virtue is."',
+q:'What kind of answer is Socrates asking for, and why does Meno\'s first definition fail to provide it?',
+cx:'Same demand as Euthyphro (6d–e). "No one errs willingly" connects to Republic (soul ruled by reason) and contrasts with Augustine, who says the will can choose evil knowingly.'},
+
+{id:'menopar',s:'A',t:1,au:'Plato',w:'Meno 80d–86c',title:'Meno\'s paradox and the theory of recollection (the slave boy)',
+gist:'You can\'t search for what you know or what you don\'t. Socrates answers: learning is recollecting what the soul already knew, shown by the slave boy.',
+claim:'Inquiry is possible because the soul is immortal and has learned everything before; "learning" is recollection (anamnesis) (81c–d).',
+steps:[
+'Meno\'s paradox (80d): how will you look for something when you don\'t know what it is? And if you find it, how will you know it is what you didn\'t know? Socrates\' version (80e): you can\'t search for what you know (no need) or for what you don\'t know (you wouldn\'t know what to look for).',
+'Reply via priests and poets (81a–d): the soul is immortal, has been born many times and has seen all things; so nothing prevents it, having recalled one thing, from discovering the rest. Searching and learning are recollection.',
+'Demonstration (82b–85b): an uneducated slave boy, asked only questions, tries to double a square of side 2. First he confidently says double the side (side 4: area 16, not 8). Then side 3 (area 9). Then he is perplexed.',
+'Aporia is beneficial (84a–c): now he knows he doesn\'t know, and will want to search. The numbing did him no harm.',
+'With more questions he sees that the square on the diagonal is double the original. Socrates: these were true opinions already in him, "stirred up like a dream"; repeated questioning will make them knowledge (85c–d).',
+'So the boy\'s soul held true opinions it did not get in this life; therefore it existed before; therefore, Socrates says, we should be braver and keep inquiring (86b–c), though he won\'t insist on every detail of the myth.'],
+obj:'Did Socrates lead the boy with leading questions? He insists he only asks. The boy\'s recognition that an answer is right, not just his assent, is what matters. Also: Socrates claims confidence only in the practical moral: we are better if we believe we should search.',
+terms:'anamnesis (recollection); true opinion (doxa) vs knowledge (episteme); aporia; "the soul is immortal"',
+p:'"A man cannot search either for what he knows or for what he does not know. He cannot search for what he knows, since he knows it, there is no need to search, nor for what he does not know, for he does not know what to look for."',
+q:'Explain the puzzle stated here. How does Socrates respond, and what does the episode with the slave boy show?',
+cx:'Phaedo\'s recollection argument (72e–77a) uses the same idea to prove the soul pre-exists. Sextus\' skeptic could accept Meno\'s worry but not the solution; Augustine and Avicenna make knowledge depend on inner illumination or emanation.'},
+
+{id:'menoknow',s:'A',t:1,au:'Plato',w:'Meno 86c–100b',title:'Is virtue knowledge? Hypothesis, no teachers, true opinion and Daedalus\' statues',
+gist:'Virtue seems to be knowledge, so it should be teachable; but there are no teachers. Good men guide by true opinion, which is as useful as knowledge but not "tied down."',
+claim:'Meno and Socrates almost agree virtue is knowledge (wisdom), but the absence of teachers of virtue holds them up; they end with virtue as true opinion given "by divine dispensation."',
+steps:[
+'Method of hypothesis (86e–87c), like geometers: if virtue is knowledge, it is teachable; if not, not.',
+'Virtue is knowledge (87d–89a): virtue is good, so beneficial. Things like wealth, health, courage and quickness of mind benefit only when used rightly, guided by wisdom; without it they harm (courage without wisdom is rashness). So whatever is beneficial depends on wisdom; virtue is beneficial; so virtue is wisdom, in whole or part.',
+'The holdup (89d–96d): if it were teachable there would be teachers. Anytus (later an accuser of Socrates) says any good Athenian gentleman teaches it, but Themistocles, Pericles and others failed to make their own sons good. The sophists disagree among themselves. So no teachers, so not teachable, so not knowledge.',
+'Resolution (96e–97c): we wrongly assumed only knowledge guides rightly. Someone with true opinion about the road to Larissa guides as well as someone who knows it.',
+'Daedalus\' statues (97d–98a): true opinions are fine while they stay but they "run away" from the soul. They become knowledge when tied down by "working out the reason" (aitias logismos), and that is recollection. Knowledge is more valuable because it is stable.',
+'Conclusion (99b–100b): good statesmen guided by true opinion, like prophets and seers who say many true things without knowing; virtue comes "by divine dispensation" unless a statesman could make another one. But we will only know for sure when we first learn what virtue is: back to the priority of definition.'],
+obj:'The ending is ironic and provisional: the conclusion violates the priority-of-definition rule set at the start. Note the dramatic irony: Anytus, angry at Socrates, will help prosecute him.',
+terms:'hypothesis; knowledge (episteme) vs true opinion (orthe doxa); aitias logismos ("calculation of the reason/cause"); divine dispensation (theia moira)',
+p:'"True opinions are a fine thing and all they do is good, but they are not willing to remain long, and they escape from a man\'s mind, so that they are not worth much until one ties them down by an account of the reason why."',
+q:'What distinction is drawn here, and what does "tying down" an opinion involve? How does this distinction help resolve the dialogue\'s problem about teaching virtue?',
+cx:'Republic\'s line between opinion and knowledge (476–480, Divided Line); Aristotle\'s knowledge as grasp of causes (Metaphysics I.1).'},
+
+{id:'phaedo1',s:'A',t:1,au:'Plato',w:'Phaedo 63e–69e',title:'Philosophy as "practice for dying and death"',
+gist:'Death is the separation of soul from body; the philosopher already tries to free his soul from the body, so he should not fear death.',
+claim:'Those who practice philosophy rightly "practice nothing other than dying and being dead" (64a), so it would be absurd for them to fear death.',
+steps:[
+'Death is the separation of soul from body, each existing by itself (64c).',
+'The philosopher despises bodily pleasures (food, sex, adornment) beyond what is needed (64d–65a).',
+'The body hinders knowledge: the senses are inaccurate, and the soul reasons best when it is "by itself," ignoring the body (65b–c).',
+'Forms like the Just itself, the Beautiful itself, the Good itself are grasped not by the senses but by pure thought (65d–66a).',
+'The body fills us with desires, fears and illusions; wars come from desire for wealth, which comes from the body (66b–d). So pure knowledge is possible only after death, or we come closest to it by purifying ourselves now.',
+'Therefore the true philosopher welcomes death. Ordinary "virtue" trades pleasures for pleasures, like coins; true virtue is purification by wisdom (69a–c).'],
+obj:'Simmias and Cebes: this assumes the soul survives. Many fear it scatters like smoke at death (70a). This sets up the arguments for immortality.',
+terms:'katharsis (purification); separation of soul from body; Forms grasped by thought; "practice for dying" (64a)',
+p:'"I am afraid that other people do not realize that the one aim of those who practice philosophy in the proper manner is to practice for dying and death."',
+q:'What does Socrates mean by this claim? What view of the soul, the body and knowledge supports it?',
+cx:'Contrast Aristotle (soul as form of the body, happiness needs the body and external goods) and Epicurus ("death is nothing to us"). Compare Avicenna\'s floating man (the self known without the body) and Seneca on facing death.'},
+
+{id:'phaedo2',s:'A',t:1,au:'Plato',w:'Phaedo 69e–84b',title:'Three arguments for immortality: opposites, recollection, affinity',
+gist:'Living comes from dead (cycle); we knew the Equal before birth (recollection); the soul resembles the unchanging Forms (affinity).',
+claim:'The soul existed before birth and continues after death.',
+steps:[
+'(1) Cyclical argument from opposites (70c–72e): opposites come to be from opposites (larger from smaller, waking from sleeping). Being dead is opposite to being alive, so the living come from the dead and the dead from the living. If everything went only one way, everything would end up dead (like Endymion asleep forever). So souls exist in Hades and return.',
+'(2) Recollection argument (72e–77a): we know the Equal itself. Equal sticks and stones sometimes appear equal to one person and unequal to another, but the Equal itself never appears unequal (74b–c). So the Equal is different from equal sticks.',
+'When we see equal sticks we judge they "fall short" of the Equal; to judge that, we must have known the Equal before we first perceived. We perceive from birth, so we got this knowledge before birth, and learning is recollecting it.',
+'So the soul existed before birth. Combined with the cyclical argument, it will also exist after death (77c–d).',
+'(3) Affinity argument (78b–84b): two kinds of things: the invisible, unchanging, uniform (Forms) and the visible, changing, composite (bodies). Composite things can be dissolved; uniform ones cannot. The soul is more like the invisible and divine; it rules the body as the divine rules. So the soul is "altogether indissoluble, or nearly so" (80b).',
+'Fate of souls: a soul still tainted by the body is dragged back into bodies (donkeys, wolves, bees); the philosopher\'s purified soul goes to the divine.'],
+obj:'Weaknesses: affinity only shows likeness, "nearly so." Recollection shows pre-existence, not survival. The cyclical argument assumes all becoming is between opposites. Hence Simmias and Cebes object.',
+terms:'Forms (the Equal itself); "falling short"; recollection; affinity; composite vs incomposite',
+p:'"Do not equal stones and sticks sometimes, while remaining the same, appear to one to be equal and to another to be unequal? … But what of the equals themselves? Have they ever appeared unequal to you, or Equality to be Inequality?"',
+q:'What is the point of this contrast? How does it contribute to Socrates\' argument that the soul existed before birth?',
+cx:'Recollection from Meno; Forms vs Aristotle\'s immanent form; Lucretius argues the soul is atoms that disperse at death.'},
+
+{id:'phaedo3',s:'A',t:1,au:'Plato',w:'Phaedo 85e–107b',title:'Objections (harmony, cloak-weaver) and the final argument',
+gist:'Simmias: the soul is a harmony that dies with the lyre. Cebes: it may outlast many bodies but still wear out. Socrates: a soul can\'t be a harmony; and soul brings life, so it can\'t admit death.',
+claim:'The soul is not a harmony of the body, and it is deathless and imperishable because it essentially brings life.',
+steps:[
+'Simmias\' harmony objection (85e–86d): the attunement of a lyre is invisible, beautiful and divine, yet perishes when the lyre is broken. If the soul is an attunement of hot, cold, wet and dry in the body, it perishes first.',
+'Cebes\' cloak-weaver objection (87b–88b): a weaver wears out many cloaks but eventually dies before his last one. The soul may outlast many bodies yet finally perish.',
+'Interlude, misology (89d–90d): don\'t hate arguments because some fail, as misanthropes hate people.',
+'Reply to Simmias (91e–95a): (a) it contradicts recollection, which they accept: a harmony cannot exist before the lyre, but the soul existed before the body. (b) A harmony admits degrees (more or less tuned), but no soul is more or less a soul than another. Then virtue (a harmony) in a soul would be a harmony in a harmony, and every soul would be equally good. (c) A harmony follows its components and never opposes them, but the soul rules and opposes the body (Odysseus "endure, my heart").',
+'Socrates\' autobiography (96a–99d): natural science gave the wrong causes (bones and sinews, not why he chose to stay). Anaxagoras promised Mind as cause but didn\'t use it. So his "second sailing": investigate through logoi, hypothesizing Forms.',
+'Final argument (100b–107b): things are beautiful by the Beautiful (the "safe" answer). A cleverer answer: some things always bring a form with them: fire brings heat, three brings odd. Such a thing cannot admit the opposite; snow retreats or perishes at the approach of heat. Soul always brings life to whatever it occupies; the opposite of life is death; so soul cannot admit death: it is deathless (105d–e). What is deathless is also imperishable, so at death the soul withdraws rather than perishing (106e).'],
+obj:'Cebes accepts deathless; the step from "deathless" to "imperishable" is the weak point (Socrates relies on agreement that the divine and deathless never perish). Ending: myth of the afterlife; Socrates drinks the hemlock; "we owe a cock to Asclepius" (118a).',
+terms:'harmonia (attunement); misology; second sailing; forms as causes; deathless (athanatos) vs imperishable',
+p:'"Our soul is something of this kind, that, as the body is tuned and held together by the hot and the cold, the dry and the moist and things of that kind, our soul is a mixture and a harmony of those things."',
+q:'Explain the view proposed here. Give two of Socrates\' reasons for rejecting it.',
+cx:'Aristotle\'s soul as form of the body is closer to the harmony view (but form is not a ratio of elements); Lucretius makes the soul material; Avicenna and Aquinas defend the soul\'s incorporeality.'},
+
+{id:'rep1',s:'A',t:1,au:'Plato',w:'Republic II 357a–367e (and I 352d–354a)',title:'Glaucon\'s challenge: three kinds of good and the Ring of Gyges',
+gist:'Show that justice is good in itself, not just for its rewards: would you be just with a ring of invisibility?',
+claim:'Glaucon and Adeimantus challenge Socrates to show that justice is good both for itself and for its consequences, and that the just person is happier even with the worst reputation.',
+steps:[
+'Three kinds of good (357b–d): (1) good for itself only (harmless pleasures, joy); (2) good for itself and its consequences (knowing, seeing, health); (3) good only for consequences, burdensome in themselves (exercise, medicine, money-making). Socrates puts justice in (2); most people put it in (3).',
+'Origin of justice (358e–359b): by nature doing injustice is good and suffering it bad; those too weak to do injustice with impunity make a compact. Justice is a compromise between the best (injustice without penalty) and the worst (suffering it without revenge).',
+'Ring of Gyges (359c–360d): the shepherd who finds a ring of invisibility seduces the queen, kills the king and takes the throne. Give a just and unjust man each such a ring and they would act the same; no one is just willingly.',
+'The two lives (360e–362c): strip the perfectly unjust man of nothing, giving him a reputation for justice; strip the just man of everything but justice, with a reputation for injustice, so he is whipped, racked and impaled. Show which is happier.',
+'Adeimantus (362e–367e): even parents and poets praise justice only for rewards and reputation, and say the gods can be bribed. Praise justice for what it does to the soul itself.',
+'Book I background, the function argument (352d–354a): each thing has a function (eyes see) and a virtue by which it performs well. The soul\'s function is ruling, deliberating, living; its virtue is justice; so the just soul lives well and is happy. Socrates admits this was premature because he hasn\'t said what justice is (354b–c).'],
+obj:'Socrates\' answer takes the rest of the Republic: justice is psychic harmony, health of soul (Book IV), and the just life is far more pleasant (Book IX). He returns the rewards only in Book X, after the case is made.',
+terms:'three classes of goods; social contract; Ring of Gyges; good in itself vs for consequences',
+p:'"Suppose there were two such rings, one worn by the just man, the other by the unjust. No one, it seems, would be so incorruptible that he would stay on the path of justice."',
+q:'What is the purpose of this thought experiment? What exactly does it challenge Socrates to prove?',
+cx:'Epicurus: justice is a compact for mutual advantage, and injustice is bad only because of fear of being caught, close to Glaucon\'s view. Aristotle\'s function argument develops Book I\'s.'},
+
+{id:'rep2',s:'A',t:1,au:'Plato',w:'Republic IV 427e–445e',title:'The tripartite soul and justice as each part doing its own work',
+gist:'Conflicts inside us show the soul has three parts: reason, spirit, appetite. Justice is each part doing its own job with reason ruling: the health of the soul.',
+claim:'The city and the soul have the same three parts; justice in both is each part doing its own work, and injustice is civil war in the soul.',
+steps:[
+'City first (368d): justice "writ large." Three classes: rulers (guardians), auxiliaries (soldiers), producers. Wisdom in the rulers, courage in the auxiliaries, moderation as agreement about who should rule (431e). Justice = each doing its own (433a), the principle of specialization.',
+'Principle of opposites (436b): the same thing cannot do or undergo opposites in the same part, in relation to the same thing, at the same time.',
+'Reason vs appetite (439a–d): a thirsty person sometimes refuses to drink. Thirst draws, something else holds back; so two parts: appetite (desire for drink) and reason (calculating).',
+'Spirit vs appetite (439e–440a): Leontius wants to look at corpses by the executioner, is disgusted with himself, then rushes up: "Look, you wretches, take your fill." Anger fights desire, so spirit (thumos) is distinct from appetite.',
+'Spirit vs reason (441a–c): children are full of spirit before they reason; Odysseus strikes his breast and rebukes his heart. So three parts.',
+'The virtues (441c–442d): wise when reason rules with knowledge of what benefits the whole; courageous when spirit holds to reason\'s commands about what to fear; moderate when all agree reason should rule; just when each does its own work.',
+'Justice as health (444c–445b): justice is to the soul what health is to the body, a natural order of ruling and being ruled; injustice is disease and civil war. So asking whether injustice pays is like asking whether it pays to live with a ruined body: Glaucon\'s challenge answered in outline.'],
+obj:'Worries: the "Thrasymachus" objection that internal justice might coexist with ordinary injustice (Socrates: a harmonious soul won\'t steal or betray). The city–soul analogy may be imperfect (each class also has three parts). Embodiment: appetite comes from the body\'s needs; in Book X Socrates hints the soul\'s true nature may be simpler (611b–612a).',
+terms:'logistikon (reason), thumoeides (spirit), epithumetikon (appetite); principle of opposites; "doing one\'s own"; justice as psychic health',
+p:'"The same thing will not be willing to do or undergo opposites in the same part of itself, in relation to the same thing, at the same time."',
+q:'Explain this principle. How does Socrates use it to show the soul has distinct parts, and what example shows that spirit is distinct from appetite?',
+cx:'Aristotle\'s soul: rational vs non-rational parts (NE I.13), with the appetitive part able to "listen to reason." The Stoics reject parts, making emotions judgments of a single reason (Seneca). Augustine: the divided will.'},
+
+{id:'rep3',s:'A',t:1,au:'Plato',w:'Republic VI–VII 504e–521b',title:'The Sun, the Divided Line and the Cave',
+gist:'The Good is like the sun: it makes things knowable and real. Knowledge climbs from images to Forms. Education turns the soul around, and philosophers must go back down to rule.',
+claim:'The Form of the Good is the highest object of knowledge, and philosophical education turns the soul toward it; that is why philosophers should rule.',
+steps:[
+'Sun analogy (507b–509b): in the visible realm the sun gives light (so eyes see and things are seen) and gives growth. In the intelligible realm the Good gives truth (so the mind knows and Forms are known) and gives being, though the Good is "beyond being" in dignity and power (509b).',
+'Divided Line (509d–511e): a line divided unequally into visible and intelligible, each subdivided. Visible: images and shadows (imagination, eikasia) and the things themselves (belief, pistis). Intelligible: thought (dianoia), as in mathematics, which uses visible diagrams and reasons down from unexamined hypotheses; and understanding (noesis), dialectic, which uses hypotheses as stepping-stones up to an unhypothetical first principle (the Good), then down using Forms alone.',
+'Cave (514a–517a): prisoners chained since childhood see only shadows of artifacts cast by a fire and take them for reality. One is freed, dragged up, dazzled and pained, sees reflections, then things, then the sun itself, and realizes it is the cause of everything.',
+'Return (516e–517a): going back down, he is blind in the dark, mocked, and the prisoners would kill whoever tried to free them (an allusion to Socrates).',
+'Education (518b–d): not putting sight into blind eyes, but turning (periagoge) the whole soul from becoming toward being. The capacity to know is already there.',
+'Philosophers must rule (519c–521b): the law aims at the good of the whole city, not one class. They were educated by the city and owe it service; they must take turns going back down. Those who don\'t want to rule rule best; a city ruled by people eager for office fights over it.'],
+obj:'Tension: is it unjust to make philosophers leave contemplation? Socrates says no, it is a just demand on just people, and the city\'s good includes theirs. Compare Aristotle\'s ranking of contemplation over the political life (NE X).',
+terms:'Form of the Good; "beyond being"; eikasia, pistis, dianoia, noesis; dialectic; unhypothetical first principle; periagoge (turning around)',
+p:'"Education is not what some declare it to be, namely, putting knowledge into souls that lack it, like putting sight into blind eyes. … The power to learn is present in everyone\'s soul, and the instrument with which each learns … must be turned around from what is coming into being together with the whole soul."',
+q:'Explain Socrates\' account of education here. How does the image of the Cave illustrate it, and how does it support the claim that philosophers should rule?',
+cx:'Aristotle\'s contemplative life (NE X.7) and the prime mover; Seneca\'s two commonwealths (serving the greater one in leisure); Plotinus-like ascent in Porete; Augustine\'s inner turning to God.'},
+
+{id:'rep4',s:'A',t:1,au:'Plato',w:'Republic V–VI 473c–487a; 488a–489a',title:'Philosopher-kings, knowledge vs opinion, the ship of state',
+gist:'Cities won\'t be free of evils until philosophers rule. Philosophers know the Forms; the "lovers of sights" only have opinion about many changing things.',
+claim:'Only philosophers, who know what is, should rule (the "third wave," 473c–e).',
+steps:[
+'The third wave (473c–d): "Until philosophers rule as kings or kings philosophize… there will be no rest from evils for cities."',
+'Who is a philosopher? A lover of the whole of wisdom, not of sights and sounds (475d–e). The sight-lovers love many beautiful sounds and colors but cannot see the Beautiful itself; they are "dreaming."',
+'Capacities and objects (477a–478e): knowledge is set over what is; ignorance over what is not; opinion is between them, set over what both is and is not. Each of the many beautiful things also appears ugly; each double also appears half. So the many are objects of opinion; the Forms, unchanging, are objects of knowledge.',
+'Ship of state (488a–489a): a strong but half-deaf shipowner; sailors fight to steer, flatter him, call the true navigator, who studies the stars and seasons, a "useless stargazer." So the true philosopher is called useless only because cities don\'t use him.',
+'Philosophic nature (485a–487a): loves truth and all learning, moderate, not petty, just, quick to learn, good memory. But the best natures are most easily corrupted by a bad environment (491d–495b).'],
+obj:'Adeimantus objects that philosophers are useless or vicious (487b–d); the ship image explains it. The theory of Forms here gives the epistemic basis for philosophical rule.',
+terms:'philosopher-king; knowledge (episteme) vs opinion (doxa); "what is" vs "what is and is not"; sight-lovers',
+p:'"Until philosophers rule as kings in cities or those who are now called kings and leading men genuinely and adequately philosophize … cities will have no rest from evils."',
+q:'Why does Socrates think philosophers should rule? Explain how the distinction between knowledge and opinion supports this.',
+cx:'Al-Farabi\'s philosopher-prophet-ruler (from H&P); Aristotle\'s practical vs theoretical wisdom; Seneca\'s wise man and politics; Maimonides\' prophet.'},
+
+{id:'rep5',s:'A',t:2,au:'Plato',w:'Republic II–III (377–398) and X (595a–608b)',title:'Education, poetry and imitation',
+gist:'Poetry shapes souls, so the young must hear only true stories of good gods and brave heroes. In Book X imitative art is "third from the truth" and feeds the worst part of the soul.',
+claim:'Most imitative poetry must be excluded from the just city because it misrepresents the gods, weakens character, and appeals to the inferior part of the soul.',
+steps:[
+'Early education shapes the soul like wax (377a–b). Stories must present gods as good and the cause only of good (379b–c), unchanging and not deceptive (380d–383a); no frightening Hades, no wailing heroes like Achilles (386a–388d).',
+'Style (392c–398b): narration vs imitation (speaking in a character\'s voice). Guardians should imitate only good people, since imitation becomes habit and second nature (395c–d).',
+'Book X, the bed (596a–598c): three beds: the Form (made by god), the carpenter\'s bed (an imitation of the Form), the painter\'s bed (an imitation of an appearance). The painter is "third from the truth" and needs no knowledge of what he depicts.',
+'Homer, too, imitates virtue without knowing it: no city was better governed because of Homer (599b–600e).',
+'Psychological charge (602c–606d): imitation appeals to the part of the soul that is fooled by appearances (a stick looks bent in water) and to the emotional part, making us indulge grief and laughter we would be ashamed of in our own lives. "It waters" the passions that should wither.',
+'The "ancient quarrel between philosophy and poetry" (607b): only hymns to the gods and praises of good men are allowed, unless poetry or its friends can defend it in prose (607d).'],
+obj:'Aristotle\'s Poetics later defends imitation as natural and educational (catharsis), but it is not on the syllabus here. Note that Plato himself writes dialogues and myths (the Cave, the myth of Er).',
+terms:'mimesis (imitation); "third from the truth"; the ancient quarrel; censorship of the poets',
+p:'"There are three kinds of beds: one exists in nature, which we would say that a god makes … one which the carpenter makes … and one which the painter makes."',
+q:'What is the point of the three beds? Why does Socrates conclude that imitative poets should be excluded from the city?',
+cx:'Forms vs copies (Phaedo, Line); Epicureans also suspicious of myths about gods; Augustine (Confessions) on weeping for Dido.'},
+
+// ===================== B: ARISTOTLE =====================
+{id:'ne1',s:'B',t:1,au:'Aristotle',w:'Nicomachean Ethics I.1–7',title:'The highest good and the function argument',
+gist:'Everything aims at some good; the highest end is happiness; finding the human function shows happiness is rational activity in accordance with virtue.',
+claim:'The human good (happiness, eudaimonia) is "activity of the soul in accordance with virtue, and if there are several virtues, in accordance with the best and most complete, in a complete life" (1098a16–18).',
+steps:[
+'All actions aim at some good (1094a1–3): every craft, inquiry, action and choice seeks some good.',
+'Ends form hierarchies (bridle-making serves horsemanship, which serves generalship). Not everything can be chosen for something else, or desire would be "empty and vain" (1094a18–22). So there is a highest end, and politics, the most authoritative science, studies it.',
+'Everyone calls it happiness (eudaimonia) but disagrees what it is: pleasure (the life of enjoyment, fit for cattle), honor (political life, too dependent on others; we seek it to be assured of our virtue), wealth (only useful). (I.5)',
+'Marks of the highest good (I.7): complete (chosen always for itself, never for something else) and self-sufficient (makes life choiceworthy and lacking nothing). Happiness alone satisfies both: we choose honor, pleasure, reason and virtue both for themselves and for happiness, but happiness never for their sake.',
+'Function argument (1097b22–1098a20): for a flute-player or sculptor, the good lies in the function (ergon). Does a human have a function? Eyes, hands and feet do, so plausibly the whole human does.',
+'Not mere life (shared with plants), not perception (shared with horses and oxen). What remains is an active life of the part that has reason.',
+'The function of a good X is the same in kind as that of X, but done well (a good lyre-player plays well). So the human good is rational activity done well, i.e. in accordance with virtue (excellence).',
+'"In a complete life": "one swallow does not make a spring, nor one day" (1098a18–20). External goods also matter: Priam\'s misfortunes spoil happiness (I.9–10).'],
+obj:'Objections: why must humans have a function? Does "distinctive" mean "best"? Aristotle treats the human function as what is peculiar to humans (reason), which grounds both practical virtue and contemplation (X.7).',
+terms:'eudaimonia (happiness, flourishing); telos (end); ergon (function); arete (virtue, excellence); complete (teleion), self-sufficient (autarkes)',
+p:'"The human good turns out to be activity of soul in accordance with virtue, and if there are more than one virtue, in accordance with the best and most complete. But we must add, in a complete life. For one swallow does not make a spring."',
+q:'Explain how Aristotle arrives at this definition. What is the "function argument," and why does it point to rational activity?',
+cx:'Plato Republic I\'s function argument; Epicurus makes pleasure the end; Stoics make virtue alone sufficient (Aristotle allows external goods). Augustine and Aquinas: final happiness is God.'},
+
+{id:'ne2',s:'B',t:1,au:'Aristotle',w:'Nicomachean Ethics I.13, II.1–9',title:'The parts of the soul, habituation and virtue as a mean',
+gist:'Character virtue comes from habit, by doing virtuous acts, and it is a mean between excess and deficiency, relative to us, fixed by practical reason.',
+claim:'Virtue of character is "a state concerned with choice, lying in a mean relative to us, determined by reason, the reason by which the person of practical wisdom would determine it" (1106b36–1107a2).',
+steps:[
+'Soul (I.13): a non-rational part and a rational part. The non-rational has (a) a nutritive part with no share in reason and (b) an appetitive/desiring part that can "listen to" reason, as one listens to a father. So two kinds of virtue: intellectual virtue (of the rational part; comes from teaching) and character virtue (of the desiring part; comes from habit).',
+'Habituation (II.1): virtues are not in us by nature, nor against nature; we are naturally able to receive them, and are completed by habit. "We become just by doing just actions, temperate by doing temperate actions," as we become builders by building or lyre-players by playing (1103a–b). So upbringing matters greatly.',
+'Pleasure as a sign (II.3): the pleasure or pain that follows action is a sign of the state. The temperate person enjoys abstaining; one who is pained by it is only self-controlled. Virtue concerns pleasures and pains.',
+'Doing virtuous acts vs acting virtuously (II.4): one must act knowingly, choosing the act for its own sake, from a firm and unchanging state.',
+'Genus: virtue is a state (hexis), not a feeling or a capacity (II.5).',
+'Differentia, the mean (II.6): excess and deficiency ruin things (too much or too little exercise or food). Virtue aims at the intermediate in feelings and actions: courage between rashness and cowardice, generosity between wastefulness and stinginess.',
+'Relative to us: 10 pounds of food is too much and 2 too little, but 6 is not right for everyone (Milo the wrestler vs a beginner). The mean means feeling and acting "at the right times, about the right things, toward the right people, for the right end, and in the right way."',
+'Some actions and feelings have no mean: spite, shamelessness, envy, adultery, theft, murder. They are bad in themselves (1107a9–17).',
+'Practical advice (II.9): hitting the mean is hard; aim away from the extreme more opposed to it; drag ourselves toward the contrary of our tendency, like straightening a bent stick.'],
+obj:'The mean is not mathematical moderation (sometimes great anger is right). It is fixed by practical wisdom (phronesis), so character virtue and practical wisdom need each other (VI.13).',
+terms:'hexis (state); ethos (habit) → ethike arete (character virtue); mean relative to us; phronesis (practical wisdom); prohairesis (choice); akrasia (weakness of will)',
+p:'"Virtue, then, is a state concerned with choice, lying in a mean relative to us, this being determined by reason and in the way in which the person of practical wisdom would determine it."',
+q:'Explain each part of this definition. What does "a mean relative to us" mean, and how do we come to have such a state?',
+cx:'Plato\'s tripartite soul (reason ruling spirit and appetite) vs Aristotle\'s appetitive part that "listens to" reason; Stoics reject moderating the passions (eliminate them, Seneca on anger); Epicurus on desires.'},
+
+{id:'ne3',s:'B',t:1,au:'Aristotle',w:'Nicomachean Ethics X.6–8',title:'Contemplation as the highest happiness',
+gist:'The best activity of our best part, intellect, is contemplation; it is the most continuous, pleasant and self-sufficient activity, and the most godlike.',
+claim:'Complete happiness is contemplative activity (theoria); the life of practical virtue is happy "in a secondary degree."',
+steps:[
+'If happiness is activity in accordance with virtue, it should be in accordance with the highest virtue, that of the best part of us: intellect (nous), which is something divine (1177a12–17).',
+'Contemplation is: the highest activity (intellect is best, its objects best); the most continuous; the most pleasant (philosophy has pleasures marvelous for purity and stability); the most self-sufficient (the wise person can contemplate alone, though better with colleagues); loved for its own sake alone (nothing comes from it beyond itself); and leisurely, since we are busy in order to have leisure, as we make war to have peace (1177a18–b26).',
+'Political and military actions lack leisure and aim at ends beyond themselves.',
+'Such a life is more than human: we live it insofar as something divine is in us. Yet we should not "think human thoughts because we are human," but "so far as we can, make ourselves immortal" (1177b31–34). Intellect is what each person most truly is (1178a2–7).',
+'Life of the other virtues is happy in a secondary way (X.8): it is human, bound up with the body and the passions, and needs external goods (the generous need money, the just need people to deal with). Contemplation needs fewer externals.',
+'The gods are blessed, but just or brave actions would be ridiculous for them; their only activity is contemplation. So the human activity most akin to it is happiest; animals, lacking it, are not happy (1178b7–32).'],
+obj:'Tension with Book I\'s emphasis on the political and practical life. Many read Aristotle as ranking two lives: contemplative first, practical second. The human being is composite, so even the contemplator needs practical virtue to live among others.',
+terms:'theoria (contemplation); nous (intellect); schole (leisure); "make ourselves immortal" (athanatizein); primary vs secondary happiness',
+p:'"We must not follow those who advise us, being men, to think of human things … but must, so far as we can, make ourselves immortal, and strain every nerve to live in accordance with the best thing in us."',
+q:'Why does Aristotle think contemplation is the highest form of happiness? How does this relate to his account of god in Metaphysics XII?',
+cx:'God as thought thinking itself (Metaphysics XII.9) and active intellect (De Anima III.5); Plato\'s Cave (philosopher reluctant to return); Seneca De Otio (contemplative leisure serves the greater commonwealth); Augustine/Aquinas: the beatific vision.'},
+
+{id:'cat',s:'B',t:1,au:'Aristotle',w:'Categories 1–5',title:'Primary and secondary substance; "said of" vs "in"',
+gist:'Individuals (this man, this horse) are primary substances: everything else is either said of them or in them. If they didn\'t exist, nothing else would.',
+claim:'Primary substances, individual things, are the fundamental beings; species and genera are secondary substances; all other things depend on them.',
+steps:[
+'Two relations (Cat. 2, 1a20–1b9). "Said of" a subject: a universal predicated essentially of its instances ("man" is said of Socrates). "In" a subject: something that belongs to a thing not as a part, and cannot exist apart from what it is in (this white is in a body).',
+'Four-fold division: (1) said of a subject but not in one: man (secondary substance). (2) In a subject but not said of one: this particular white, this grammatical knowledge. (3) Both said of and in: knowledge (said of grammar, in the soul). (4) Neither: this man, this horse: primary substance.',
+'Primary substance (Cat. 5, 2a11–14): "that which is neither said of a subject nor in a subject, e.g. the individual man or the individual horse." Substance "most strictly, primarily and most of all."',
+'Secondary substances: the species and genera in which primary substances are (man, animal). They tell us what a primary substance is.',
+'Priority (2b5–6): everything else is either said of primary substances or in them, so "if the primary substances did not exist it would be impossible for any of the other things to exist."',
+'Marks of substance: (a) it signifies a "this something" (true of primary, less of secondary); (b) has no contrary; (c) does not admit of more and less (one man is not more a man); (d) most distinctive: "while remaining numerically one and the same, it is able to receive contraries" (4a10): the same man becomes pale then dark, hot then cold. A color cannot.',
+'The categories (Cat. 4): substance, quantity, quality, relation, place, time, position, having, doing, being affected.'],
+obj:'Contrast with Plato: for Plato the Form (Man itself) is most real and individuals are copies; for Aristotle in the Categories the individual is most real and universals are dependent on individuals. Later (Physics, Metaphysics) primary substance is analyzed into matter and form.',
+terms:'ousia (substance); primary vs secondary substance; said of vs in a subject; "this something" (tode ti); categories',
+p:'"A substance — that which is called a substance most strictly, primarily, and most of all — is that which is neither said of a subject nor in a subject, e.g. the individual man or the individual horse."',
+q:'Explain the two relations "said of" and "in" a subject. Why are individuals like "this man" called primary substances?',
+cx:'Plato\'s Forms (universals as most real); Physics I (substance as subject of change); De Anima (soul as substance = form); Epicurean atoms as ultimate realities.'},
+
+{id:'phys1',s:'B',t:1,au:'Aristotle',w:'Physics I.7–9',title:'Change needs three principles: matter (subject), form and privation',
+gist:'All change is a subject going from lacking a form to having it. Something always persists, which answers Parmenides\' worry that things come from nothing.',
+claim:'Everything that comes to be does so from a subject and a pair of opposites (form and privation); the subject persists.',
+steps:[
+'Simple example (190a): "the unmusical man becomes musical." We can say: the man becomes musical; the unmusical becomes musical; the unmusical man becomes musical. The man persists; the unmusical (privation) does not.',
+'So in every change there is: a subject (hupokeimenon) that underlies and persists, a form acquired, and the privation (lack) of that form at the start. Two are contraries (form/privation); one is the subject.',
+'Substantial change (coming to be without qualification, 190b): a statue from bronze, a plant from seed: something always underlies; the matter persists while acquiring a new form.',
+'Answering Parmenides (191a–b): earlier thinkers said nothing comes from what is not, so change is impossible. Aristotle: in one sense things come from what is not, but only accidentally (from the privation); in itself, the thing comes from the subject, which is. So nothing comes from absolute non-being.',
+'Matter (I.9): the primary subject of each thing, from which it comes to be and which persists, not as an accident. Matter is close to being a substance; privation is not.'],
+obj:'Link to the Categories: primary substance is what "remains numerically one while receiving contraries," which is exactly the subject of change. Physics deepens this: substance itself is a compound of matter and form (hylomorphism).',
+terms:'hupokeimenon (subject, substrate); matter (hule); form (morphe, eidos); privation (steresis); coming to be simpliciter vs qualified change',
+p:'"There must always be something that underlies, namely that from which the thing comes to be; e.g. plants and animals from seed."',
+q:'Why does Aristotle think every change requires something that persists? How does his analysis respond to earlier thinkers who denied change?',
+cx:'Categories (substance receives contraries); four causes (matter, form); Epicurean atoms persist through all change, but for them change is only rearrangement; Plato\'s Forms as separate.'},
+
+{id:'phys2',s:'B',t:1,au:'Aristotle',w:'Physics II.1–3, II.8',title:'Nature, the four causes, and whether nature acts for an end',
+gist:'To know a thing is to know its causes: material, formal, efficient, final. Nature acts for ends: teeth, nests and webs aren\'t chance.',
+claim:'A complete explanation gives four causes; nature is an inner principle of change that acts for the sake of an end.',
+steps:[
+'Nature (II.1): natural things have within themselves a principle of motion and rest (unlike a bed, whose source of change is outside, in the craftsman). Nature is matter, but more so form: a thing is more what it is when it actually has its form (192b–193b).',
+'Four causes (II.3, 194b–195a): (1) material: that out of which (bronze of the statue); (2) formal: the form or account of what it is (the shape; ratio 2:1 of the octave); (3) efficient: the primary source of change (the sculptor, the father of the child, the adviser); (4) final: that for the sake of which (health is why one walks).',
+'Often formal, efficient and final coincide in nature: a human begets a human (the form is the end and the source).',
+'Objection (II.8, 198b–199a): maybe nature doesn\'t act for ends. Rain falls by necessity, not to grow crops; teeth that happened to come out sharp in front and flat behind survived by chance (Empedocles: creatures that didn\'t fit perished).',
+'Reply: (a) chance events are rare, but teeth and other natural things come about always or for the most part, so not by chance; (b) art imitates nature, and art acts for an end; (c) swallows build nests and spiders spin webs for an end, yet without deliberation, so purpose does not require thought; (d) mistakes (monsters) happen in nature as in art, which presupposes there is a correct end. "Nature is a cause, a cause that acts for the sake of something" (199b32).'],
+obj:'Contrast with atomists (Epicurus, Lucretius): no purpose, only atoms and void; the world arose by chance. Stoics: the cosmos is rationally designed by god, which is more than Aristotle\'s immanent, non-deliberating purpose.',
+terms:'physis (nature); aitia (cause, explanation): material, formal, efficient, final; teleology; "always or for the most part"',
+p:'"We must explain the \'why\' in all the senses of the term: namely, that from this that will necessarily result; … that this was the essence of the thing; and because it is better thus."',
+q:'Explain Aristotle\'s four causes with an example. Why does he think nature acts for the sake of an end, and what objection is he answering?',
+cx:'Unmoved mover as final cause (Metaphysics XII); Aquinas\' fifth way (governance) builds on this teleology; Lucretius\' chance cosmos.'},
+
+{id:'formsvs',s:'B',t:2,au:'Aristotle',w:'(comparison) Physics, Metaphysics vs Plato',title:'Aristotle\'s form vs Plato\'s Forms',
+gist:'Plato: Forms are separate, eternal models. Aristotle: form is in the thing, the structure that makes matter into this kind of thing.',
+claim:'Aristotle keeps Plato\'s idea that form explains what things are, but denies that forms exist separately from particulars (except, perhaps, pure intellects like the prime mover).',
+steps:[
+'Plato: Forms are separate (chorista), eternal, unchanging; particulars "participate" in or imitate them; Forms explain being and knowledge (Phaedo 100c–d; Republic Line).',
+'Aristotle: form (eidos) is in the individual as its structure and essence (the soul of the animal, the shape of the statue). Individual substances are compounds of matter and form (hylomorphism).',
+'Criticisms: separate Forms don\'t explain change or motion; "participation" is an empty metaphor; positing them doubles the things to be explained; the "Third Man" regress (if Man and men share a form, another Man is needed).',
+'Common ground: both think universal, intelligible form explains what something is and is the object of knowledge (science is of universals).',
+'Where Aristotle is closest to Plato: the prime mover and active intellect are pure form, without matter.'],
+obj:'Good essay material for "explanatory principles": Plato\'s Forms, Aristotle\'s forms and four causes, Lucretius\' atoms and void.',
+terms:'separation (chorismos); participation; immanent form; hylomorphism',
+p:'"To say that the Forms are patterns and the other things share in them is to use empty words and poetical metaphors."',
+q:'What is the difference between Aristotle\'s "form" and Plato\'s "Forms"? Why does Aristotle reject separate Forms?',
+cx:'Physics I–II; Categories; Phaedo; Republic.'},
+
+{id:'da1',s:'B',t:1,au:'Aristotle',w:'De Anima II.1–3',title:'The soul as the form of the body (hylomorphism); three kinds of soul',
+gist:'The soul isn\'t a thing inside the body; it is the body\'s form, its capacity to live. If the eye were an animal, sight would be its soul.',
+claim:'"The soul is the first actuality of a natural body that has life potentially," i.e. of an organic body (412a27–28, 412b5–6).',
+steps:[
+'Substance has three senses: matter (potentiality), form (actuality), and the compound. A living body is a substance as a compound; the body is matter, so the soul must be substance as form (412a6–21).',
+'Two senses of actuality (412a22–27): first actuality is like having knowledge; second actuality is using it (contemplating). The soul is a first actuality, since a sleeping animal still has a soul.',
+'Definition: the soul is the first actuality of a natural organic body (one with organs, potentially alive).',
+'So we should not ask whether soul and body are one, any more than whether the wax and its shape are one (412b6–9).',
+'Analogies (412b10–413a3): if an axe were a natural body, being an axe would be its soul; if the eye were an animal, sight would be its soul. A dead eye is an eye "only in name" (homonymously), like a stone eye.',
+'Consequence: the soul is not separable from the body, at least not some parts of it, though perhaps some parts (intellect) are not actualities of any body (413a3–7).',
+'Three kinds of soul (II.2–3): nutritive (nutrition, growth, reproduction; plants); perceptive (perception, especially touch, plus desire and locomotion in many; animals); rational (thought; humans). They are nested: each higher one contains the lower, as a quadrilateral contains a triangle (414b28–32).'],
+obj:'Contrast with Plato\'s Phaedo, where the soul is a separate thing imprisoned in the body, and with Simmias\' harmony view (soul as a ratio of bodily elements); Aristotle\'s form is not a mere ratio. Avicenna and Aquinas adapt this view but argue the rational soul survives.',
+terms:'hylomorphism (matter-form); first vs second actuality (entelecheia); potentiality (dunamis); organic body; nutritive, perceptive, rational soul; homonymy',
+p:'"If the eye were an animal, sight would be its soul; for sight is the substance of the eye, the substance which corresponds to the account."',
+q:'What does this analogy show about Aristotle\'s view of the soul? Explain his definition of the soul and why he says we need not ask whether soul and body are one.',
+cx:'Plato Phaedo (separation), Republic (parts); Lucretius (soul made of fine atoms); Avicenna\'s floating man; Aquinas.'},
+
+{id:'da2',s:'B',t:1,au:'Aristotle',w:'De Anima II.5, II.12, III.4–5',title:'Potentiality and actuality in perception; the intellect (passive and active)',
+gist:'Perceiving is the sense becoming like its object, taking on form without matter, like wax and a signet ring. Intellect does the same with intelligible forms; the active intellect is like light, separable and immortal.',
+claim:'Perception and thought are a faculty passing from potentiality to actuality by receiving form without matter; one kind of intellect is separable, impassive and eternal.',
+steps:[
+'Perception is a kind of being affected (II.5), but a special one: not destruction of a quality by its opposite, but the preservation and fulfillment of what is potential by what is actual. Like a person who knows grammar beginning to use it: a development into its own nature.',
+'The perceptive faculty is potentially what the object actually is; in perceiving, it is made like it (418a3–6).',
+'Form without matter (II.12, 424a17–24): sense receives the perceptible forms without the matter, as wax receives the imprint of a signet ring without the iron or gold.',
+'Intellect (III.4): thinking is like perceiving: the intellect receives intelligible forms and is potentially all things. To know all things it must be "unmixed" with the body and have no bodily organ (otherwise it would have a quality interfering). Before it thinks, it is actually nothing: "a writing tablet on which nothing is yet written" (430a1).',
+'The soul (intellect) is "the place of forms" (429a27).',
+'Active intellect (III.5): as in all nature there is matter (potentially all) and a cause that makes (like art to its material), so in the soul: one intellect becomes all things (passive), another makes all things, "like light," which makes potential colors actual. This one is separable, unaffected, unmixed, essentially activity; "when separated it alone is what it is, and this alone is immortal and eternal" (430a17–23). The passive intellect is perishable.'],
+obj:'Tension: if soul is the form of the body and inseparable, how can intellect be separable? III.5 is famously obscure. Medieval thinkers (Avicenna, Averroes, Aquinas) build whole theories of the "agent intellect" from it; Avicenna and Maimonides make it a cosmic Active Intellect that emanates forms and prophecy.',
+terms:'potentiality (dunamis) vs actuality (energeia/entelecheia); form without matter; passive vs active (agent, productive) intellect; tabula rasa',
+p:'"We must understand that sense is what can receive perceptible forms without the matter, as wax receives the impress of a signet ring without the iron or gold."',
+q:'Explain what Aristotle means by sense "receiving the form without the matter." How does this fit his account of potentiality and actuality?',
+cx:'Metaphysics XII (god = pure actuality, thinking); NE X (contemplation as divine); Maimonides\' prophet and the Active Intellect; Avicenna\'s soul; Lucretius on perception as films (simulacra) of atoms.'},
+
+{id:'met1',s:'B',t:2,au:'Aristotle',w:'Metaphysics I.1–2',title:'All humans desire to know: from perception to wisdom',
+gist:'We naturally love knowing; knowledge climbs from perception to memory, experience, art and science. Wisdom is knowledge of first causes, and it starts in wonder.',
+claim:'Wisdom (sophia) is knowledge of the first causes and principles, the most universal and most desirable knowledge.',
+steps:[
+'"All men by nature desire to know." Sign: we delight in the senses for their own sake, especially sight, which reveals many differences (980a21–27).',
+'Ladder (980a27–981b9): perception (all animals) → memory (some animals) → experience (many memories of the same thing; humans) → art/craft (techne) and science (episteme), which grasp universal causes.',
+'Experience knows that (this medicine helped Callias and Socrates); art knows why (the cause). So the master craftsman is wiser than the manual worker: he knows causes and can teach.',
+'Wisdom (I.2) is about first causes: the most universal (hardest, furthest from the senses), most exact, most teachable, desirable for its own sake, the most authoritative.',
+'It began in wonder (982b12–21): people wondered first at obvious puzzles, then at the moon, sun and stars and the origin of the universe; one who wonders thinks himself ignorant, and philosophized to escape ignorance, not for use. This is "the only free science."',
+'It is the most divine knowledge: god has it and it is about god (as first cause) (983a5–10).'],
+obj:'Compare the Republic\'s Line (images up to first principle) and Meno (knowledge of causes ties down opinion). Contrast Sextus: inquiry leads to suspension of judgment, not to knowledge of causes.',
+terms:'sophia (wisdom); episteme (scientific knowledge); techne (craft); empeiria (experience); wonder (thaumazein)',
+p:'"All men by nature desire to know. An indication of this is the delight we take in our senses; for even apart from their usefulness they are loved for themselves."',
+q:'What does Aristotle mean by this, and how does he trace the development from perception to wisdom?',
+cx:'Meno, Republic, Sextus, Augustine (faith seeking understanding), Aquinas (knowledge of God from effects).'},
+
+{id:'met12',s:'B',t:1,au:'Aristotle',w:'Metaphysics XII.6–9',title:'The unmoved mover: god as eternal actuality and thought thinking itself',
+gist:'Motion is eternal, so there must be an eternal mover that is pure actuality, with no matter; it moves the heavens as an object of love; its life is thinking about itself.',
+claim:'There exists an eternal, unmoved, immaterial substance, pure actuality, which moves the heavens by being loved; it is god, thought thinking itself.',
+steps:[
+'Substances are the first of beings; if all substances were perishable, everything would be perishable (1071b5).',
+'But motion and time cannot come to be or perish: there is no "before" time, and motion is continuous like time. The only continuous motion is circular motion (the heavens) (1071b6–11).',
+'So there must be an eternal substance capable of causing motion, and not merely capable, but actually causing it: something with potentiality might not act, and then motion might stop. So its very substance must be actuality (energeia), with no potentiality, hence no matter (1071b12–22).',
+'How can something move without being moved? As an object of desire and thought moves us: the beloved moves the lover without moving (1072a26–27). "It moves by being loved" (1072b3), and the first heaven moves in a circle out of love for it.',
+'"On such a principle depend the heavens and the world of nature" (1072b14). Its life is like our best moments, but always: the activity of thought is most pleasant and best (1072b14–30).',
+'What does it think? Not something changing or worse than itself, which would lower it. So it thinks itself: "its thinking is a thinking of thinking" (noesis noeseos, 1074b34).',
+'"We say god is a living being, eternal, most good, so that life and continuous, eternal duration belong to god; for this is god" (1072b28–30).'],
+obj:'This god does not create, plan, or care for individuals; it doesn\'t even know the world. Compare the Epicurean gods (blessed and uninvolved), the Stoic providential god, Aquinas\' first way (built on this argument but a creator God), and Maimonides on God\'s unity and incorporeality.',
+terms:'unmoved mover; pure actuality (energeia); final cause ("moves by being loved"); thought thinking itself (noesis noeseos); eternity of motion',
+p:'"The final cause, then, produces motion as being loved, but all other things move by being moved."',
+q:'Explain how the unmoved mover causes motion without being moved. Why must it be pure actuality, and what does it think about?',
+cx:'NE X (human contemplation imitates god); De Anima III.5 (active intellect); Aquinas\' first way; Stoic god immanent in the cosmos; Epicurean gods; Maimonides\' God beyond attributes.'},
+];
+C.push(
+// ===================== C: HELLENISTIC =====================
+{id:'epideath',s:'C',t:1,au:'Epicurus / Lucretius',w:'Letter to Menoeceus 124–127; Lucretius III',title:'"Death is nothing to us"',
+gist:'Good and bad exist only in sensation; death is the end of sensation; so death can\'t be bad for us: when it is, we aren\'t.',
+claim:'Death is nothing to us, so fearing it is irrational; removing this fear is necessary for tranquility.',
+steps:[
+'All good and bad lies in sensation (aisthesis) (LM 124).',
+'Death is the privation (end) of sensation (atomism: the soul is made of fine atoms that scatter at death).',
+'So death is neither good nor bad for us. "When we exist, death is not present, and when death is present, we do not exist" (LM 125).',
+'So it is foolish to fear death: whatever causes no distress when present causes only empty pain in anticipation.',
+'Benefit: this knowledge makes mortal life enjoyable, not by adding infinite time but by removing the longing for immortality (LM 124).',
+'Lucretius\' symmetry argument (III.972–977): look back at the eternity before you were born, which was nothing to you; it is a mirror nature holds up of the time after death. Nothing frightening there; so nothing frightening after.'],
+obj:'Objections: perhaps death is bad as deprivation of goods we would have had (Epicurus: no subject to be deprived). Contrast Plato\'s Phaedo (philosophers welcome death because the soul survives) and Seneca/Stoics (death is natural, accept it).',
+terms:'aisthesis (sensation); ataraxia (tranquility); privation; symmetry argument',
+p:'"Death is nothing to us; for what has been dissolved has no sense-experience, and what has no sense-experience is nothing to us." / "When we exist, death is not present, and when death is present, we do not exist."',
+q:'Explain the argument here. What view of the soul does it rely on, and why does Epicurus think accepting it improves our life?',
+cx:'Plato Phaedo; Lucretius\' atomism; Stoics on what is up to us; Avicenna and Aquinas on the soul\'s survival.'},
+
+{id:'epipleasure',s:'C',t:1,au:'Epicurus',w:'Letter to Menoeceus 127–132; Principal Doctrines',title:'Pleasure, desires and the good life',
+gist:'Pleasure is the goal, but the highest pleasure is calm: no bodily pain and no mental disturbance, reached by limiting desires with reason. Not partying.',
+claim:'Pleasure is "the beginning and end of the blessed life," understood as freedom from pain in the body (aponia) and from disturbance in the soul (ataraxia).',
+steps:[
+'Desires (LM 127): some natural, some empty. Natural ones are either necessary (for happiness, bodily comfort, life itself: food, shelter, friendship) or merely natural (luxury foods, sex). Empty desires (wealth, fame, power) have no natural limit and can\'t be satisfied.',
+'Pleasure is the first and natural good; we judge every good by feeling (LM 129).',
+'But not every pleasure is chosen: we sometimes pass over pleasures that bring greater pain and accept pains that bring greater pleasure. This requires measuring (LM 129–130).',
+'Self-sufficiency (autarkeia): plain food gives as much pleasure as luxury once want is removed; bread and water give the highest pleasure to one in need (LM 130–131).',
+'"When we say pleasure is the goal, we do not mean the pleasures of the profligate… but freedom from pain in the body and disturbance in the soul." Not drinking parties or sex, but sober reasoning that finds the causes of choice and avoidance and drives out the beliefs that cause the greatest turmoil (LM 131–132).',
+'Prudence (phronesis) is the greatest good, the source of all the virtues: we cannot live pleasantly without living prudently, honorably and justly, and vice versa (LM 132).',
+'Kinds of pleasure: katastematic (static: the settled state of no pain, which is the peak) and kinetic (moving: the process of satisfying a want).',
+'The "fourfold cure" (tetrapharmakos): god is not to be feared, death not to be dreaded, the good is easy to get, the terrible is easy to endure.'],
+obj:'Aristotle: pleasure accompanies virtuous activity but is not the goal. Stoics: virtue is the only good, and pleasure is indifferent. Epicurean justice is a contract for mutual advantage; injustice is bad only because of fear of being caught (like Glaucon\'s view).',
+terms:'hedone (pleasure); ataraxia; aponia; katastematic vs kinetic pleasure; natural/necessary vs empty desires; tetrapharmakos',
+p:'"When we say that pleasure is the goal we do not mean the pleasures of the profligate … but the absence of pain in the body and of disturbance in the soul."',
+q:'What does Epicurus mean by pleasure as the goal of life? How does his classification of desires support this, and what role does philosophy play?',
+cx:'Aristotle NE (pleasure and virtue); Stoics; Plato Republic IX (the philosopher\'s pleasures are truest).'},
+
+{id:'epigods',s:'C',t:2,au:'Epicurus / Lucretius',w:'Letter to Menoeceus 123–124; Lucretius I, II, V',title:'The gods, atoms and the swerve',
+gist:'Gods exist but are blessed and uninvolved. Everything is atoms in void; the swerve lets atoms collide and frees the will from fate.',
+claim:'The gods do not govern the world; nature is atoms and void; a random swerve in atoms makes collision and free will possible.',
+steps:[
+'Gods (LM 123–124): we have a clear conception of god as an imperishable and blessed living being. Don\'t attach anything foreign to blessedness, such as anger or favor. Troubles, anger and care are incompatible with blessedness, so the gods don\'t intervene. The impious one is not the person who rejects the gods of the many but the one who attributes the many\'s opinions to the gods.',
+'Atomism (Lucretius I): nothing comes from nothing and nothing is destroyed into nothing. Everything is bodies (atoms: uncuttable, solid, eternal) and void (needed for motion). Infinitely many atoms in an infinite void; infinitely many worlds form and dissolve.',
+'The world is not made by gods for us (V): it is too flawed (deserts, harsh climates, wild beasts) to be designed.',
+'The swerve (clinamen, II.216–293): atoms fall downward through the void by their weight. If they fell straight, they would never collide and nothing would form. So at no fixed time or place they swerve slightly.',
+'The swerve also breaks the "decrees of fate," so the will (libera voluntas) is free; otherwise every motion would follow from earlier causes in an endless chain. Example: racehorses at the opened gate take a moment for the mind\'s will to move their bodies (II.263–271).',
+'Ethics: understanding nature removes fear of the gods and of death, which is why physics serves ethics (ataraxia).'],
+obj:'Contrast: Aristotle (no void, finite eternal cosmos, natural teleology, unmoved mover); Stoics (providential god, rational cosmos, fate). Critics: the swerve is random, so how does it give responsible choice?',
+terms:'atoms and void; clinamen (swerve); infinite worlds; blessed and indifferent gods',
+p:'"If all motion is always linked, and the new always arises from the old in fixed order, and atoms do not by swerving make some beginning of motion to break the decrees of fate … from where comes this free will for living things?"',
+q:'What problem is the swerve meant to solve in Epicurean physics, and how does it bear on ethics?',
+cx:'Stoic fate and providence; Aristotle\'s cosmology; Augustine on free will and foreknowledge.'},
+
+{id:'stoicgod',s:'C',t:2,au:'Stoics (Cicero)',w:'Cicero, On the Nature of the Gods II (Balbus)',title:'The rational cosmos and Stoic proofs of god',
+gist:'The cosmos is ordered, beautiful and rational, so it is itself a living, rational god that providentially governs everything.',
+claim:'God exists, is identical with the rational, living cosmos (or its ruling reason), and governs it providentially for the good of gods and humans.',
+steps:[
+'Cleanthes\' four causes of belief in gods (II.13–15): foreknowledge of the future (divination); the great benefits we get (climate, crops); terror at lightning, storms, comets; and, strongest, the regular, ordered motion of the heavens. Someone entering a well-run house or gymnasium knows there is someone in charge.',
+'Chrysippus\' argument (II.16): if there is something in nature that human reason cannot make, whatever makes it is better than humans. The heavens are such; so something better than humans exists: god. Also: it would be arrogance to think nothing in the universe is better than oneself.',
+'Zeno\'s syllogisms (II.21–22): what is rational is better than what is not; nothing is better than the universe; so the universe is rational. Similarly it is wise, happy and eternal, hence a god.',
+'Fiery breath (pneuma) and reason pervade the cosmos and hold it together; the world is a living being with a ruling part.',
+'Providence (II.73–153): the world is governed by divine providence; everything is made for the sake of rational beings, gods and humans. The design of the body and of nature shows it.'],
+obj:'Contrast: Epicureans (gods uninvolved, world by chance; Velleius in Book I); Aristotle\'s unmoved mover (final cause, not a planner); Aquinas\' fifth way (governance) has a similar design shape; Academic skeptic Cotta criticizes these proofs in Book III.',
+terms:'pneuma; logos; providence (pronoia); cosmic god; argument from design',
+p:'"If there is something in the universe which human reason, strength and power cannot make, then that which makes it is better than a human being. … Therefore there is a god."',
+q:'Explain this Stoic argument for the existence of god. What does it show about how the Stoics think of the cosmos?',
+cx:'Aquinas\' five ways; Aristotle\'s unmoved mover; Lucretius; Maimonides.'},
+
+{id:'epict',s:'C',t:1,au:'Epictetus',w:'Handbook (Enchiridion) 1, 5, 8; Discourses',title:'What is up to us and what is not',
+gist:'Only our own judgments, desires and choices are up to us; everything else (body, wealth, reputation) is not. Freedom comes from caring only about what is ours.',
+claim:'"Some things are up to us and some are not." Happiness and freedom depend on applying this distinction correctly; no one can force your will.',
+steps:[
+'Up to us (Ench. 1): opinion (hupolepsis), impulse, desire, aversion: "whatever is our own doing." Not up to us: body, property, reputation, office: "whatever is not our own doing."',
+'What is up to us is by nature free, unhindered, unimpeded; what is not up to us is weak, slavish, hindered, belongs to others.',
+'If you think what is not yours is yours, you will be hindered, will grieve, be disturbed, and blame gods and people. If you think only what is yours is yours, no one will ever compel or hinder you; you will have no enemy and suffer no harm.',
+'"People are disturbed not by things but by their judgments about things" (Ench. 5): death is not terrible (else Socrates would have thought so); the judgment that death is terrible is what is terrible.',
+'"Do not seek for things to happen as you wish, but wish them to happen as they do happen, and your life will go well" (Ench. 8).',
+'We are actors in a play the author chose; our job is to play our role well (Ench. 17).',
+'Why you cannot be forced against your will: your faculty of choice (prohairesis) alone governs assent. A tyrant can chain your leg, but "not even Zeus can conquer my choice." Only a judgment can move your will, and the judgment is yours.'],
+obj:'Objection: isn\'t this passive, or cold toward others (Ench. 3: if you kiss your child, say you kiss a mortal)? Stoic reply: you still act and do your duty; you just don\'t stake your happiness on outcomes. Relation to the cosmos: willing what happens = aligning with the rational providence that governs the whole.',
+terms:'eph\' hemin (up to us); prohairesis (choice, will); impressions (phantasiai) and assent; indifferents',
+p:'"Some things are up to us and some are not up to us. Up to us are opinion, impulse, desire, aversion, and, in a word, whatever is our own doing; not up to us are our body, our property, reputation, office."',
+q:'Explain the distinction drawn here. Why does Epictetus think it is the key to freedom, and in what sense can no one make you act against your will?',
+cx:'Seneca on anger (first movements vs assent); Epicurus (the good is easy to get); Augustine (good will is in our power; we lose it only by willing).'},
+
+{id:'senanger',s:'C',t:1,au:'Seneca',w:'On Anger I–II',title:'Anger: against nature, useless, and in our power',
+gist:'Anger is a short madness that wants revenge. It\'s unnatural and useless; reason does everything better. The first jolt isn\'t up to us, but anger itself needs our assent.',
+claim:'Anger should be eliminated, not moderated: it is contrary to nature, not useful even in war or punishment, and it is in our power because it requires the mind\'s assent.',
+steps:[
+'Definition (I.2–3): anger is a desire to avenge an injury, "a brief insanity."',
+'Against nature (I.5): humans are born for mutual help; anger is born for destruction. Nature is gentle; anger is wild.',
+'Not useful (I.9–12): Aristotle says anger is a spur to courage. Seneca: "virtue needs no vice to assist it." Reason, not passion, should guide punishment: a judge should punish like a doctor, calmly. A soldier ruled by anger is unreliable; once allowed in, anger can\'t be controlled ("easier to exclude than to govern," I.7).',
+'A passion cannot be moderated: once reason gives way to it, it carries the mind off like someone thrown off a cliff (I.7).',
+'In our power? (II.1–4): there are "first movements," involuntary shocks like shivering when splashed with cold water, blushing, or feeling stirred by a story. These are not passions and not up to us.',
+'Anger proper is a second movement: the mind assents to the impression "I have been wronged and ought to be avenged." Because it involves the will\'s assent, it can be prevented. A third movement is out of control, wanting revenge whether or not it is right.',
+'So passions are judgments (or follow judgments) of a single rational mind, not a separate non-rational part.'],
+obj:'Contrast: Aristotle (anger can be virtuous at the right time and right amount, the mean); Plato (spirit as an ally of reason). Seneca applies Epictetus\' distinction: the first jolt is not up to us; assent is. Augustine also discusses Stoic first movements.',
+terms:'first movements (propatheiai); assent (sunkatathesis); passion as false judgment; "virtue needs no vice"',
+p:'"Virtue does not need vice to help it; it is self-sufficient."',
+q:'In what sense does Seneca think virtue needs no help from anger? How does he argue that anger is in our power?',
+cx:'Aristotle\'s mean; Plato\'s spirit; Epictetus; Lucretius on fear; Augustine.'},
+
+{id:'senotio',s:'C',t:2,au:'Seneca',w:'On Leisure (De Otio) 3–8',title:'The two commonwealths and the private life',
+gist:'There are two cities: the great one of gods and humans (the cosmos) and the one we happen to be born in. In leisure we can still serve the great one by studying nature and virtue.',
+claim:'A Stoic may withdraw into leisure (otium) without abandoning duty, because contemplation serves the greater, cosmic commonwealth.',
+steps:[
+'The charge: Stoics (unlike Epicureans) say to engage in public life; retiring looks like Epicureanism.',
+'Two commonwealths (De Otio 4): one great and truly common, embracing gods and humans, measured by the course of the sun; the other assigned by birth (Athens, Carthage). Some serve both, some only one.',
+'We can serve the greater one in leisure, perhaps better, by inquiring what virtue is, whether nature or art makes people good, what god is, and so on.',
+'Even Zeno and Chrysippus did more by teaching than they would have by commanding armies (6).',
+'Conditions for withdrawal (3, 8): the Stoic engages in public life unless something prevents it: if the state is too corrupt to help, or he lacks influence or health. Since no actual state fits the wise man (Athens killed Socrates), withdrawal is often justified.',
+'Nature made us for both action and contemplation (5): curiosity about the universe is natural; contemplation without action is incomplete, but contemplation itself is a kind of action.'],
+obj:'Compare Plato (philosophers must go back into the Cave), Aristotle (contemplative life highest, political life second), Epicurus ("live unnoticed").',
+terms:'otium (leisure); the two res publicae; cosmopolitanism; the sage',
+p:'"Let us grasp the idea that there are two commonwealths — the one a vast and truly common state, which embraces alike gods and men … the other, the one to which we have been assigned by the accident of our birth."',
+q:'What is the metaphor of the two commonwealths meant to show? How does it help Seneca answer the charge that retirement betrays Stoic principles?',
+cx:'Plato Republic (ideal vs actual cities; philosopher returning to the Cave); Aristotle NE X; Augustine\'s two cities.'},
+
+{id:'sextus',s:'C',t:2,au:'Sextus Empiricus',w:'Outlines of Pyrrhonism I',title:'Skepticism: equipollence, suspension, tranquility; the modes; living by appearances',
+gist:'Set every argument against an equal one; you suspend judgment; tranquility follows on its own. Live by appearances, nature, custom and crafts, without beliefs.',
+claim:'Skepticism is an ability to set appearances and thoughts in opposition, leading through equipollence to suspension of judgment and then tranquility.',
+steps:[
+'Definition (I.8): an ability to set out oppositions among things that appear and are thought, so that, because of the equal force (isostheneia) of opposed things and accounts, we come first to suspension of judgment (epoche) and then to tranquility (ataraxia).',
+'Apelles\' sponge (I.28–29): the painter, failing to paint a horse\'s foam, threw his sponge at the picture and produced the effect. The skeptic hoped to gain tranquility by deciding questions; failing, he suspended judgment, and tranquility followed "as a shadow follows a body."',
+'Ten modes (Aenesidemus, I.36–163): differences among animals, among humans, among the senses, circumstances (sick/well, asleep/awake), positions and distances, mixtures, quantities, relativity, frequency, and customs and laws. Each shows that things appear differently, so we can say how they appear but not how they are.',
+'Five modes (Agrippa, I.164–177): disagreement; infinite regress; relativity; hypothesis (arbitrary starting point); reciprocity (circularity). Any claim to knowledge falls into one of these.',
+'Living without beliefs (I.21–24): the skeptic does not deny appearances; he assents to what appears (honey seems sweet) and suspends on whether it is really so. He lives by a fourfold observance: guidance of nature (perception and thought), necessity of feelings (hunger leads to food), handed-down laws and customs, and teaching of crafts.',
+'Skeptical phrases (I.187–206): "no more this than that," "I determine nothing," "everything is undetermined." They report how things appear to the skeptic now and apply to themselves too, like purgatives that flush themselves out along with the humors (I.206).'],
+obj:'Classic objection: apraxia (you can\'t act without beliefs). Reply: act on appearances. Distinct from Academic skeptics who assert "nothing can be known" (negative dogmatism); Pyrrhonists don\'t assert even that.',
+terms:'isostheneia (equipollence); epoche (suspension); ataraxia; the Ten and Five Modes; appearances (phainomena); dogmatism',
+p:'"Scepticism is an ability to set out oppositions among things which appear and are thought of in any way at all, an ability by which, because of the equipollence in the opposed objects and accounts, we come first to suspension of judgment and afterwards to tranquility."',
+q:'Explain the stages described here. How can the skeptic act without beliefs?',
+cx:'Meno\'s paradox; Aristotle (all desire to know); Epicurus also seeks ataraxia but through knowledge of nature; Augustine and Aquinas on faith and reason.'},
+
+// ===================== D: MEDIEVAL =====================
+{id:'augwill',s:'D',t:1,au:'Augustine',w:'On Free Choice of the Will I–III',title:'Evil, free will, eternal vs temporal law, and foreknowledge',
+gist:'God isn\'t the cause of evil; evildoing is the will turning from eternal goods to things that can be lost. Free will is a good gift; God foreknows our choices without forcing them.',
+claim:'Evil comes from the free will\'s misuse; free will is still a good given by God; and God\'s foreknowledge of our choices does not make them necessary.',
+steps:[
+'Faith seeking understanding (I.2, II.2): Evodius asks whether God is the cause of evil. "Unless you believe, you will not understand" (Isaiah 7:9): we believe first, then seek to understand what we believe.',
+'What is evildoing? Not just what the law forbids. Adultery is evil because of inordinate desire (libido, cupiditas): love of things one can lose against one\'s will (I.3–4).',
+'Eternal vs temporal law (I.6, I.15): eternal law is "that by which it is just that all things be perfectly ordered"; it is unchangeable. Temporal law (a city\'s laws) is just but changeable and permits lesser evils (killing in self-defense) to prevent greater ones; whatever is just in it derives from the eternal law.',
+'Mind rules desire unless the will freely gives in: nothing stronger than the mind can force it (only a just God, who wouldn\'t), and nothing weaker can. So only the will makes the mind a slave of desire (I.10–11).',
+'Good will (I.12–13): the will to live rightly and honorably and to reach the highest wisdom. Having it is entirely in our power: "what is so much in the power of the will as the will itself?" Whoever has a good will has something far better than all earthly goods, and loses it only by willing to.',
+'Free will is a good (II.18–20): without it we could not live rightly. It is a middle good, which can be used well or badly (unlike the virtues, which can\'t be misused). Evil is the will turning away from the unchangeable good toward changeable goods; this turning is not from God.',
+'Foreknowledge (III.2–4): if God foreknows I will sin, must I sin? Yes, I will sin, but voluntarily: God foreknows my will as a will. Foreknowledge doesn\'t cause it, just as your foreknowledge that someone will sin doesn\'t force him, and memory of the past doesn\'t cause the past. So God justly punishes what he foreknows but does not compel.'],
+obj:'Compare Plato/Socrates (no one errs willingly; ignorance), the Stoics (assent is up to us), Epicurus (the swerve frees the will). The faith-and-reason method is like Anselm\'s "faith seeking understanding."',
+terms:'libido/cupiditas (inordinate desire); eternal vs temporal law; good will (bona voluntas); middle good; foreknowledge (praescientia); "believe in order to understand"',
+p:'"Then what is so much in the power of the will as the will itself?"',
+q:'What does Augustine mean here? How does this support his account of the good will, and how does he show that God is not the cause of sin?',
+cx:'Epictetus; Seneca\'s assent; Lucretius\' swerve; Aquinas on law (from H&P); Porete (annihilation of the will).'},
+
+{id:'anselm',s:'D',t:1,au:'Anselm (and Gaunilo)',w:'Proslogion 2–4; Gaunilo\'s reply; Anselm\'s response',title:'The ontological argument and the lost island',
+gist:'God is "that than which nothing greater can be thought." Even the fool understands that; and if it existed only in thought, a greater one (existing in reality) could be thought. So God exists.',
+claim:'God, "something than which nothing greater can be thought," exists not only in the understanding but also in reality.',
+steps:[
+'Faith seeking understanding: Anselm prays to understand what he believes.',
+'Definition: God is "something than which nothing greater can be thought" (aliquid quo nihil maius cogitari possit).',
+'The fool (Psalm 14) says "there is no God." But when he hears the phrase he understands it, so it exists in his understanding, as a painter\'s planned picture exists in his understanding before he paints it.',
+'Suppose it existed only in the understanding. Then it could be thought to exist in reality too, which is greater.',
+'Then that than which nothing greater can be thought would be something than which a greater can be thought: a contradiction.',
+'So it exists both in the understanding and in reality (Proslogion 2).',
+'Proslogion 3: it cannot even be thought not to exist, since what cannot be thought not to exist is greater than what can. So God exists necessarily. The fool says it in his heart only by thinking of the words, not the thing (ch. 4).',
+'Gaunilo\'s objection ("On behalf of the fool"): imagine a lost island richer than all others. By the same reasoning, since an island that exists in reality is more excellent, it must exist. Absurd; so the argument form is bad. He also doubts we really understand the phrase.',
+'Anselm\'s reply: the argument applies only to that than which nothing greater can be thought, not to "greatest island" or "greater than all others." An island, however excellent, can be thought not to exist; if anyone finds something other than God to which the argument applies, Anselm will find the lost island and give it to him.'],
+obj:'Aquinas (ST I q2 a1) rejects it: not everyone understands "God" this way, and even if they did, it would show only that God exists in thought; God\'s existence is self-evident in itself but not to us, so we must argue from effects. Later critics: existence is not a "great-making" property.',
+terms:'"that than which nothing greater can be thought"; in the understanding vs in reality (in intellectu / in re); the fool; reductio ad absurdum; Gaunilo\'s island',
+p:'"Something than which nothing greater can be thought cannot exist in the understanding alone. For if it exists only in the understanding, it can be thought to exist in reality also, which is greater."',
+q:'Reconstruct Anselm\'s argument here. What is Gaunilo\'s island objection, and how does Anselm respond?',
+cx:'Aquinas\' five ways (a posteriori vs Anselm\'s a priori); Augustine\'s faith seeking understanding; Maimonides (negative theology: what can we say God is?).'},
+
+{id:'aqfive',s:'D',t:1,au:'Aquinas',w:'Summa Theologiae I q.2 a.1–3',title:'The five ways',
+gist:'From things we observe (motion, causes, contingency, degrees, purpose), argue back to a first unmoved mover, first cause, necessary being, maximum and governing intelligence: God.',
+claim:'God\'s existence is not self-evident to us but can be demonstrated from its effects, in five ways.',
+steps:[
+'Not self-evident to us (a.1): "God exists" is self-evident in itself (God\'s essence is his existence), but not to us, since we don\'t know God\'s essence. Against Anselm: not everyone understands "God" as that than which nothing greater can be thought, and even so it would show only existence in the mind.',
+'Demonstrable (a.2): from effects to cause (demonstration quia), as faith presupposes natural knowledge; "the existence of God … can be demonstrated from those of his effects which are known to us."',
+'(1) Motion: things are moved. Whatever is moved is moved by another (nothing moves itself from potentiality to actuality: wood is made hot by fire). This can\'t go to infinity, or there would be no first mover and so no other mover. So there is a first unmoved mover, which everyone understands to be God.',
+'(2) Efficient causation: nothing is its own efficient cause (it would be prior to itself). A chain of causes can\'t go to infinity, since removing the first cause removes all. So there is a first efficient cause.',
+'(3) Possibility and necessity: some things can be and not be (they come to be and perish). If everything could not-be, at some time nothing would have existed, and then nothing could begin. So something necessary exists; and not every necessary being is caused by another to infinity. So there is a being necessary through itself.',
+'(4) Gradation: things are more and less good, true, noble. "More and less" are said by reference to a maximum (as hotter approaches what is hottest). The maximum in a genus causes all in that genus (fire, the hottest, causes heat). So there is something that is the cause of being, goodness and every perfection.',
+'(5) Governance: things without knowledge (natural bodies) act for an end, always or nearly always in the best way, not by chance. What lacks knowledge can only tend to an end if directed by a knower, as the arrow by the archer. So an intelligent being directs all natural things to their end.'],
+obj:'Each way ends "and this everyone calls God." Objections: why can\'t chains be infinite (he means essentially ordered, simultaneous causes, not chains in time)? Why must the first be one, and the God of faith? Aquinas fills in God\'s attributes in later questions.',
+terms:'demonstration quia (from effects) vs propter quid; potency and act; infinite regress; contingent vs necessary being; per se nota (self-evident)',
+p:'"The first and more manifest way is the argument from motion. … Whatever is moved is moved by another. … It is necessary to arrive at a first mover, moved by no other; and this everyone understands to be God."',
+q:'Explain the argument from motion. What role do potentiality and actuality play, and why can\'t the series go to infinity?',
+cx:'Aristotle\'s unmoved mover (Physics VIII, Metaphysics XII); Stoic design arguments; Anselm\'s a priori argument; Maimonides\' proofs.'},
+
+{id:'aqnames',s:'D',t:2,au:'Aquinas',w:'Summa Theologiae I q.3, q.12–13',title:'What we can know and say about God: simplicity and analogy',
+gist:'We know God only through creatures: by causality, negation and eminence. Words like "good" and "wise" apply to God by analogy: truly, but in a higher way than we can grasp.',
+claim:'Beyond his existence we know God through his effects; names of perfections apply to God analogically, neither univocally nor merely equivocally.',
+steps:[
+'We cannot know God\'s essence in this life (q.12): our knowledge begins from the senses, so we know God as cause of creatures.',
+'Three routes (Dionysius): causality (God is the cause of all), negation or removal (God is not bodily, not composite, not changing), and eminence (whatever perfection creatures have pre-exists in God in a higher way).',
+'Simplicity (q.3): God has no body, no matter and form, no composition of essence and existence: God\'s essence is his existence (he is "being itself").',
+'Names (q.13): purely negative or relational names (e.g., "Lord") don\'t say what God is; but names of pure perfections (good, wise, living) are said of God substantially, though they fall short of representing him.',
+'The thing signified (goodness) belongs more properly to God than to creatures; but the mode of signifying is creaturely (we speak of goodness as a quality one has).',
+'Not univocal (same sense), since God\'s wisdom is not like ours; not purely equivocal (unrelated senses), or we could know nothing of God from creatures. So analogical: as "healthy" is said of medicine and urine in relation to the health of the animal.'],
+obj:'Compare Maimonides, who allows only negative attributes (and attributes of action): saying what God is not. Aquinas thinks pure negative theology can\'t explain why we call God "good" rather than "a body."',
+terms:'causality, negation, eminence; divine simplicity; analogy vs univocity and equivocity; res significata vs modus significandi',
+p:'"These names are said of God and creatures in an analogous sense, that is, according to proportion."',
+q:'Why does Aquinas say names like "wise" are said of God analogically? What alternatives is he rejecting?',
+cx:'Maimonides\' negative attributes; Anselm\'s greatest conceivable being; Porete\'s claim that God is beyond the soul\'s speech.'},
+
+{id:'avic',s:'D',t:2,au:'Avicenna',w:'De Anima (Shifa) I.1, V.7; the "Floating Man"',title:'The floating man: the soul known apart from the body',
+gist:'Imagine a person created in midair, unable to sense anything, even their own body. They would still affirm that they exist. So the self is something other than the body.',
+claim:'The soul (the self) is an immaterial substance distinct from the body, and we can be aware of it directly, without the body.',
+steps:[
+'Imagine one of us created all at once, fully formed, but with sight veiled so he sees nothing, suspended in air or a void so the air doesn\'t touch him, limbs spread apart so they don\'t touch each other.',
+'He would not perceive anything external or his own body parts.',
+'Yet he would affirm the existence of his self (dhat), without affirming the existence of any of his limbs or organs, or any bodily thing.',
+'What is affirmed is different from what is not affirmed. So the self he is aware of is not the body or any part of it.',
+'Method: Avicenna calls this an "alerting" or "pointing" device (tanbih): it does not prove from premises so much as draw your attention to something you already know.',
+'Relation to body: the soul is a substance whose activity uses the body as an instrument; it comes into being with a body suited to it (and is individuated by it) but does not perish with it. Its intellect receives forms from the Active Intellect.'],
+obj:'Objection: maybe he just fails to notice that the self is bodily (affirming X without affirming Y doesn\'t prove X ≠ Y). Compare Aristotle (soul as the form of the body, inseparable except intellect), Plato\'s Phaedo, Lucretius (material soul), and later Descartes.',
+terms:'floating (flying) man; self-awareness; immaterial soul; tanbih (alerting); Active Intellect',
+p:'"One of us must imagine himself as though he were created all at once and created perfect, but his sight has been veiled from observing external things, and he was created falling in the air or the void … He will not doubt affirming his self as existing."',
+q:'What is the floating man thought experiment meant to show, and how? What does it suggest about the soul\'s relation to the body?',
+cx:'Plato Phaedo; Aristotle De Anima; Augustine (the mind\'s certainty of itself); Lucretius.'},
+
+{id:'maim',s:'D',t:2,au:'Maimonides',w:'Guide of the Perplexed (intro; I.50–60; II.1; II.32–38)',title:'Perplexity, God\'s unity and the prophet',
+gist:'The Guide helps a religious reader troubled by scripture\'s literal language. God can\'t be two (two would be composite), and has no positive attributes. Prophecy is an emanation through the Active Intellect onto a perfected intellect and imagination.',
+claim:'Scripture\'s bodily language about God is equivocal; God is absolutely one and incorporeal; prophecy requires human perfection plus divine emanation.',
+steps:[
+'Perplexity (Introduction): a religious person who has studied philosophy is troubled by the literal sense of equivocal and figurative terms in scripture (God\'s "hand," "sitting"). Either he follows the literal sense and abandons reason, or follows reason and seems to abandon the law. The Guide explains terms and parables to resolve this, but for the few; "secrets" are taught by chapter headings, deliberately scattered.',
+'Negative attributes (I.50–60): God has no positive essential attributes, since attributes would make God composite. We can say only what God is not and describe his actions. The more you negate, the closer you come.',
+'Against two gods (II.1, among the proofs): if there were two gods, they would share something (godhead) and differ in something (else they would be one). Each would then be composed of what is shared and what distinguishes it. Whatever is composite has a cause of its composition, so is not the first necessary being. So God is one.',
+'Prophecy (II.36): "an emanation from God, through the Active Intellect, first to the rational faculty and then to the imaginative faculty." It requires a perfect imagination, perfect intellect through study, and moral perfection (control of bodily desires).',
+'Three views (II.32): the multitude say God chooses anyone; philosophers say prophecy comes naturally to whoever is perfected; the Law\'s view: like the philosophers, but God can still withhold prophecy from someone prepared, as a miracle.',
+'Human endeavor prepares the vessel; emanation fills it. Moses is a unique case.'],
+obj:'Compare Aquinas\' analogy (positive names said analogically) vs Maimonides\' negative theology; Aristotle\'s active intellect (De Anima III.5) as the source of Maimonides\' emanation; al-Farabi\'s prophet-ruler (from H&P).',
+terms:'perplexity; equivocal terms; negative attributes; Active Intellect; emanation; imaginative vs rational faculty',
+p:'"Know that the true reality and quiddity of prophecy consist in its being an overflow overflowing from God … through the intermediation of the Active Intellect, toward the rational faculty in the first place and thereafter toward the imaginative faculty."',
+q:'Explain Maimonides\' account of prophecy here. What role do human effort and divine emanation each play?',
+cx:'Aristotle De Anima III.5; Aquinas on naming God; Avicenna; Porete (union with God beyond effort).'},
+
+{id:'porete',s:'D',t:3,au:'Marguerite Porete',w:'The Mirror of Simple Souls',title:'The annihilated soul takes leave of the Virtues',
+gist:'At the highest stage the soul gives up its own will entirely; it no longer serves the Virtues or obeys Reason, because God wills in it.',
+claim:'The free, annihilated soul has no will of its own: it wills only God\'s will, and so has "taken leave of the Virtues," which now serve it rather than command it.',
+steps:[
+'The book is a dialogue among Love, Reason and the Soul (and others).',
+'Taking leave of the Virtues: in earlier stages the soul obeyed the Virtues and Reason, laboring to be good. The annihilated soul no longer needs them; the virtues are always with her but as servants, not masters.',
+'Reason is baffled and "dies," because Reason cannot understand this state.',
+'Seven stages of the soul, ending in the annihilated, then glorified, state; the "Farnear" (God\'s glimpse of glory) appears in the fifth.',
+'The will: the soul gives her will back to God, from whom she received it, so that "she wills nothing." Having no will, she cannot sin; she rests in God, lacking nothing and asking nothing.',
+'Union: the soul becomes what God is by love: "nothing" in herself and all in God.'],
+obj:'Porete was condemned as heretical (burned 1310), partly because this sounded like freedom from moral law. Compare Augustine (good will is in our power, and virtue is necessary), Aristotle (virtue is the human good), Stoics (the will aligned with providence), and Maimonides/Aquinas on the limits of reason before God.',
+terms:'annihilation; free soul; "taking leave of the Virtues"; Love vs Reason; will',
+p:'"Virtues, I take leave of you forever. Now my heart will be more free and more at peace than it has been."',
+q:'What does the soul mean by taking leave of the Virtues? How does this relate to the role of the will in the annihilated life?',
+cx:'Augustine on the good will; Stoic willing what happens; Plato\'s ascent; Aquinas\' beatitude.'}
+);
+
+// ===================== ESSAYS =====================
+const ES=[
+{id:'soul',title:'Soul and body',q:'What is the soul, and how is it related to the body? (Compare three thinkers.)',
+thesis:'Thesis model: "Plato, Aristotle and Lucretius disagree less about whether the soul is real than about whether it is the kind of thing that can exist without the body, and each answer determines how they think we should face death. For Plato the soul is a separate, divine thing imprisoned in the body; for Aristotle it is the form of a living body, inseparable except perhaps for intellect; for Lucretius it is itself a body of fine atoms that scatters at death. The further the soul is from the body, the more philosophy is a preparation for death; the closer, the more it is a cure for the fear of it."',
+rows:[
+['Plato (Phaedo, Republic IV)','The soul is a separate, immaterial, simple thing, akin to the forms; the body is a prison and distraction. Republic IV divides it into reason, spirit, appetite.','Cyclical argument (opposites from opposites), recollection, affinity (invisible, unchanging soul like the forms), final argument (soul brings life, so can\'t admit death). Philosophy = "practicing dying." Simmias\' harmony objection; Cebes\' weaver\'s cloak.','Death is good for the philosopher; purification; the tripartite soul grounds justice.'],
+['Aristotle (De Anima II.1–2, III.4–5)','The soul is the form (first actuality) of a natural body that has life potentially. Not separate, as the shape is not separate from the wax. Nutritive, perceptive, rational levels.','"We need not ask whether soul and body are one, any more than the wax and the shape." Axe and eye analogies: if the eye were an animal, sight would be its soul. Possible exception: the active intellect (III.5) is separable, immortal and eternal.','Ethics: the human function is rational activity; virtue perfects the soul\'s parts (NE I.13).'],
+['Lucretius / Epicurus','The soul (anima, animus) is made of very fine, smooth, round atoms spread through the body. It is born, grows and dies with the body.','Mind grows and weakens with the body, is affected by wine and disease; the soul can\'t perceive without sense organs; scattered at death like smoke. So "death is nothing to us."','Fear of death and of punishment after death is irrational: remove it for ataraxia.'],
+['Avicenna (floating man)','The self is an immaterial substance, aware of itself without any bodily awareness.','The floating man affirms his own existence while affirming no body; what is affirmed ≠ what is not.','Like Plato against Aristotle on separability, but uses Aristotelian vocabulary; prepares the soul\'s survival.']],
+outline:['Intro + thesis (above).','Plato: separate soul; the affinity argument and Cebes\' objection; why philosophy is practice for dying.','Aristotle: hylomorphism; wax and seal, axe and eye; the one exception (active intellect), which shows he\'s not simply a materialist.','Lucretius/Epicurus: material soul; death as nothing; symmetry argument. (Or Avicenna as the third if you want a medieval.)','Compare: separability ↔ attitude toward death; Aristotle as the middle position; which best explains thinking?','Conclusion: ethical stakes (purification vs living well vs tranquility).']},
+
+{id:'god',title:'God and the proofs',q:'How do thinkers argue for the existence of God, and what kind of God does each argument prove?',
+thesis:'Thesis model: "Arguments for God differ by where they start, and their starting point decides what kind of God they reach. Aristotle argues from motion to an unmoved mover that is pure thought, thinking itself, and moves the world only as an object of love; Aquinas adopts the same starting point but ends with a creator who governs; Anselm starts not from the world at all but from the concept of the greatest conceivable being. The a posteriori arguments reach a cause; only Anselm\'s claims to reach God\'s necessity directly, which is exactly why Aquinas rejects it."',
+rows:[
+['Aristotle (Physics VIII; Metaphysics XII)','Unmoved mover: pure actuality, no matter, eternal; thought thinking itself (noesis noeseos).','Motion is eternal; everything moved is moved by something; no infinite regress; so a first unmoved mover. It moves "as the object of love," a final cause; heavens move in circles to imitate it.','Not a creator, does not know or care about the world. Highest life is contemplation (like god\'s).'],
+['Stoics (Cicero, ND II)','God is the rational, fiery, living cosmos; providential.','Cleanthes\' 4 causes (esp. ordered heavens); Chrysippus: something human reason couldn\'t make → something better than humans; Zeno: the universe is rational.','Design argument; god cares (providence) vs Epicurus\' indifferent gods.'],
+['Anselm (Proslogion 2–3)','"That than which nothing greater can be thought."','A priori: in the understanding → if only there, a greater can be thought → contradiction. Ch. 3: can\'t be thought not to exist. Gaunilo\'s island; reply: only applies to the maximally great.','Faith seeking understanding; God\'s necessary existence.'],
+['Aquinas (ST I q2)','First mover, first cause, necessary being, maximum, governing intellect; "and this all call God."','Not self-evident to us; demonstrate from effects. Five ways; potency/act; no infinite regress of essentially ordered causes. Names said analogically.','Reason reaches that God is, not what God is; faith completes it.'],
+['Maimonides','The one, incorporeal God, known only negatively.','Two gods would be composite → caused → not first; negative attributes.','Reason supports, and is limited by, scripture.']],
+outline:['Intro + thesis.','Aristotle: from motion to unmoved mover; what kind of god (thought thinking itself, final cause).','Aquinas: borrows the first way from Aristotle but makes God efficient cause and governor; rejects Anselm.','Anselm + Gaunilo: a priori route and its problem.','Compare: a posteriori vs a priori; what each argument can\'t show (Aristotle\'s god doesn\'t care; Aquinas needs faith for the Trinity; Anselm\'s may only prove a concept).','Conclusion: how much of God can reason reach (bring in faith vs reason).']},
+
+{id:'happy',title:'Happiness and the good life',q:'What is happiness (eudaimonia), and how do we achieve it?',
+thesis:'Thesis model: "Every ancient school agrees that happiness is the final end, but they locate it differently: in the soul\'s order (Plato), in excellent rational activity over a complete life (Aristotle), in freedom from pain and disturbance (Epicurus), or in virtue alone, which depends only on what is up to us (Epictetus). The key split is how much happiness depends on luck: Aristotle admits external goods matter (Priam), while Epicurus and especially the Stoics try to make happiness invulnerable."',
+rows:[
+['Plato (Republic IV, IX)','Justice = each part of soul doing its own work under reason; the just person is happiest.','Ring of Gyges challenge; city-soul analogy; three arguments in IX: tyrant is most miserable; philosopher judges best; philosopher\'s pleasures most real.','Happiness = psychic health/order.'],
+['Aristotle (NE I, X)','"Activity of soul in accordance with virtue … in a complete life."','Function argument; final and self-sufficient end; needs external goods (Priam); NE X: contemplation is the highest happiness, the most divine.','Virtue as habit and the mean; luck matters somewhat.'],
+['Epicurus','Pleasure as absence of pain and disturbance.','Desires classified; prudence; tetrapharmakos.','Easy to get; minimize vulnerability.'],
+['Epictetus / Stoics','Virtue is the only good; externals are "indifferent."','Up to us vs not; judgments disturb us; wish things to happen as they do.','Happiness can\'t be taken away.'],
+['Augustine','The good will; eternal goods that can\'t be lost against one\'s will.','Happy life = willing to live rightly and having it; inordinate desire for temporal goods causes misery.','Final happiness in God.']],
+outline:['Intro + thesis.','Aristotle\'s account (the benchmark).','Epicurus as rival: pleasure; desires.','Epictetus: invulnerability.','Compare on luck and external goods; on role of reason.','Conclusion.']},
+
+{id:'know',title:'Knowledge and skepticism',q:'Can we have knowledge? How do thinkers respond to skeptical challenges?',
+thesis:'Thesis model: "Meno\'s paradox and Sextus\' modes pose the same threat: without a starting point already known, inquiry can\'t begin or end. Plato answers with recollection (we already know), Aristotle with induction from perception to first principles (we start from what is better known to us), and Sextus refuses to answer, finding tranquility in suspension instead."',
+rows:[
+['Plato (Meno; Republic VI–VII)','Knowledge is true belief "tied down" by an account of the cause (Daedalus\' statues); the soul recollects.','Slave-boy demonstration; divided line; sun; cave.','Inquiry is possible; virtue may be knowledge.'],
+['Aristotle','Knowledge (episteme) of causes; first principles grasped by nous through induction.','"All men by nature desire to know" (Met. I.1): experience → art → wisdom; four causes.','Starts from perception; no recollection.'],
+['Sextus','Suspend judgment on how things are.','Ten and five modes; equipollence; Apelles\' sponge; live by appearances.','Tranquility without knowledge.'],
+['Augustine / Anselm','Believe in order to understand.','Faith first, reason after.','Knowledge rests on faith.']],
+outline:['Intro: Meno\'s paradox as the shared problem.','Plato: recollection; true belief vs knowledge.','Aristotle: induction and nous.','Sextus: suspension as an alternative.','Compare.','Conclusion.']},
+
+{id:'emo',title:'Emotions and the passions',q:'What are emotions and what role should they play in a good life?',
+thesis:'Thesis model: "Plato and Aristotle treat emotions as belonging to a non-rational part of the soul that reason should train; the Stoics treat them as (false) judgments of reason itself, to be eliminated. So Aristotle\'s virtuous person is angry at the right time and amount, while Seneca\'s sage is never angry at all."',
+rows:[
+['Plato','Spirit (thumos) is a separate part, the natural ally of reason; appetite must be ruled.','Leontius and the corpses (Rep. IV): anger at his own desire shows spirit is distinct.','Train, don\'t remove.'],
+['Aristotle','Feelings are part of the non-rational soul that can listen to reason; virtue = feeling them at the mean.','NE II.6: feeling fear, anger, pity "at the right times, about the right things, toward the right people…".','Proper anger is a virtue; "mildness."'],
+['Seneca / Epictetus','Passions are assent to false impressions; first movements aren\'t passions.','"Virtue needs no vice"; anger is hard to stop once allowed; judgments disturb us.','Extirpation (apatheia).'],
+['Epicurus/Lucretius','Fear of the gods and death are the root disturbances.','Physics removes them.','Cure by knowledge.']],
+outline:['Intro + thesis.','Plato\'s spirit.','Aristotle\'s mean.','Seneca\'s anger.','Compare: partitioned vs unified soul.','Conclusion.']}
+];
+
+// ===================== APP =====================
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let SAMPLE=null;
+try{window.claude&&window.claude.use&&window.claude.use('sample').then(s=>{SAMPLE=s;render()}).catch(()=>{})}catch(e){}
+const LS={get(k,d){try{const v=localStorage.getItem('phil_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('phil_'+k,JSON.stringify(v))}catch(e){}}};
+let STATE={tab:LS.get('tab','plan'),sec:'all',tier:'all',open:null};
+const SECN={A:'A · Plato',B:'B · Aristotle',C:'C · Hellenistic',D:'D · Medieval'};
+const done=LS.get('done',{});
+
+const TABS=[['plan','Plan'],['args','Arguments'],['prac','Practice'],['ess','Essays'],['ask','Ask']];
+function nav(){$('#nav').innerHTML=TABS.map(([k,v])=>`<button class="${STATE.tab===k?'ac':''}" data-t="${k}">${v}</button>`).join('');
+$('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{STATE.tab=b.dataset.t;LS.set('tab',STATE.tab);render();scrollTo(0,0)});}
+
+function plan(){
+const sch=[['6:30–7:00','Euthyphro + Apology','euth apol'],['7:00–8:00','Meno + Phaedo','menodef menopar menoknow phaedo1 phaedo2 phaedo3'],['8:00–8:45','Republic','rep1 rep2 rep3 rep4'],['8:45–9:00','Break',''],['9:00–10:30','Aristotle','ne1 ne2 ne3 cat phys1 phys2 da1 da2 met12'],['10:30–11:15','Section C (Epicurus, Stoics, Seneca)','epideath epipleasure epict senanger stoicgod'],['11:15–11:45','Section D (Augustine, Anselm, Aquinas)','augwill anselm aqfive'],['11:45–12:00','Tier 3 skim','sextus avic maim porete aqnames'],['12:00–12:30','Essay prep: Soul & body, God & proofs','']];
+return `<h2>Tonight's plan</h2><p class="spec">For each argument: read the gist, then cover the steps and say them out loud. Then do one Practice question for that block. Check the box when you can explain it without looking.</p>
+<div class="card"><table class="cmp sched"><thead><tr><th>Time</th><th>Block</th><th>Cards</th></tr></thead><tbody>${sch.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]?r[2].split(' ').map(id=>{const c=C.find(x=>x.id===id);return c?`<a href="#" data-go="${id}" class="chip">${done[id]?'✓ ':''}${esc(c.title.split(':')[0])}</a>`:''}).join(' '):''}</td></tr>`).join('')}</tbody></table></div>
+<div class="card"><div class="lbl">Exam format</div><ul class="outl"><li><b>Part I (60%, 90 min):</b> 10 short answers on passages. Sections A and B: 3 of 5 each; C and D: 2 of 5 each. About 9 minutes each.</li><li><b>Part II (40%, 55 min):</b> one essay from five topics.</li><li><b>Short answer formula:</b> who/what work → what the passage claims → the argument behind it (the steps) → why it matters / one objection or connection.</li></ul>
+<div class="lbl">Progress</div><p>${Object.keys(done).filter(k=>done[k]).length} / ${C.length} arguments marked known.</p>
+<div class="lbl">Morning, 7:30–8:15</div><p>Re-read only the gist lines on the Arguments tab, plus your two essay outlines.</p></div>`;}
+
+function argList(){
+const list=C.filter(c=>(STATE.sec==='all'||c.s===STATE.sec)&&(STATE.tier==='all'||String(c.t)===STATE.tier));
+const btn=(k,v,cur,attr)=>`<button class="${cur===k?'ac':''}" data-${attr}="${k}">${v}</button>`;
+return `<h2>Arguments</h2><div class="row">${['all','A','B','C','D'].map(k=>btn(k,k==='all'?'All':SECN[k],STATE.sec,'sec')).join('')}</div>
+<div class="row">${['all','1','2','3'].map(k=>btn(k,k==='all'?'All tiers':'Tier '+k,STATE.tier,'tier')).join('')}</div>
+${list.map(card).join('')}`;}
+
+function card(c){const op=STATE.open===c.id;
+return `<details class="card arg" id="c_${c.id}" ${op?'open':''}><summary><span><span class="tier">T${c.t}</span> <b>${esc(c.au)}</b>: ${esc(c.title)} ${done[c.id]?'✓':''}</span></summary>
+<p class="src">${esc(c.w)}</p><p><b>Gist:</b> ${esc(c.gist)}</p><p><b>Claim:</b> ${esc(c.claim)}</p>
+<div class="lbl">The argument</div><ol>${c.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+<dl class="k"><dt>Objections</dt><dd>${esc(c.obj)}</dd><dt>Key terms</dt><dd>${esc(c.terms)}</dd><dt>Connections</dt><dd>${esc(c.cx)}</dd></dl>
+<div class="lbl">Sample passage</div><blockquote>${esc(c.p)}</blockquote><p><i>${esc(c.q)}</i></p>
+<div class="row"><button data-done="${c.id}">${done[c.id]?'Unmark':'I know this'}</button><button data-prac="${c.id}">Practice this one</button></div>
+${SAMPLE?`<div class="chat" data-chat="${c.id}"><div class="lbl">Ask Claude about this argument</div><div class="log"></div><div class="row"><input placeholder="e.g. why can't the regress be infinite?" style="flex:1"><button data-send="${c.id}">Ask</button></div></div>`:''}
+</details>`;}
+
+let PQ=null;
+function prac(){
+if(!PQ){const pool=C.filter(c=>STATE.sec==='all'||c.s===STATE.sec);PQ=pool[Math.floor(Math.random()*pool.length)]}
+const c=PQ;
+return `<h2>Practice short answer</h2><div class="row">${['all','A','B','C','D'].map(k=>`<button class="${STATE.sec===k?'ac':''}" data-psec="${k}">${k==='all'?'All':SECN[k]}</button>`).join('')}</div>
+<div class="card"><blockquote>${esc(c.p)}</blockquote><p><b>${esc(c.q)}</b></p><p class="spec">Write about 9 minutes' worth: identify the work, explain the claim and argument, say why it matters.</p>
+<textarea id="pans" rows="10" style="width:100%"></textarea>
+<div class="row">${SAMPLE?'<button id="pgrade">Grade with Claude</button>':''}<button id="pshow">Show model answer</button><button id="pnext">Next passage</button></div><div id="pout"></div></div>`;}
+
+function model(c){return `<div class="card"><p><b>${esc(c.au)}, ${esc(c.w)}.</b> ${esc(c.claim)}</p><ol>${c.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p><b>Significance:</b> ${esc(c.obj)}</p></div>`}
+
+function ess(){return `<h2>Essays</h2><p class="spec">Prepare two (Soul & body, God & proofs) and keep Happiness as a backup. Three thinkers per essay; compare them on one axis named in your thesis.</p>
+${ES.map(e=>`<details class="card"><summary>${esc(e.title)}</summary><p><i>${esc(e.q)}</i></p><p>${esc(e.thesis)}</p>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th>Thinker</th><th>Position</th><th>Evidence / argument</th><th>Stakes</th></tr></thead><tbody>${e.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<div class="lbl">Outline</div><ol class="outl">${e.outline.map(o=>`<li>${esc(o)}</li>`).join('')}</ol>
+${SAMPLE?`<div class="chat" data-chat="E_${e.id}"><div class="lbl">Test your thesis with Claude</div><div class="log"></div><div class="row"><input placeholder="Type your thesis or a question" style="flex:1"><button data-send="E_${e.id}">Ask</button></div></div>`:''}</details>`).join('')}`;}
+
+function ask(){return `<h2>Ask anything</h2>${SAMPLE?`<div class="card chat" data-chat="GEN"><p class="spec">Ask about any argument, comparison or essay idea from the course.</p><div class="log"></div><div class="row"><input placeholder="e.g. compare Aristotle's and Aquinas' unmoved mover" style="flex:1"><button data-send="GEN">Ask</button></div></div>`:'<p>Asking Claude isn\'t available here. Open the page in Claude to use it.</p>'}`;}
+
+const CHATS={};
+const SYS='You are a tutor helping a Yale Directed Studies first-year prepare for the DS Philosophy final tomorrow. Answer clearly and concisely (under 220 words unless asked for more), in plain words first, then technical terms. Use standard translations and cite passages by standard reference where you are confident; say so if unsure. Focus on what helps on a passage-ID short answer or a comparative essay.';
+function ctx(id){if(id==='GEN')return 'General course question. Course texts: Plato (Euthyphro, Apology, Meno, Phaedo, Republic), Aristotle (NE, Categories, Physics, De Anima, Metaphysics), Epicurus, Lucretius, Cicero ND II, Epictetus, Seneca (On Anger, De Otio), Sextus Empiricus, Augustine On Free Choice, Avicenna, Maimonides Guide, Anselm and Gaunilo, Aquinas, Porete.';
+if(id.startsWith('E_')){const e=ES.find(x=>'E_'+x.id===id);return `Essay topic: ${e.q}\nModel thesis: ${e.thesis}\nKey evidence: ${e.rows.map(r=>r.join(' | ')).join('\n')}\nIf the student gives a thesis, assess it as an argument: say whether it is arguable and comparative, its strongest objection, and how to sharpen it.`}
+const c=C.find(x=>x.id===id);return `The student is studying this argument card:\n${c.au}, ${c.w}: ${c.title}\nClaim: ${c.claim}\nSteps: ${c.steps.join(' / ')}\nObjections: ${c.obj}`;}
+async function send(id,box){const inp=box.querySelector('input'),log=box.querySelector('.log');const q=inp.value.trim();if(!q||!SAMPLE)return;inp.value='';
+const h=CHATS[id]=CHATS[id]||[];h.push({role:'user',content:q});
+const u=document.createElement('div');u.className='msg u';u.textContent=q;log.appendChild(u);
+const a=document.createElement('div');a.className='msg a';a.textContent='…';log.appendChild(a);
+const msgs=h.map((m,i)=>i===0?{role:'user',content:SYS+'\n\n'+ctx(id)+'\n\nQuestion: '+m.content}:m);
+try{const r=await SAMPLE(msgs,{cache:false,modelTier:'default',onText:o=>{a.textContent=o.text}});a.textContent=r.text;h.push({role:'assistant',content:r.text})}
+catch(e){a.textContent=e&&e.code==='rate_limited'?'Too many requests; wait a moment and try again.':'Could not get an answer ('+(e&&e.code||'error')+').';h.pop()}}
+
+async function grade(){const c=PQ,ans=$('#pans').value.trim(),out=$('#pout');if(!ans){out.innerHTML='<p>Write an answer first.</p>';return}
+out.innerHTML='<p>Grading…</p>';
+const prompt=`${SYS}\nGrade this short answer from a DS Philosophy final. The passage: "${c.p}" Question: ${c.q}\nReference (author/work/argument): ${c.au}, ${c.w}. ${c.claim} Steps: ${c.steps.join(' / ')}. Objections/significance: ${c.obj}\nGrading is lenient on exact references (the text isn't in front of them) but expects the right author and work, an accurate explanation of the claim and the argument behind it, and significance or a connection. Score out of 10.\nStudent answer: """${ans}"""\nReturn JSON: {"score":number,"strengths":string,"missing":string,"tip":string}`;
+try{const r=await SAMPLE.json(prompt,{modelTier:'default'});const p=LS.get('scores',[]);p.push({id:c.id,s:r.score});LS.set('scores',p);
+out.innerHTML=`<div class="card"><span class="grade">${esc(r.score)}/10</span><p><b>Strengths:</b> ${esc(r.strengths)}</p><p><b>Missing:</b> ${esc(r.missing)}</p><p><b>Tip:</b> ${esc(r.tip)}</p></div>`+model(c)}
+catch(e){out.innerHTML='<p>Could not grade ('+esc(e&&e.code||'error')+'). Compare with the model answer:</p>'+model(c)}}
+
+function render(){nav();const v={plan,args:argList,prac,ess,ask}[STATE.tab]||plan;$('#app').innerHTML=v();bind();
+if(STATE.open){const el=document.getElementById('c_'+STATE.open);if(el){el.scrollIntoView({block:'start'});}STATE.open=null}}
+function bind(){const A=$('#app');
+A.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();const c=C.find(x=>x.id===b.dataset.go);STATE.tab='args';STATE.sec=c.s;STATE.tier='all';STATE.open=c.id;render()});
+A.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{STATE.sec=b.dataset.sec;render()});
+A.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{STATE.tier=b.dataset.tier;render()});
+A.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const id=b.dataset.done;done[id]=!done[id];LS.set('done',done);STATE.open=id;render()});
+A.querySelectorAll('[data-prac]').forEach(b=>b.onclick=()=>{PQ=C.find(x=>x.id===b.dataset.prac);STATE.tab='prac';render();scrollTo(0,0)});
+A.querySelectorAll('[data-psec]').forEach(b=>b.onclick=()=>{STATE.sec=b.dataset.psec;PQ=null;render()});
+A.querySelectorAll('[data-send]').forEach(b=>{const box=b.closest('.chat');b.onclick=()=>send(b.dataset.send,box);box.querySelector('input').onkeydown=e=>{if(e.key==='Enter')send(b.dataset.send,box)};
+const h=CHATS[b.dataset.send];if(h){const log=box.querySelector('.log');h.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.role==='user'?'u':'a');d.textContent=m.content;log.appendChild(d)})}});
+const pg=$('#pgrade');if(pg)pg.onclick=grade;const ps=$('#pshow');if(ps)ps.onclick=()=>{$('#pout').innerHTML=model(PQ)};const pn=$('#pnext');if(pn)pn.onclick=()=>{PQ=null;render()};}
+
+function tick(){const ms=new Date('2026-12-18T09:00:00-05:00')-new Date();const el=$('#cd');if(!el)return;
+if(ms<=0){el.textContent='Exam time. Good luck!';return}const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);el.textContent=`${h}h ${m}m to the exam`}
+tick();setInterval(tick,30000);
+(function(){const b=$('#thm');const set=d=>{document.documentElement.style.colorScheme=d?'dark':'light';b.textContent=d?'Light':'Dark';LS.set('dark',d)};set(LS.get('dark',false));b.onclick=()=>set(document.documentElement.style.colorScheme!=='dark')})();
+render();
+</script></body></html>
