@@ -803,7 +803,7 @@ let STATE={tab:LS.get('tab','plan'),sec:'all',tier:'all',open:null};
 const SECN={A:'A · Plato',B:'B · Aristotle',C:'C · Hellenistic',D:'D · Medieval'};
 const done=LS.get('done',{});
 
-const TABS=[['plan','Plan'],['args','Arguments'],['prac','Practice'],['ess','Essays'],['ask','Ask']];
+const TABS=[['plan','Plan'],['args','Arguments'],['flash','Flashcards'],['prac','Practice'],['ess','Essays'],['ask','Ask']];
 function nav(){$('#nav').innerHTML=TABS.map(([k,v])=>`<button class="${STATE.tab===k?'ac':''}" data-t="${k}">${v}</button>`).join('');
 $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{STATE.tab=b.dataset.t;LS.set('tab',STATE.tab);render();scrollTo(0,0)});}
 
@@ -871,7 +871,7 @@ try{const r=await SAMPLE.json(prompt,{modelTier:'default'});const p=LS.get('scor
 out.innerHTML=`<div class="card"><span class="grade">${esc(r.score)}/10</span><p><b>Strengths:</b> ${esc(r.strengths)}</p><p><b>Missing:</b> ${esc(r.missing)}</p><p><b>Tip:</b> ${esc(r.tip)}</p></div>`+model(c)}
 catch(e){out.innerHTML='<p>Could not grade ('+esc(e&&e.code||'error')+'). Compare with the model answer:</p>'+model(c)}}
 
-function render(){nav();const v={plan,args:argList,prac,ess,ask}[STATE.tab]||plan;$('#app').innerHTML=v();bind();
+function render(){nav();const v={plan,args:argList,flash,prac,ess,ask}[STATE.tab]||plan;$('#app').innerHTML=v();bind();if(STATE.tab==='flash')bindFlash();
 if(STATE.open){const el=document.getElementById('c_'+STATE.open);if(el){el.scrollIntoView({block:'start'});}STATE.open=null}}
 function bind(){const A=$('#app');
 A.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();const c=C.find(x=>x.id===b.dataset.go);STATE.tab='args';STATE.sec=c.s;STATE.tier='all';STATE.open=c.id;render()});
@@ -888,5 +888,95 @@ function tick(){const ms=new Date('2026-12-18T09:00:00-05:00')-new Date();const 
 if(ms<=0){el.textContent='Exam time. Good luck!';return}const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);el.textContent=`${h}h ${m}m to the exam`}
 tick();setInterval(tick,30000);
 (function(){const b=$('#thm');const set=d=>{document.documentElement.style.colorScheme=d?'dark':'light';b.textContent=d?'Light':'Dark';LS.set('dark',d)};set(LS.get('dark',false));b.onclick=()=>set(document.documentElement.style.colorScheme!=='dark')})();
+// ===================== FLASHCARDS =====================
+const QA=[
+['A','Euthyphro\'s dilemma (10a)','Is the pious loved by the gods because it is pious, or pious because it is loved? Socrates: loved because pious, so "god-loved" is only a quality (pathos) of piety, not its essence (ousia).'],
+['A','Euthyphro\'s three main definitions','(1) Prosecuting wrongdoers, like me (an example, not a form); (2) what the gods love; (3) what all the gods love. Later: piety as care of the gods / a trading skill.'],
+['A','Apology: what does Socrates make of the oracle?','"No one is wiser." He tests politicians, poets, craftsmen; he is wiser only because he doesn\'t think he knows what he doesn\'t (human wisdom).'],
+['A','Apology: the gadfly','Socrates is a gadfly god attached to Athens, a great sluggish horse, to wake it up.'],
+['A','Apology 38a','"The unexamined life is not worth living for a human being."'],
+['A','Apology: what is the daimonion?','A divine voice that only ever turns him away from things, e.g. from politics; it didn\'t oppose his trial speech, so death may be good.'],
+['A','Meno\'s paradox (80d–e)','You can\'t inquire into what you know (no need) or what you don\'t know (you wouldn\'t know what to look for or recognize it).'],
+['A','Socrates\' answer to Meno\'s paradox','Recollection: the soul is immortal and has learned everything; learning is recollecting. Shown with the slave boy (doubling the square: the side is the diagonal).'],
+['A','Meno: knowledge vs true belief','True belief is as useful for action but runs away like Daedalus\' statues; knowledge is true belief tied down by "working out the reason" (aitias logismos).'],
+['A','Meno: why virtue may not be teachable','If knowledge, teachable; but no teachers of virtue (Themistocles\' son, Anytus). So good men act from true belief, by divine dispensation.'],
+['A','Phaedo: philosophy is…','Practice for dying and being dead: separating the soul from the body.'],
+['A','Phaedo: the four arguments for immortality','Cyclical (opposites); recollection; affinity (soul like forms: invisible, unchanging); final (soul brings life, so can\'t admit death).'],
+['A','Simmias\' and Cebes\' objections','Simmias: soul as attunement of the lyre (dies with it). Cebes: soul as weaver who outlasts many cloaks but eventually dies.'],
+['A','Phaedo: Socrates\' last words','"Crito, we owe a cock to Asclepius; pay it, don\'t forget."'],
+['A','Republic: Thrasymachus\' definition','Justice is the advantage of the stronger.'],
+['A','Ring of Gyges (Glaucon)','Anyone with an invisibility ring would act unjustly; people are just only from fear of punishment. Socrates must show justice is good in itself.'],
+['A','Justice in the soul (Rep. IV)','Each part does its own work: reason rules, spirit helps, appetite obeys. Shown by conflict in the soul (Leontius and the corpses).'],
+['A','Sun, line, cave','Form of the Good is like the sun: cause of being and knowability. Line: images < things < math < forms. Cave: education turns the soul toward light; philosophers must return.'],
+['B','Aristotle\'s function argument (NE I.7)','The human function is rational activity; the good for a human is activity of soul in accordance with virtue (the best and most complete) in a complete life.'],
+['B','Virtue of character: definition (NE II.6)','A state concerned with choice, lying in a mean relative to us, determined by reason as the person of practical wisdom would determine it.'],
+['B','How do we acquire virtue?','By habit: we become just by doing just acts, as builders by building.'],
+['B','NE X: highest happiness','Contemplation (theoria): the activity of our highest, most divine part; most continuous, pleasant, self-sufficient.'],
+['B','Categories: primary substance','The individual (this man, this horse): neither said of nor in a subject. Everything else depends on it.'],
+['B','The four causes (Physics II.3)','Material (bronze), formal (shape/account), efficient (sculptor), final (purpose).'],
+['B','Physics II.8: nature acts for an end','Against chance (Empedocles\' teeth): things that happen always or for the most part aren\'t by chance; art imitates nature.'],
+['B','Soul definition (De Anima II.1)','The first actuality of a natural body that has life potentially; form of the body. Wax and shape analogy.'],
+['B','Unmoved mover (Met. XII)','Pure actuality, eternal, moves as an object of love (final cause), thought thinking itself.'],
+['B','Metaphysics I.1 opening','"All men by nature desire to know"; sign: delight in the senses, especially sight. Experience → art → wisdom (knowledge of causes).'],
+['C','Epicurus: "Death is nothing to us"','Good and bad lie in sensation; death is the end of sensation. When we are, death is not; when death is, we are not.'],
+['C','Epicurus\' kinds of desire','Natural and necessary; natural but not necessary; empty (vain). Satisfy the first, limit the second, eliminate the third.'],
+['C','Tetrapharmakos','God is not to be feared; death not to be dreaded; the good is easy to get; the terrible easy to endure.'],
+['C','Lucretius\' swerve','Atoms swerve slightly at no fixed time or place; allows collisions and breaks the chain of fate, making free will possible.'],
+['C','Lucretius\' symmetry argument','The time before our birth was nothing to us; it is a mirror of the time after death.'],
+['C','Epictetus: up to us','Opinion, impulse, desire, aversion. Not up to us: body, property, reputation, office.'],
+['C','Epictetus Ench. 5','People are disturbed not by things but by their judgments about things.'],
+['C','Seneca: "first movements"','Involuntary jolts (shivering, blushing) are not passions; anger requires the mind\'s assent, so it is up to us.'],
+['C','Seneca: virtue and anger','"Virtue needs no vice to help it": against Aristotle\'s view that anger aids courage.'],
+['C','Seneca\'s two commonwealths','The great cosmic one of gods and humans, and the one we\'re born into; in leisure we can serve the great one.'],
+['C','Cleanthes\' four causes of belief in gods','Foreknowledge (divination), benefits of nature, terror at storms/lightning, and above all the order of the heavens.'],
+['C','Sextus: definition of skepticism','An ability to set appearances and thoughts in opposition → equipollence → suspension (epoche) → tranquility (ataraxia).'],
+['C','Apelles\' sponge','Painter threw his sponge in frustration and got the horse\'s foam: tranquility followed suspension like a shadow.'],
+['C','Agrippa\'s five modes','Disagreement, infinite regress, relativity, hypothesis, reciprocity (circularity).'],
+['D','Augustine: what makes adultery evil?','Inordinate desire (libido): love of things one can lose against one\'s will.'],
+['D','Augustine: eternal vs temporal law','Eternal: by which it is just that all things be perfectly ordered; unchanging. Temporal: city law, just but changeable, derived from eternal.'],
+['D','Augustine: is free will good?','Yes, a middle good: can be used well or badly; needed to live rightly. Evil is the will turning from unchangeable to changeable goods.'],
+['D','Augustine on foreknowledge','God foreknows our choices as voluntary; foreknowledge doesn\'t cause them, as memory doesn\'t cause the past.'],
+['D','Anselm\'s definition of God','"That than which nothing greater can be thought."'],
+['D','Gaunilo\'s objection','The lost island: the same reasoning would prove the most excellent island exists.'],
+['D','Aquinas: is God\'s existence self-evident?','Self-evident in itself, not to us; so demonstrated from effects (a posteriori).'],
+['D','Aquinas\' five ways (list)','Motion; efficient cause; possibility/necessity; gradation; governance (design).'],
+['D','Aquinas: how names apply to God','Analogically: not univocally (same sense) nor purely equivocally; via causality, negation, eminence.'],
+['D','Avicenna\'s floating man','Created in air, senses blocked, touching nothing: still affirms his self, so the self is not the body.'],
+['D','Maimonides: why can\'t there be two gods?','They\'d share godhead and differ in something; each would be composite, so caused, so not first.'],
+['D','Maimonides on prophecy','Emanation from God through the Active Intellect onto the rational then imaginative faculty; needs perfection, but God can withhold it.'],
+['D','Porete: taking leave of the Virtues','The annihilated soul no longer serves the Virtues or Reason; she has given her will back to God and wills nothing.']
+];
+let DECK=[],FI=0,FLIP=false,FMODE=LS.get('fmode','qa'),FSEC='all';
+const FSTAT=LS.get('fstat',{});
+const FMODES={qa:'Key facts',who:'Passage → who?',gist:'Argument → gist',next:'Next step',gap:'Missing step',term:'Terms → argument'};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildDeck(){const cs=C.filter(c=>FSEC==='all'||c.s===FSEC);let d=[];
+if(FMODE==='qa')d=QA.filter(q=>FSEC==='all'||q[0]===FSEC).map((q,i)=>({k:'qa'+q[1],f:esc(q[1]),b:esc(q[2])}));
+if(FMODE==='who')d=cs.map(c=>({k:'who'+c.id,f:`<blockquote>${esc(c.p)}</blockquote>Who, which work, what argument?`,b:`<b>${esc(c.au)}</b>, ${esc(c.w)}: ${esc(c.title)}<br>${esc(c.gist)}`}));
+if(FMODE==='gist')d=cs.map(c=>({k:'gist'+c.id,f:`<b>${esc(c.au)}</b>: ${esc(c.title)}<br><span class="src">${esc(c.w)}</span><br>State the gist and the conclusion.`,b:`${esc(c.gist)}<br><br><b>Claim:</b> ${esc(c.claim)}`}));
+if(FMODE==='next')cs.forEach(c=>c.steps.slice(0,-1).forEach((s,i)=>d.push({k:'next'+c.id+i,f:`<b>${esc(c.au)}: ${esc(c.title)}</b><br>Step ${i+1}: ${esc(s)}<br><br>What comes next?`,b:`Step ${i+2}: ${esc(c.steps[i+1])}`})));
+if(FMODE==='gap')cs.forEach(c=>c.steps.forEach((s,i)=>d.push({k:'gap'+c.id+i,f:`<b>${esc(c.au)}: ${esc(c.title)}</b><ol>${c.steps.map((x,j)=>`<li>${j===i?'<b>[ ? ]</b>':esc(x)}</li>`).join('')}</ol>Fill in the missing step.`,b:esc(s)})));
+if(FMODE==='term')d=cs.map(c=>({k:'term'+c.id,f:`Key terms: <i>${esc(c.terms)}</i><br>Which thinker and argument? Explain one term.`,b:`<b>${esc(c.au)}</b>: ${esc(c.title)}<br>${esc(c.gist)}`}));
+// missed cards first
+DECK=shuffle(d).sort((a,b)=>((FSTAT[b.k]||0)-(FSTAT[a.k]||0)));FI=0;FLIP=false}
+function flash(){if(!DECK.length)buildDeck();const c=DECK[FI];
+return `<h2>Flashcards</h2><div class="row">${Object.entries(FMODES).map(([k,v])=>`<button class="${FMODE===k?'ac':''}" data-fm="${k}">${v}</button>`).join('')}</div>
+<div class="row">${['all','A','B','C','D'].map(k=>`<button class="${FSEC===k?'ac':''}" data-fs="${k}">${k==='all'?'All':SECN[k]}</button>`).join('')}</div>
+${c?`<p class="spec">Card ${FI+1} of ${DECK.length}. Say your answer out loud, then flip. Space flips; 1 = missed, 2 = got it. Missed cards come back soon and show first next time.</p>
+<div class="card" id="fcard" style="min-height:180px;cursor:pointer"><div>${c.f}</div>${FLIP?`<hr><div>${c.b}</div>`:''}</div>
+<div class="row">${FLIP?`<button id="fmiss">Missed (1)</button><button id="fgot">Got it (2)</button>`:`<button id="fflip">Flip (space)</button>`}<button id="fshuf">Reshuffle</button></div>`:'<div class="card"><p>Deck done. Reshuffle or pick another mode. Missed cards will come first.</p><button id="fshuf">Reshuffle</button></div>'}`;}
+function fAns(ok){const c=DECK[FI];FSTAT[c.k]=Math.max(0,(FSTAT[c.k]||0)+(ok?-1:2));LS.set('fstat',FSTAT);
+if(ok)DECK.splice(FI,1);else{DECK.splice(FI,1);DECK.splice(Math.min(FI+3,DECK.length),0,c)}
+if(FI>=DECK.length)FI=0;FLIP=false;render()}
+function bindFlash(){const A=$('#app');
+A.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{FMODE=b.dataset.fm;LS.set('fmode',FMODE);buildDeck();render()});
+A.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{FSEC=b.dataset.fs;buildDeck();render()});
+const f=$('#fcard');if(f)f.onclick=()=>{if(!FLIP){FLIP=true;render()}};
+const ff=$('#fflip');if(ff)ff.onclick=()=>{FLIP=true;render()};
+const fm=$('#fmiss');if(fm)fm.onclick=()=>fAns(false);const fg=$('#fgot');if(fg)fg.onclick=()=>fAns(true);
+const fs=$('#fshuf');if(fs)fs.onclick=()=>{buildDeck();render()};}
+document.addEventListener('keydown',e=>{if(STATE.tab!=='flash'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+if(e.key===' '){e.preventDefault();if(!FLIP&&DECK[FI]){FLIP=true;render()}}else if(FLIP&&e.key==='1')fAns(false);else if(FLIP&&e.key==='2')fAns(true)});
+
 render();
 </script></body></html>
