@@ -866,7 +866,7 @@ catch(e){a.textContent=e&&e.code==='rate_limited'?'Too many requests; wait a mom
 
 async function grade(){const c=PQ,ans=$('#pans').value.trim(),out=$('#pout');if(!ans){out.innerHTML='<p>Write an answer first.</p>';return}
 out.innerHTML='<p>Grading…</p>';
-const prompt=`${SYS}\nGrade this short answer from a DS Philosophy final. The passage: "${c.p}" Question: ${c.q}\nReference (author/work/argument): ${c.au}, ${c.w}. ${c.claim} Steps: ${c.steps.join(' / ')}. Objections/significance: ${c.obj}\nGrading is lenient on exact references (the text isn't in front of them) but expects the right author and work, an accurate explanation of the claim and the argument behind it, and significance or a connection. Score out of 10.\nStudent answer: """${ans}"""\nReturn JSON: {"score":number,"strengths":string,"missing":string,"tip":string}`;
+const prompt=`${SYS}\nGrade this short answer from a DS Philosophy final. The passage: "${c.p}" Question: ${c.q}\nReference (author/work/argument): ${c.au}, ${c.w}. ${c.claim} Steps: ${c.steps.join(' / ')}. Objections/significance: ${c.obj}\n${PROF}\nThis is the full exam-style answer: the strictest level. Expect (a) correct author and work, (b) an accurate statement of what the passage claims, (c) the argument behind it, with its key steps in the right logical order, (d) significance: an objection, a reply, or a connection to another thinker. Exact line references are not required. Score out of 10 as the professor would: 9–10 = all four parts accurate and well explained; 7–8 = right ID and claim, argument thin or one slip; 5–6 = right ID, claim partly wrong or argument missing; 3–4 = right author but wrong work or major misunderstanding; 0–2 = wrong author or no relevant content. Be honest: do not inflate.\nStudent answer: """${ans}"""\nReturn JSON: {"score":number,"strengths":string,"missing":string,"tip":string}`;
 try{const r=await SAMPLE.json(prompt,{modelTier:'default'});const p=LS.get('scores',[]);p.push({id:c.id,s:r.score});LS.set('scores',p);
 out.innerHTML=`<div class="card"><span class="grade">${esc(r.score)}/10</span><p><b>Strengths:</b> ${esc(r.strengths)}</p><p><b>Missing:</b> ${esc(r.missing)}</p><p><b>Tip:</b> ${esc(r.tip)}</p></div>`+model(c)}
 catch(e){out.innerHTML='<p>Could not grade ('+esc(e&&e.code||'error')+'). Compare with the model answer:</p>'+model(c)}}
@@ -946,9 +946,18 @@ const QA=[
 ['D','Maimonides on prophecy','Emanation from God through the Active Intellect onto the rational then imaginative faculty; needs perfection, but God can withhold it.'],
 ['D','Porete: taking leave of the Virtues','The annihilated soul no longer serves the Virtues or Reason; she has given her will back to God and wills nothing.']
 ];
+let FOUT='',FV=null,FBUSY=false;
 let DECK=[],FI=0,FLIP=false,FMODE=LS.get('fmode','qa'),FSEC='all';
 const FSTAT=LS.get('fstat',{});
-const FMODES={qa:'Key facts',who:'Passage → who?',gist:'Argument → gist',next:'Next step',gap:'Missing step',term:'Terms → argument'};
+const FMODES={qa:'1 · Key facts',term:'2 · Terms → argument',gist:'3 · Argument → gist',who:'4 · Passage → who?',next:'5 · Next step',gap:'6 · Missing step'};
+const PROF='Grade like a fair but rigorous DS philosophy professor: strict about accuracy (wrong author, wrong work, a misstated claim, a step that reverses or garbles the logic, or a confusion between thinkers counts against the answer), but not nitpicky: paraphrase is fine, exact wording and exact Stephanus/Bekker numbers are not required, and informal phrasing is fine if the idea is right. Never invent requirements beyond the reference answer and the course texts. If the student says something true that goes beyond the reference, credit it; if it is false, say so.';
+const SCRUT={
+qa:'Scrutiny level 1 of 6 (basic recall). Mark correct if the core fact is right in substance, even if incomplete or loosely worded. Mark partly only if a central element is missing. Mark missed if it is wrong or empty.',
+term:'Scrutiny level 2 of 6. The thinker and argument must be right. The definition of the chosen term must be accurate in substance; looseness is fine.',
+gist:'Scrutiny level 3 of 6. The answer must state the conclusion correctly AND the core reason for it. Missing the core reason = partly.',
+who:'Scrutiny level 4 of 6. Author and work must both be right (book/section numbers not required). The argument the passage belongs to must be correctly identified and briefly explained. Wrong work = at best partly; wrong author = missed.',
+next:'Scrutiny level 5 of 6. The answer must give the specific next step, not a later step or a general summary, with its content right. Skipping ahead or giving a vague restatement = partly.',
+gap:'Scrutiny level 6 of 6. The answer must supply the specific missing step, with enough content to show how it links the step before to the step after. Right idea but not showing the link = partly.'};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function buildDeck(){const cs=C.filter(c=>FSEC==='all'||c.s===FSEC);let d=[];
 if(FMODE==='qa')d=QA.filter(q=>FSEC==='all'||q[0]===FSEC).map((q,i)=>({k:'qa'+q[1],f:esc(q[1]),b:esc(q[2])}));
@@ -958,22 +967,33 @@ if(FMODE==='next')cs.forEach(c=>c.steps.slice(0,-1).forEach((s,i)=>d.push({k:'ne
 if(FMODE==='gap')cs.forEach(c=>c.steps.forEach((s,i)=>d.push({k:'gap'+c.id+i,f:`<b>${esc(c.au)}: ${esc(c.title)}</b><ol>${c.steps.map((x,j)=>`<li>${j===i?'<b>[ ? ]</b>':esc(x)}</li>`).join('')}</ol>Fill in the missing step.`,b:esc(s)})));
 if(FMODE==='term')d=cs.map(c=>({k:'term'+c.id,f:`Key terms: <i>${esc(c.terms)}</i><br>Which thinker and argument? Explain one term.`,b:`<b>${esc(c.au)}</b>: ${esc(c.title)}<br>${esc(c.gist)}`}));
 // missed cards first
-DECK=shuffle(d).sort((a,b)=>((FSTAT[b.k]||0)-(FSTAT[a.k]||0)));FI=0;FLIP=false}
+FOUT='';FV=null;DECK=shuffle(d).sort((a,b)=>((FSTAT[b.k]||0)-(FSTAT[a.k]||0)));FI=0;FLIP=false}
 function flash(){if(!DECK.length)buildDeck();const c=DECK[FI];
 return `<h2>Flashcards</h2><div class="row">${Object.entries(FMODES).map(([k,v])=>`<button class="${FMODE===k?'ac':''}" data-fm="${k}">${v}</button>`).join('')}</div>
 <div class="row">${['all','A','B','C','D'].map(k=>`<button class="${FSEC===k?'ac':''}" data-fs="${k}">${k==='all'?'All':SECN[k]}</button>`).join('')}</div>
-${c?`<p class="spec">Card ${FI+1} of ${DECK.length}. Say your answer out loud, then flip. Space flips; 1 = missed, 2 = got it. Missed cards come back soon and show first next time.</p>
-<div class="card" id="fcard" style="min-height:180px;cursor:pointer"><div>${c.f}</div>${FLIP?`<hr><div>${c.b}</div>`:''}</div>
-<div class="row">${FLIP?`<button id="fmiss">Missed (1)</button><button id="fgot">Got it (2)</button>`:`<button id="fflip">Flip (space)</button>`}<button id="fshuf">Reshuffle</button></div>`:'<div class="card"><p>Deck done. Reshuffle or pick another mode. Missed cards will come first.</p><button id="fshuf">Reshuffle</button></div>'}`;}
+${c?`<p class="spec">Card ${FI+1} of ${DECK.length}. Type your answer and check it with Claude, or say it out loud and flip. Claude checks more closely in each higher mode. Space flips; 1 = missed, 2 = got it. Missed cards come back soon and show first next time.</p>
+<div class="card" id="fcard" style="min-height:160px"><div>${c.f}</div>${FLIP?`<hr><div>${c.b}</div>`:''}</div>
+${SAMPLE&&!FLIP?`<textarea id="fans" rows="4" style="width:100%" placeholder="Type your answer (Ctrl/Cmd+Enter to check), or just flip and self-grade"></textarea>`:''}
+<div id="fout">${FOUT}</div>
+<div class="row">${FLIP?`<button id="fmiss">${FV==='correct'?'Mark missed anyway (1)':'Missed (1)'}</button><button id="fgot">${FV&&FV!=='correct'?'Count it anyway (2)':'Got it (2)'}</button>`:`${SAMPLE?'<button id="fcheck">Check with Claude</button>':''}<button id="fflip">Flip (space)</button>`}<button id="fshuf">Reshuffle</button></div>`:'<div class="card"><p>Deck done. Reshuffle or pick another mode. Missed cards will come first.</p><button id="fshuf">Reshuffle</button></div>'}`;}
+let FDRAFT='';
+const strip=h=>{const t=document.createElement('div');t.innerHTML=h;return t.textContent};
+async function fCheck(){const c=DECK[FI];const ans=FDRAFT.trim();if(!ans||FBUSY||!SAMPLE)return;FBUSY=true;FOUT='<p>Checking…</p>';render();
+const prompt=`${PROF}\n${SCRUT[FMODE]}\nThis is a flashcard, not a scored exam answer: give NO numeric score.\nCard prompt: ${strip(c.f)}\nReference answer: ${strip(c.b)}\nStudent answer: """${ans}"""\nReturn JSON: {"verdict":"correct"|"partly"|"missed","feedback":string (1-3 sentences: what was right, what was wrong or missing, in plain words),"fix":string (the one thing to remember, or empty)}`;
+try{const r=await SAMPLE.json(prompt,{modelTier:'default'});FV=r.verdict;const lab={correct:'✓ Correct',partly:'◐ Partly',missed:'✗ Missed'}[r.verdict]||esc(r.verdict);
+FOUT=`<div class="card"><b>${lab}</b><p>${esc(r.feedback)}</p>${r.fix?`<p><b>Remember:</b> ${esc(r.fix)}</p>`:''}<p class="src">Your answer: ${esc(ans)}</p></div>`;FLIP=true;FDRAFT=''}
+catch(e){FOUT='<p>Could not check ('+esc(e&&e.code||'error')+'). Flip and self-grade.</p>'}
+FBUSY=false;render()}
 function fAns(ok){const c=DECK[FI];FSTAT[c.k]=Math.max(0,(FSTAT[c.k]||0)+(ok?-1:2));LS.set('fstat',FSTAT);
 if(ok)DECK.splice(FI,1);else{DECK.splice(FI,1);DECK.splice(Math.min(FI+3,DECK.length),0,c)}
-if(FI>=DECK.length)FI=0;FLIP=false;render()}
+if(FI>=DECK.length)FI=0;FLIP=false;FOUT='';FV=null;render()}
 function bindFlash(){const A=$('#app');
 A.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{FMODE=b.dataset.fm;LS.set('fmode',FMODE);buildDeck();render()});
 A.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{FSEC=b.dataset.fs;buildDeck();render()});
 const f=$('#fcard');if(f)f.onclick=()=>{if(!FLIP){FLIP=true;render()}};
 const ff=$('#fflip');if(ff)ff.onclick=()=>{FLIP=true;render()};
 const fm=$('#fmiss');if(fm)fm.onclick=()=>fAns(false);const fg=$('#fgot');if(fg)fg.onclick=()=>fAns(true);
+const fc=$('#fcheck');if(fc)fc.onclick=fCheck;const fa=$('#fans');if(fa){fa.value=FDRAFT;fa.oninput=()=>FDRAFT=fa.value;fa.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();fCheck()}}}
 const fs=$('#fshuf');if(fs)fs.onclick=()=>{buildDeck();render()};}
 document.addEventListener('keydown',e=>{if(STATE.tab!=='flash'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
 if(e.key===' '){e.preventDefault();if(!FLIP&&DECK[FI]){FLIP=true;render()}}else if(FLIP&&e.key==='1')fAns(false);else if(FLIP&&e.key==='2')fAns(true)});
