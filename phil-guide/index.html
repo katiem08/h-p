@@ -803,7 +803,7 @@ let STATE={tab:LS.get('tab','plan'),sec:'all',tier:'all',open:null};
 const SECN={A:'A · Plato',B:'B · Aristotle',C:'C · Hellenistic',D:'D · Medieval'};
 const done=LS.get('done',{});
 
-const TABS=[['plan','Plan'],['args','Arguments'],['flash','Flashcards'],['prac','Practice'],['ess','Essays'],['ask','Ask']];
+const TABS=[['plan','Plan'],['args','Arguments'],['build','Build'],['flash','Flashcards'],['prac','Practice'],['ess','Essays'],['ask','Ask']];
 function nav(){$('#nav').innerHTML=TABS.map(([k,v])=>`<button class="${STATE.tab===k?'ac':''}" data-t="${k}">${v}</button>`).join('');
 $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{STATE.tab=b.dataset.t;LS.set('tab',STATE.tab);render();scrollTo(0,0)});}
 
@@ -828,7 +828,7 @@ return `<details class="card arg" id="c_${c.id}" ${op?'open':''}><summary><span>
 <div class="lbl">The argument</div><ol>${c.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
 <dl class="k"><dt>Objections</dt><dd>${esc(c.obj)}</dd><dt>Key terms</dt><dd>${esc(c.terms)}</dd><dt>Connections</dt><dd>${esc(c.cx)}</dd></dl>
 <div class="lbl">Sample passage</div><blockquote>${esc(c.p)}</blockquote><p><i>${esc(c.q)}</i></p>
-<div class="row"><button data-done="${c.id}">${done[c.id]?'Unmark':'I know this'}</button><button data-prac="${c.id}">Practice this one</button></div>
+<div class="row"><button data-done="${c.id}">${done[c.id]?'Unmark':'I know this'}</button><button data-build="${c.id}">Build it step by step</button><button data-prac="${c.id}">Practice this one</button></div>
 ${SAMPLE?`<div class="chat" data-chat="${c.id}"><div class="lbl">Ask Claude about this argument</div><div class="log"></div><div class="row"><input placeholder="e.g. why can't the regress be infinite?" style="flex:1"><button data-send="${c.id}">Ask</button></div></div>`:''}
 </details>`;}
 
@@ -871,13 +871,14 @@ try{const r=await SAMPLE.json(prompt,{modelTier:'default'});const p=LS.get('scor
 out.innerHTML=`<div class="card"><span class="grade">${esc(r.score)}/10</span><p><b>Strengths:</b> ${esc(r.strengths)}</p><p><b>Missing:</b> ${esc(r.missing)}</p><p><b>Tip:</b> ${esc(r.tip)}</p></div>`+model(c)}
 catch(e){out.innerHTML='<p>Could not grade ('+esc(e&&e.code||'error')+'). Compare with the model answer:</p>'+model(c)}}
 
-function render(){nav();const v={plan,args:argList,flash,prac,ess,ask}[STATE.tab]||plan;$('#app').innerHTML=v();bind();if(STATE.tab==='flash')bindFlash();
+function render(){nav();const v={plan,args:argList,build,flash,prac,ess,ask}[STATE.tab]||plan;$('#app').innerHTML=v();bind();if(STATE.tab==='flash')bindFlash();if(STATE.tab==='build')bindBuild();
 if(STATE.open){const el=document.getElementById('c_'+STATE.open);if(el){el.scrollIntoView({block:'start'});}STATE.open=null}}
 function bind(){const A=$('#app');
 A.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();const c=C.find(x=>x.id===b.dataset.go);STATE.tab='args';STATE.sec=c.s;STATE.tier='all';STATE.open=c.id;render()});
 A.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{STATE.sec=b.dataset.sec;render()});
 A.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{STATE.tier=b.dataset.tier;render()});
 A.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const id=b.dataset.done;done[id]=!done[id];LS.set('done',done);STATE.open=id;render()});
+A.querySelectorAll('[data-build]').forEach(b=>b.onclick=()=>{bStart(b.dataset.build);render();scrollTo(0,0)});
 A.querySelectorAll('[data-prac]').forEach(b=>b.onclick=()=>{PQ=C.find(x=>x.id===b.dataset.prac);STATE.tab='prac';render();scrollTo(0,0)});
 A.querySelectorAll('[data-psec]').forEach(b=>b.onclick=()=>{STATE.sec=b.dataset.psec;PQ=null;render()});
 A.querySelectorAll('[data-send]').forEach(b=>{const box=b.closest('.chat');b.onclick=()=>send(b.dataset.send,box);box.querySelector('input').onkeydown=e=>{if(e.key==='Enter')send(b.dataset.send,box)};
@@ -997,6 +998,95 @@ const fc=$('#fcheck');if(fc)fc.onclick=fCheck;const fa=$('#fans');if(fa){fa.valu
 const fs=$('#fshuf');if(fs)fs.onclick=()=>{buildDeck();render()};}
 document.addEventListener('keydown',e=>{if(STATE.tab!=='flash'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
 if(e.key===' '){e.preventDefault();if(!FLIP&&DECK[FI]){FLIP=true;render()}}else if(FLIP&&e.key==='1')fAns(false);else if(FLIP&&e.key==='2')fAns(true)});
+
+// ===================== BUILD: step-by-step reconstruction =====================
+document.head.insertAdjacentHTML('beforeend','<style>.bok{border-left:4px solid #3a9a5b;padding-left:6px}.bpart{border-left:4px solid #c9a227;padding-left:6px}.bmiss{border-left:4px solid #c2453d;padding-left:6px}.bq{font-size:1.08em;margin:.6em 0}.bhint{opacity:.8;font-style:italic}.bprog{font-size:.9em;opacity:.75}</style>');
+const BLV=LS.get('blv',{});
+const BQ=LS.get('bq',{});
+const BLN={1:'1 · Guided',2:'2 · Question only',3:'3 · Cold',4:'4 · Whole argument'};
+const BDESC={1:'A question points you toward each step; a hint is there if you need it.',2:'The question, no hint.',3:'No question: just "what comes next?"',4:'Write the whole argument from memory, then check it.'};
+const BSCRUT={
+1:'Level 1 (guided, with hints). Light scrutiny: "correct" if the student has the gist of this step, even loosely worded or missing details. "partly" only if the core move is muddled. "missed" only if it is wrong or is a different step.',
+2:'Level 2 (question only). Moderate scrutiny: the core move of this step must be there and accurate; minor details or the example may be missing. Wrong claims count against.',
+3:'Level 3 (cold, no question). Stricter: the student must produce this specific step (not a neighbouring one), with its key move and its key example or term if it has one.',
+4:'Level 4 (whole argument from memory). Strict, as a rigorous but fair DS professor would read it: all key steps present, accurate, and in an order where each follows from the last. Do not nitpick wording, translation choices, Greek terms or line numbers.'};
+let B=null,BDRAFT='',BOUT='',BBUSY=false;
+function bStart(id,lvl,run){const c=C.find(x=>x.id===id);lvl=lvl||BLV[id]||1;B={id,lvl,i:0,run:run||c.steps.map((_,k)=>k),res:{},shown:false,hint:false,full:null};BDRAFT='';BOUT='';STATE.tab='build';LS.set('tab','build');}
+function hintOf(s){const w=s.split(/\s+/);return w.slice(0,Math.max(4,Math.min(8,Math.ceil(w.length/4)))).join(' ')+' …'}
+const BQP={};
+async function bQs(c){if(BQ[c.id]||!SAMPLE||BQP[c.id])return;BQP[c.id]=1;
+ try{const r=await SAMPLE.json(`${SYS}\nHere is an argument as a numbered list of steps. For EACH step write one short Socratic question (one sentence, plain words) that would lead a student who has studied the argument to produce that step themselves, WITHOUT stating the step's content or giving away its key term or example. Build on the previous step where useful ("Given that ..., what follows about ...?").\nArgument: ${c.au}, ${c.w}: ${c.title}\nClaim: ${c.claim}\n${c.steps.map((s,k)=>(k+1)+'. '+s).join('\n')}\nReturn JSON: {"q":[exactly ${c.steps.length} strings, one per step, in order]}`,{modelTier:'default'});
+ if(r&&Array.isArray(r.q)&&r.q.length===c.steps.length){BQ[c.id]=r.q;LS.set('bq',BQ);if(STATE.tab==='build'&&B&&B.id===c.id&&!BDRAFT)render()}}catch(e){}
+ BQP[c.id]=0}
+function bQuestion(c,k){if(B.lvl===3)return `Step ${k+1} of ${c.steps.length}: what comes next?`;
+ const qs=BQ[c.id];if(qs)return qs[k];
+ return SAMPLE?'<span class="spec">Writing a guiding question…</span> For now: '+(k===0?'how does the argument begin?':'given the step above, what comes next?'):(k===0?'How does the argument begin?':'Given the step above, what comes next?')}
+function build(){
+ if(!B){return `<h2>Build an argument, step by step</h2><p class="spec">Rebuild each argument one step at a time without seeing it. Write your attempt, check it, then the real step is revealed and you move on. The levels take the training wheels off: ${[1,2,3,4].map(l=>'<b>'+BLN[l]+'</b>: '+BDESC[l]).join(' ')} You move up a level once you get every step.</p>
+ ${['A','B','C','D'].map(s=>`<div class="lbl">${SECN[s]}</div>`+C.filter(c=>c.s===s).map(c=>`<div class="row"><button data-bstart="${c.id}">T${c.t} ${esc(c.au)}: ${esc(c.title)}</button><span class="bprog">Level ${BLV[c.id]||1}${(BLV[c.id]||0)>=5?' ✓ mastered':''}</span></div>`).join('')).join('')}`;}
+ const c=C.find(x=>x.id===B.id);if(B.lvl<3)bQs(c);
+ const head=`<div class="row"><button data-bback="1">← All arguments</button><button data-bopen="${c.id}">Open full card</button></div>
+ <h2>${esc(c.au)}: ${esc(c.title)}</h2><p class="src">${esc(c.w)}</p>
+ <div class="row">${[1,2,3,4].map(l=>`<button class="${B.lvl===l?'ac':''}" data-blvl="${l}">${BLN[l]}</button>`).join('')}</div><p class="spec">${BDESC[B.lvl]}</p>
+ ${B.lvl<=2?`<p><b>What the argument is trying to show:</b> ${esc(c.gist)}</p>`:''}`;
+ if(B.lvl===4)return head+bFull(c);
+ if(B.i>=B.run.length)return head+bSummary(c);
+ const k=B.run[B.i];const s=c.steps[k];
+ const prev=k?`<div class="lbl">The argument so far</div><ol>${c.steps.slice(0,k).map((x,j)=>`<li class="${B.res[j]?'b'+B.res[j]:''}">${esc(x)}</li>`).join('')}</ol>`:'';
+ const prog=`<p class="bprog">Step ${B.i+1} of ${B.run.length}${B.run.length<c.steps.length?' (redoing the steps you missed)':''}</p>`;
+ let body=`<div class="card">${prog}<p class="bq"><b>${bQuestion(c,k)}</b></p>`;
+ if(B.lvl===1&&!B.shown)body+=B.hint?`<p class="bhint">Hint: starts “${esc(hintOf(s))}”</p>`:`<button data-bhint="1">Show a hint</button>`;
+ if(!B.shown){body+=`<textarea id="bans" rows="4" style="width:100%" placeholder="Write the step in your own words. Ctrl/Cmd+Enter to check."></textarea>
+  <div class="row">${SAMPLE?'<button id="bcheck">Check with Claude</button>':''}<button id="breveal">${SAMPLE?'Just reveal':'Reveal'}</button></div>${BOUT}`;}
+ else{body+=`${BOUT}<div class="lbl">The step</div><p class="${B.res[k]?'b'+B.res[k]:''}">${esc(s)}</p>
+  <div class="row"><button data-bmark="ok">Got it</button><button data-bmark="part">Partly</button><button data-bmark="miss">Missed</button></div><p class="spec">${B.res[k]?'Marked. Change it if you disagree, or go on.':'Mark yourself honestly, then go on.'}</p>
+  ${B.res[k]?'<button id="bnext">Next step →</button>':''}`;}
+ return head+prev+body+'</div>';}
+function bSummary(c){const all=c.steps.map((_,k)=>k);const miss=all.filter(k=>B.res[k]&&B.res[k]!=='ok');const done=all.every(k=>B.res[k]==='ok');
+ if(done){BLV[c.id]=Math.max(BLV[c.id]||1,B.lvl+1);LS.set('blv',BLV);}
+ return `<div class="card"><h3>${done?'Every step: level '+B.lvl+' done.':'Round done.'}</h3><ol>${c.steps.map((x,j)=>`<li class="${B.res[j]?'b'+B.res[j]:''}">${esc(x)}</li>`).join('')}</ol>
+ <p class="spec">Green = got it, yellow = partly, red = missed.</p><div class="row">
+ ${miss.length?`<button data-bredo="${miss.join(',')}">Redo the ${miss.length} step${miss.length>1?'s':''} I didn't get</button>`:''}
+ ${done&&B.lvl<4?`<button data-blvl="${B.lvl+1}">Take off training wheels: level ${B.lvl+1} →</button>`:''}
+ <button data-blvl="${B.lvl}">Start this level over</button></div></div>`;}
+function bFull(c){const f=B.full;
+ if(!f)return `<div class="card"><p class="bq"><b>Write the whole argument from memory: the claim, then each step in order, with its key example or term.</b></p>
+ <textarea id="bans" rows="12" style="width:100%" placeholder="Ctrl/Cmd+Enter to check."></textarea><div class="row">${SAMPLE?'<button id="bfcheck">Check with Claude</button>':''}<button id="bfreveal">${SAMPLE?'Just reveal':'Reveal'}</button></div>${BOUT}</div>`;
+ const miss=(f.missing||[]).filter(n=>n>=1&&n<=c.steps.length);
+ return `<div class="card">${BOUT}<div class="lbl">The argument</div><ol>${c.steps.map((x,j)=>`<li class="${f.checked?(miss.includes(j+1)?'bmiss':'bok'):''}">${esc(x)}</li>`).join('')}</ol>
+ ${f.checked?'<p class="spec">Red = a step you left out or got wrong.</p>':''}
+ <div class="row">${miss.length?`<button data-bdrill="${miss.map(n=>n-1).join(',')}">Drill the ${miss.length} weak step${miss.length>1?'s':''} at level 3</button>`:''}${f.checked&&!miss.length?'':''}<button data-blvl="4">Try the whole argument again</button></div>
+ ${f.checked&&f.verdict==='correct'&&!miss.length?'<p><b>Mastered.</b> Come back to it in an hour to make it stick.</p>':''}</div>`;}
+async function bCheck(){const c=C.find(x=>x.id===B.id);const k=B.run[B.i];const ans=BDRAFT.trim();if(!ans||BBUSY||!SAMPLE)return;BBUSY=true;BOUT='<p>Checking…</p>';render();
+ const prompt=`${PROF}\n${BSCRUT[B.lvl]}\nThe student is rebuilding an argument step by step from memory. Judge ONLY whether their answer gets THIS step; do not penalise them for not including later steps. Give NO numeric score.\nArgument: ${c.au}, ${c.w}: ${c.title}\nSteps before this one (shown to the student): ${c.steps.slice(0,k).map((s,j)=>(j+1)+'. '+s).join(' ')||'(none: this is the first step)'}\nTHIS step (${k+1}): ${c.steps[k]}\nStudent's answer: """${ans}"""\nReturn JSON: {"verdict":"correct"|"partly"|"missed","feedback":string (1-2 sentences in plain words: what they got, what was wrong or missing),"fix":string (the one thing to remember about this step, or empty)}`;
+ try{const r=await SAMPLE.json(prompt,{modelTier:'default'});const lab={correct:'✓ Got it',partly:'◐ Partly',missed:'✗ Missed'}[r.verdict]||esc(r.verdict);
+  B.res[k]={correct:'ok',partly:'part',missed:'miss'}[r.verdict]||'part';
+  BOUT=`<div class="card"><b>${lab}</b><p>${esc(r.feedback)}</p>${r.fix?`<p><b>Remember:</b> ${esc(r.fix)}</p>`:''}<p class="src">You wrote: ${esc(ans)}</p></div>`;B.shown=true;BDRAFT=''}
+ catch(e){BOUT='<p>Could not check ('+esc(e&&e.code||'error')+'). Reveal the step and mark yourself.</p>'}
+ BBUSY=false;render()}
+async function bFullCheck(){const c=C.find(x=>x.id===B.id);const ans=BDRAFT.trim();if(!ans||BBUSY||!SAMPLE)return;BBUSY=true;BOUT='<p>Checking…</p>';render();
+ const prompt=`${PROF}\n${BSCRUT[4]}\nGive NO numeric score.\nArgument: ${c.au}, ${c.w}: ${c.title}\nClaim: ${c.claim}\nReference steps:\n${c.steps.map((s,j)=>(j+1)+'. '+s).join('\n')}\nStudent's reconstruction from memory: """${ans}"""\nReturn JSON: {"verdict":"correct"|"partly"|"missed","missing":[numbers of reference steps that are absent or wrong in the student's version],"feedback":string (2-4 sentences: what holds up, what is missing or wrong, and any problem with the order or the logical links),"fix":string (the single most important thing to fix)}`;
+ try{const r=await SAMPLE.json(prompt,{modelTier:'default'});const lab={correct:'✓ Solid',partly:'◐ Partly there',missed:'✗ Not yet'}[r.verdict]||esc(r.verdict);
+  B.full={checked:true,verdict:r.verdict,missing:Array.isArray(r.missing)?r.missing.map(Number):[]};
+  if(r.verdict==='correct'&&!B.full.missing.length){BLV[c.id]=5;LS.set('blv',BLV)}
+  BOUT=`<div class="card"><b>${lab}</b><p>${esc(r.feedback)}</p>${r.fix?`<p><b>Fix first:</b> ${esc(r.fix)}</p>`:''}<p class="src">You wrote: ${esc(ans)}</p></div>`;BDRAFT=''}
+ catch(e){BOUT='<p>Could not check ('+esc(e&&e.code||'error')+'). Compare with the argument below.</p>';B.full={checked:false}}
+ BBUSY=false;render()}
+function bindBuild(){const A=$('#app');
+ A.querySelectorAll('[data-bstart]').forEach(b=>b.onclick=()=>{bStart(b.dataset.bstart);render();scrollTo(0,0)});
+ A.querySelectorAll('[data-bback]').forEach(b=>b.onclick=()=>{B=null;render();scrollTo(0,0)});
+ A.querySelectorAll('[data-bopen]').forEach(b=>b.onclick=()=>{const c=C.find(x=>x.id===b.dataset.bopen);STATE.tab='args';STATE.sec=c.s;STATE.tier='all';STATE.open=c.id;render()});
+ A.querySelectorAll('[data-blvl]').forEach(b=>b.onclick=()=>{bStart(B.id,+b.dataset.blvl);render();scrollTo(0,0)});
+ A.querySelectorAll('[data-bredo]').forEach(b=>b.onclick=()=>{const keep=B.res;bStart(B.id,B.lvl,b.dataset.bredo.split(',').map(Number));Object.assign(B.res,keep);b.dataset.bredo.split(',').forEach(n=>delete B.res[+n]);render();scrollTo(0,0)});
+ A.querySelectorAll('[data-bdrill]').forEach(b=>b.onclick=()=>{const run=b.dataset.bdrill.split(',').map(Number);bStart(B.id,3,run);render();scrollTo(0,0)});
+ A.querySelectorAll('[data-bmark]').forEach(b=>b.onclick=()=>{B.res[B.run[B.i]]=b.dataset.bmark;render()});
+ const h=A.querySelector('[data-bhint]');if(h)h.onclick=()=>{B.hint=true;render()};
+ const ta=$('#bans');if(ta){ta.value=BDRAFT;ta.oninput=()=>BDRAFT=ta.value;ta.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();B.lvl===4?bFullCheck():bCheck()}};if(!BBUSY)ta.focus()}
+ const bc=$('#bcheck');if(bc)bc.onclick=bCheck;
+ const br=$('#breveal');if(br)br.onclick=()=>{B.shown=true;BOUT=BDRAFT.trim()?`<p class="src">You wrote: ${esc(BDRAFT)}</p>`:'';BDRAFT='';render()};
+ const bn=$('#bnext');if(bn)bn.onclick=()=>{B.i++;B.shown=false;B.hint=false;BOUT='';BDRAFT='';render();scrollTo(0,0)};
+ const fc=$('#bfcheck');if(fc)fc.onclick=bFullCheck;
+ const fr=$('#bfreveal');if(fr)fr.onclick=()=>{B.full={checked:false};BOUT=BDRAFT.trim()?`<p class="src">You wrote: ${esc(BDRAFT)}</p>`:'';BDRAFT='';render()};}
 
 render();
 </script></body></html>
