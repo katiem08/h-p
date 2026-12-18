@@ -5,7 +5,7 @@ const LSK='arlab_v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}};
 const saveLS=()=>{try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}};
 let S=load();S.cur=S.cur??-1;S.P=S.P||{};
-let SAMPLE=null,BUSY=false;
+let SAMPLE=null,BUSY=false,LASTK='';
 // transient UI state for the current step
 let U={};
 const PROF='You are checking a student who is learning Aristotle for a Yale Directed Studies philosophy final. Be accurate and fair, like a rigorous but not nitpicky professor: paraphrase and plain words are fine; exact Bekker numbers and Greek are not required. Never invent requirements beyond the model answer and Aristotle\'s texts. If the student says something true beyond the model answer, credit it. If anything they say is false about Aristotle, or confuses him with Plato, say so plainly and correct it.';
@@ -67,7 +67,7 @@ function curStep(l,st,j){
 function lesson(){const l=L[S.cur],p=P(l);const n=l.steps.length;const i=Math.min(p.i,n);
  let h=`<h2>${S.cur+1}. ${esc(l.t)}</h2><p class="src">${esc(l.src)}</p><p class="goal">${esc(l.goal)}</p><div class="prog"><i style="width:${Math.round(100*i/n)}%"></i></div>`;
  for(let j=0;j<i;j++)h+=pastStep(l,l.steps[j],j);
- if(i<n)h+=curStep(l,l.steps[i],i);
+ if(i<n){const k=S.cur+':'+i;h+=curStep(l,l.steps[i],i).replace('class="step cur"',k!==LASTK?'class="step cur anim"':'class="step cur"');LASTK=k}
  else{const sc=score(l);h+=`<div class="step"><div class="fb ok"><b>Lesson done.</b> ${sc!=null?sc+'% right on the first try. ':''}${S.cur<L.length-1?'Next: '+esc(L[S.cur+1].t)+'.':'That’s the whole system.'}</div><div class="row">${S.cur<L.length-1?`<button class="btn" id="nextl">Next lesson →</button>`:''}<button class="btn alt" id="redo">Redo this lesson</button></div></div>`}
  h+=`<div class="ask"><p class="q" style="margin:0 0 6px">Confused? Ask about this step</p><div class="log" id="alog">${(U.chat||[]).map(m=>`<div class="${m.role==='user'?'u':''}">${esc(m.content)}</div>`).join('')}</div>
  ${SAMPLE?`<div class="row"><input id="aq" placeholder="e.g. why isn't paleness a part of Socrates?"><button class="btn" id="asend">Ask</button></div>`:'<p class="mini">Asking Claude works when this page is opened on claude.ai.</p>'}</div>`;
