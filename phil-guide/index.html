@@ -1037,10 +1037,10 @@ function build(){
  let body=`<div class="card">${prog}<p class="bq"><b>${bQuestion(c,k)}</b></p>`;
  if(B.lvl===1&&!B.shown)body+=B.hint?`<p class="bhint">Hint: starts “${esc(hintOf(s))}”</p>`:`<button data-bhint="1">Show a hint</button>`;
  if(!B.shown){body+=`<textarea id="bans" rows="4" style="width:100%" placeholder="Write the step in your own words. Ctrl/Cmd+Enter to check."></textarea>
-  <div class="row">${SAMPLE?'<button id="bcheck">Check with Claude</button>':''}<button id="breveal">${SAMPLE?'Just reveal':'Reveal'}</button></div>${BOUT}`;}
+  <div class="row">${SAMPLE?`<button id="bcheck">${B.tries?'Check again':'Check with Claude'}</button>`:''}<button id="breveal">${B.tries?'Show the step':(SAMPLE?'Just reveal':'Reveal')}</button></div>${BOUT}`;}
  else{body+=`${BOUT}<div class="lbl">The step</div><p class="${B.res[k]?'b'+B.res[k]:''}">${esc(s)}</p>
   <div class="row"><button data-bmark="ok">Got it</button><button data-bmark="part">Partly</button><button data-bmark="miss">Missed</button></div><p class="spec">${B.res[k]?'Marked. Change it if you disagree, or go on.':'Mark yourself honestly, then go on.'}</p>
-  ${B.res[k]?'<button id="bnext">Next step →</button>':''}`;}
+  <div class="row"><button id="bretry">↺ Retry this step (step hidden again)</button>${B.res[k]?'<button id="bnext">Next step →</button>':''}</div>`;}
  return head+prev+body+'</div>';}
 function bSummary(c){const all=c.steps.map((_,k)=>k);const miss=all.filter(k=>B.res[k]&&B.res[k]!=='ok');const done=all.every(k=>B.res[k]==='ok');
  if(done){BLV[c.id]=Math.max(BLV[c.id]||1,B.lvl+1);LS.set('blv',BLV);}
@@ -1055,19 +1055,21 @@ function bFull(c){const f=B.full;
  const miss=(f.missing||[]).filter(n=>n>=1&&n<=c.steps.length);
  return `<div class="card">${BOUT}<div class="lbl">The argument</div><ol>${c.steps.map((x,j)=>`<li class="${f.checked?(miss.includes(j+1)?'bmiss':'bok'):''}">${esc(x)}</li>`).join('')}</ol>
  ${f.checked?'<p class="spec">Red = a step you left out or got wrong.</p>':''}
- <div class="row">${miss.length?`<button data-bdrill="${miss.map(n=>n-1).join(',')}">Drill the ${miss.length} weak step${miss.length>1?'s':''} at level 3</button>`:''}${f.checked&&!miss.length?'':''}<button data-blvl="4">Try the whole argument again</button></div>
+ <div class="row">${miss.length?`<button data-bdrill="${miss.map(n=>n-1).join(',')}">Drill the ${miss.length} weak step${miss.length>1?'s':''} at level 3</button>`:''}${f.checked&&!miss.length?'':''}${B.last?'<button id="brevise">✎ Revise my answer (argument hidden)</button>':''}<button data-blvl="4">Start the whole argument fresh</button></div>
  ${f.checked&&f.verdict==='correct'&&!miss.length?'<p><b>Mastered.</b> Come back to it in an hour to make it stick.</p>':''}</div>`;}
 async function bCheck(){const c=C.find(x=>x.id===B.id);const k=B.run[B.i];const ans=BDRAFT.trim();if(!ans||BBUSY||!SAMPLE)return;BBUSY=true;BOUT='<p>Checking…</p>';render();
- const prompt=`${PROF}\n${BSCRUT[B.lvl]}\nThe student is rebuilding an argument step by step from memory. Judge ONLY whether their answer gets THIS step; do not penalise them for not including later steps. Give NO numeric score.\nArgument: ${c.au}, ${c.w}: ${c.title}\nSteps before this one (shown to the student): ${c.steps.slice(0,k).map((s,j)=>(j+1)+'. '+s).join(' ')||'(none: this is the first step)'}\nTHIS step (${k+1}): ${c.steps[k]}\nStudent's answer: """${ans}"""\nReturn JSON: {"verdict":"correct"|"partly"|"missed","feedback":string (1-2 sentences in plain words: what they got, what was wrong or missing),"fix":string (the one thing to remember about this step, or empty)}`;
+ const prompt=`${PROF}\n${BSCRUT[B.lvl]}\nThe student is rebuilding an argument step by step from memory. Judge ONLY whether their answer gets THIS step; do not penalise them for not including later steps. Give NO numeric score.\nArgument: ${c.au}, ${c.w}: ${c.title}\nSteps before this one (shown to the student): ${c.steps.slice(0,k).map((s,j)=>(j+1)+'. '+s).join(' ')||'(none: this is the first step)'}\nTHIS step (${k+1}): ${c.steps[k]}\nStudent's answer: """${ans}"""\nReturn JSON: {"verdict":"correct"|"partly"|"missed","feedback":string (1-2 sentences in plain words: what they got, what was wrong or missing),"fix":string (the one thing to remember about this step, or empty),"nudge":string (only if not correct: one Socratic question or pointer toward what is missing or wrong, WITHOUT stating the missing content, its key term or its example; empty if correct)}`;
  try{const r=await SAMPLE.json(prompt,{modelTier:'default'});const lab={correct:'✓ Got it',partly:'◐ Partly',missed:'✗ Missed'}[r.verdict]||esc(r.verdict);
-  B.res[k]={correct:'ok',partly:'part',missed:'miss'}[r.verdict]||'part';
-  BOUT=`<div class="card"><b>${lab}</b><p>${esc(r.feedback)}</p>${r.fix?`<p><b>Remember:</b> ${esc(r.fix)}</p>`:''}<p class="src">You wrote: ${esc(ans)}</p></div>`;B.shown=true;BDRAFT=''}
+  const v={correct:'ok',partly:'part',missed:'miss'}[r.verdict]||'part';B.tries=(B.tries||0)+1;
+  const full=`<div class="card"><b>${lab}</b>${B.tries>1?` <span class="spec">(attempt ${B.tries})</span>`:''}<p>${esc(r.feedback)}</p>${r.fix?`<p><b>Remember:</b> ${esc(r.fix)}</p>`:''}<p class="src">You wrote: ${esc(ans)}</p></div>`;
+  if(v==='ok'){B.res[k]=B.tries>1?'part':'ok';BOUT=full+(B.tries>1?'<p class="spec">Marked yellow because it took more than one try, so it comes back in "redo". Change it if you like.</p>':'');B.shown=true;BDRAFT='';B.pending=null}
+  else{B.res[k]=v;B.pending=full;BOUT=`<div class="card"><b>${lab}</b> <span class="spec">(attempt ${B.tries})</span><p>${esc(r.nudge||'Not quite. Think again about what this step has to establish.')}</p><p class="spec">Edit your answer above and check again, or show the step.</p></div>`}}
  catch(e){BOUT='<p>Could not check ('+esc(e&&e.code||'error')+'). Reveal the step and mark yourself.</p>'}
  BBUSY=false;render()}
 async function bFullCheck(){const c=C.find(x=>x.id===B.id);const ans=BDRAFT.trim();if(!ans||BBUSY||!SAMPLE)return;BBUSY=true;BOUT='<p>Checking…</p>';render();
  const prompt=`${PROF}\n${BSCRUT[4]}\nGive NO numeric score.\nArgument: ${c.au}, ${c.w}: ${c.title}\nClaim: ${c.claim}\nReference steps:\n${c.steps.map((s,j)=>(j+1)+'. '+s).join('\n')}\nStudent's reconstruction from memory: """${ans}"""\nReturn JSON: {"verdict":"correct"|"partly"|"missed","missing":[numbers of reference steps that are absent or wrong in the student's version],"feedback":string (2-4 sentences: what holds up, what is missing or wrong, and any problem with the order or the logical links),"fix":string (the single most important thing to fix)}`;
  try{const r=await SAMPLE.json(prompt,{modelTier:'default'});const lab={correct:'✓ Solid',partly:'◐ Partly there',missed:'✗ Not yet'}[r.verdict]||esc(r.verdict);
-  B.full={checked:true,verdict:r.verdict,missing:Array.isArray(r.missing)?r.missing.map(Number):[]};
+  B.last=ans;B.full={checked:true,verdict:r.verdict,missing:Array.isArray(r.missing)?r.missing.map(Number):[]};
   if(r.verdict==='correct'&&!B.full.missing.length){BLV[c.id]=5;LS.set('blv',BLV)}
   BOUT=`<div class="card"><b>${lab}</b><p>${esc(r.feedback)}</p>${r.fix?`<p><b>Fix first:</b> ${esc(r.fix)}</p>`:''}<p class="src">You wrote: ${esc(ans)}</p></div>`;BDRAFT=''}
  catch(e){BOUT='<p>Could not check ('+esc(e&&e.code||'error')+'). Compare with the argument below.</p>';B.full={checked:false}}
@@ -1083,8 +1085,10 @@ function bindBuild(){const A=$('#app');
  const h=A.querySelector('[data-bhint]');if(h)h.onclick=()=>{B.hint=true;render()};
  const ta=$('#bans');if(ta){ta.value=BDRAFT;ta.oninput=()=>BDRAFT=ta.value;ta.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();B.lvl===4?bFullCheck():bCheck()}};if(!BBUSY)ta.focus()}
  const bc=$('#bcheck');if(bc)bc.onclick=bCheck;
- const br=$('#breveal');if(br)br.onclick=()=>{B.shown=true;BOUT=BDRAFT.trim()?`<p class="src">You wrote: ${esc(BDRAFT)}</p>`:'';BDRAFT='';render()};
- const bn=$('#bnext');if(bn)bn.onclick=()=>{B.i++;B.shown=false;B.hint=false;BOUT='';BDRAFT='';render();scrollTo(0,0)};
+ const br=$('#breveal');if(br)br.onclick=()=>{B.shown=true;BOUT=B.pending||(BDRAFT.trim()?`<p class="src">You wrote: ${esc(BDRAFT)}</p>`:'');B.pending=null;BDRAFT='';render()};
+ const bt=$('#bretry');if(bt)bt.onclick=()=>{B.shown=false;B.hint=false;BOUT='';BDRAFT='';B.tries=0;B.pending=null;delete B.res[B.run[B.i]];render()};
+ const bn=$('#bnext');if(bn)bn.onclick=()=>{B.i++;B.shown=false;B.hint=false;BOUT='';BDRAFT='';B.tries=0;B.pending=null;render();scrollTo(0,0)};
+ const bv=$('#brevise');if(bv)bv.onclick=()=>{B.full=null;BOUT='';BDRAFT=B.last||'';render()};
  const fc=$('#bfcheck');if(fc)fc.onclick=bFullCheck;
  const fr=$('#bfreveal');if(fr)fr.onclick=()=>{B.full={checked:false};BOUT=BDRAFT.trim()?`<p class="src">You wrote: ${esc(BDRAFT)}</p>`:'';BDRAFT='';render()};}
 
