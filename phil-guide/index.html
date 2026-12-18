@@ -1011,7 +1011,20 @@ const BSCRUT={
 3:'Level 3 (cold, no question). Stricter: the student must produce this specific step (not a neighbouring one), with its key move and its key example or term if it has one.',
 4:'Level 4 (whole argument from memory). Strict, as a rigorous but fair DS professor would read it: all key steps present, accurate, and in an order where each follows from the last. Do not nitpick wording, translation choices, Greek terms or line numbers.'};
 let B=null,BDRAFT='',BOUT='',BBUSY=false;
-function bStart(id,lvl,run){const c=C.find(x=>x.id===id);lvl=lvl||BLV[id]||1;B={id,lvl,i:0,run:run||c.steps.map((_,k)=>k),res:{},shown:false,hint:false,full:null};BDRAFT='';BOUT='';STATE.tab='build';LS.set('tab','build');}
+const BH=LS.get('bhist',{});
+function bLog(id,e){(BH[id]=BH[id]||[]).push(Object.assign({t:Date.now()},e));LS.set('bhist',BH)}
+function pct(x){return Math.round(x*100)+'%'}
+function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'}
+function bStats(id){const h=BH[id]||[];if(!h.length)return '';const last=h[h.length-1],best=Math.max(...h.map(x=>x.score));
+ return `${h.length} round${h.length>1?'s':''} · last ${pct(last.score)} (L${last.lvl}) · best ${pct(best)}`}
+function bHistory(id){const h=(BH[id]||[]).slice(-8).reverse();if(!h.length)return '<p class="spec">No rounds yet. Your history for this argument will show here.</p>';
+ return `<table style="width:100%;font-size:.9em;border-collapse:collapse"><tr style="text-align:left"><th>When</th><th>Level</th><th>Score</th><th>Got / partly / missed</th><th>Checks</th></tr>${h.map(x=>`<tr><td>${ago(x.t)}</td><td>${x.lvl}${x.redo?' (redo)':''}</td><td><b>${pct(x.score)}</b></td><td>${x.lvl===4?(x.n-x.miss)+' of '+x.n+' steps present':x.ok+' / '+x.part+' / '+x.miss}</td><td>${x.tries||'–'}</td></tr>`).join('')}</table>`}
+function bOverview(){const ids=Object.keys(BH).filter(k=>BH[k].length);const rounds=ids.reduce((a,k)=>a+BH[k].length,0);
+ const ps=LS.get('scores',[]);
+ const sec=['A','B','C','D'].map(sc=>{const ls=C.filter(c=>c.s===sc&&BH[c.id]&&BH[c.id].length).map(c=>BH[c.id][BH[c.id].length-1].score);return `${SECN[sc]}: ${ls.length?pct(ls.reduce((a,b)=>a+b,0)/ls.length)+' avg last score, '+ls.length+'/'+C.filter(c=>c.s===sc).length+' started':'not started'}`}).join(' · ');
+ const mastered=C.filter(c=>(BLV[c.id]||0)>=5).length;
+ return `<div class="card"><div class="lbl">Your progress</div><p>${rounds} round${rounds===1?'':'s'} across ${ids.length} of ${C.length} arguments · ${mastered} mastered (level 4 solid)${ps.length?` · Practice: ${ps.length} graded, last ${ps[ps.length-1].s}/10, avg ${(ps.reduce((a,b)=>a+(+b.s||0),0)/ps.length).toFixed(1)}/10`:''}</p><p class="spec">${sec}</p></div>`}
+function bStart(id,lvl,run){const c=C.find(x=>x.id===id);lvl=lvl||BLV[id]||1;B={id,lvl,i:0,run:run||c.steps.map((_,k)=>k),redo:!!run,att:{},logged:false,res:{},shown:false,hint:false,full:null};BDRAFT='';BOUT='';STATE.tab='build';LS.set('tab','build');}
 function hintOf(s){const w=s.split(/\s+/);return w.slice(0,Math.max(4,Math.min(8,Math.ceil(w.length/4)))).join(' ')+' …'}
 const BQP={};
 async function bQs(c){if(BQ[c.id]||!SAMPLE||BQP[c.id])return;BQP[c.id]=1;
@@ -1022,15 +1035,16 @@ function bQuestion(c,k){if(B.lvl===3)return `Step ${k+1} of ${c.steps.length}: w
  const qs=BQ[c.id];if(qs)return qs[k];
  return SAMPLE?'<span class="spec">Writing a guiding question…</span> For now: '+(k===0?'how does the argument begin?':'given the step above, what comes next?'):(k===0?'How does the argument begin?':'Given the step above, what comes next?')}
 function build(){
- if(!B){return `<h2>Build an argument, step by step</h2><p class="spec">Rebuild each argument one step at a time without seeing it. Write your attempt, check it, then the real step is revealed and you move on. The levels take the training wheels off: ${[1,2,3,4].map(l=>'<b>'+BLN[l]+'</b>: '+BDESC[l]).join(' ')} You move up a level once you get every step.</p>
- ${['A','B','C','D'].map(s=>`<div class="lbl">${SECN[s]}</div>`+C.filter(c=>c.s===s).map(c=>`<div class="row"><button data-bstart="${c.id}">T${c.t} ${esc(c.au)}: ${esc(c.title)}</button><span class="bprog">Level ${BLV[c.id]||1}${(BLV[c.id]||0)>=5?' ✓ mastered':''}</span></div>`).join('')).join('')}`;}
+ if(!B){return `<h2>Build an argument, step by step</h2><p class="spec">Rebuild each argument one step at a time without seeing it. Write your attempt, check it, then the real step is revealed and you move on. The levels take the training wheels off: ${[1,2,3,4].map(l=>'<b>'+BLN[l]+'</b>: '+BDESC[l]).join(' ')} You move up a level once you get every step.</p>${bOverview()}
+ ${['A','B','C','D'].map(s=>`<div class="lbl">${SECN[s]}</div>`+C.filter(c=>c.s===s).map(c=>`<div class="row"><button data-bstart="${c.id}">T${c.t} ${esc(c.au)}: ${esc(c.title)}</button><span class="bprog">Level ${Math.min(BLV[c.id]||1,4)}${(BLV[c.id]||0)>=5?' ✓ mastered':''}${bStats(c.id)?' · '+bStats(c.id):''}</span></div>`).join('')).join('')}`;}
  const c=C.find(x=>x.id===B.id);if(B.lvl<3)bQs(c);
  const head=`<div class="row"><button data-bback="1">← All arguments</button><button data-bopen="${c.id}">Open full card</button></div>
  <h2>${esc(c.au)}: ${esc(c.title)}</h2><p class="src">${esc(c.w)}</p>
  <div class="row">${[1,2,3,4].map(l=>`<button class="${B.lvl===l?'ac':''}" data-blvl="${l}">${BLN[l]}</button>`).join('')}</div><p class="spec">${BDESC[B.lvl]}</p>
  ${B.lvl<=2?`<p><b>What the argument is trying to show:</b> ${esc(c.gist)}</p>`:''}`;
- if(B.lvl===4)return head+bFull(c);
- if(B.i>=B.run.length)return head+bSummary(c);
+ const hist=`<details class="card"><summary>Your history on this argument${bStats(c.id)?': '+bStats(c.id):''}</summary>${bHistory(c.id)}</details>`;
+ if(B.lvl===4)return head+bFull(c)+hist;
+ if(B.i>=B.run.length){const sm=bSummary(c);return head+sm+`<details class="card" open><summary>Your history on this argument: ${bStats(c.id)}</summary>${bHistory(c.id)}</details>`}
  const k=B.run[B.i];const s=c.steps[k];
  const prev=k?`<div class="lbl">The argument so far</div><ol>${c.steps.slice(0,k).map((x,j)=>`<li class="${B.res[j]?'b'+B.res[j]:''}">${esc(x)}</li>`).join('')}</ol>`:'';
  const prog=`<p class="bprog">Step ${B.i+1} of ${B.run.length}${B.run.length<c.steps.length?' (redoing the steps you missed)':''}</p>`;
@@ -1041,10 +1055,12 @@ function build(){
  else{body+=`${BOUT}<div class="lbl">The step</div><p class="${B.res[k]?'b'+B.res[k]:''}">${esc(s)}</p>
   <div class="row"><button data-bmark="ok">Got it</button><button data-bmark="part">Partly</button><button data-bmark="miss">Missed</button></div><p class="spec">${B.res[k]?'Marked. Change it if you disagree, or go on.':'Mark yourself honestly, then go on.'}</p>
   <div class="row"><button id="bretry">↺ Retry this step (step hidden again)</button>${B.res[k]?'<button id="bnext">Next step →</button>':''}</div>`;}
- return head+prev+body+'</div>';}
-function bSummary(c){const all=c.steps.map((_,k)=>k);const miss=all.filter(k=>B.res[k]&&B.res[k]!=='ok');const done=all.every(k=>B.res[k]==='ok');
+ return head+prev+body+'</div>'+hist;}
+function bSummary(c){if(!B.logged){const r=B.run.map(k=>B.res[k]||'miss');const ok=r.filter(x=>x==='ok').length,part=r.filter(x=>x==='part').length,miss=r.length-ok-part;
+ B.score=(ok+part*.5)/r.length;bLog(c.id,{lvl:B.lvl,n:r.length,ok,part,miss,tries:Object.values(B.att).reduce((a,b)=>a+b,0),score:B.score,redo:B.redo});B.logged=true}
+ const all=c.steps.map((_,k)=>k);const miss=all.filter(k=>B.res[k]&&B.res[k]!=='ok');const done=all.every(k=>B.res[k]==='ok');
  if(done){BLV[c.id]=Math.max(BLV[c.id]||1,B.lvl+1);LS.set('blv',BLV);}
- return `<div class="card"><h3>${done?'Every step: level '+B.lvl+' done.':'Round done.'}</h3><ol>${c.steps.map((x,j)=>`<li class="${B.res[j]?'b'+B.res[j]:''}">${esc(x)}</li>`).join('')}</ol>
+ return `<div class="card"><h3>${done?'Every step: level '+B.lvl+' done.':'Round done.'} Score this round: ${pct(B.score)}</h3><p class="spec">Score = got it (full) + partly (half), over the steps in this round${B.redo?' (a redo round)':''}. Checks with Claude: ${Object.values(B.att).reduce((a,b)=>a+b,0)}.</p><ol>${c.steps.map((x,j)=>`<li class="${B.res[j]?'b'+B.res[j]:''}">${esc(x)}</li>`).join('')}</ol>
  <p class="spec">Green = got it, yellow = partly, red = missed.</p><div class="row">
  ${miss.length?`<button data-bredo="${miss.join(',')}">Redo the ${miss.length} step${miss.length>1?'s':''} I didn't get</button>`:''}
  ${done&&B.lvl<4?`<button data-blvl="${B.lvl+1}">Take off training wheels: level ${B.lvl+1} →</button>`:''}
@@ -1060,7 +1076,7 @@ function bFull(c){const f=B.full;
 async function bCheck(){const c=C.find(x=>x.id===B.id);const k=B.run[B.i];const ans=BDRAFT.trim();if(!ans||BBUSY||!SAMPLE)return;BBUSY=true;BOUT='<p>Checking…</p>';render();
  const prompt=`${PROF}\n${BSCRUT[B.lvl]}\nThe student is rebuilding an argument step by step from memory. Judge ONLY whether their answer gets THIS step; do not penalise them for not including later steps. Give NO numeric score.\nArgument: ${c.au}, ${c.w}: ${c.title}\nSteps before this one (shown to the student): ${c.steps.slice(0,k).map((s,j)=>(j+1)+'. '+s).join(' ')||'(none: this is the first step)'}\nTHIS step (${k+1}): ${c.steps[k]}\nStudent's answer: """${ans}"""\nReturn JSON: {"verdict":"correct"|"partly"|"missed","feedback":string (1-2 sentences in plain words: what they got, what was wrong or missing),"fix":string (the one thing to remember about this step, or empty),"nudge":string (only if not correct: one Socratic question or pointer toward what is missing or wrong, WITHOUT stating the missing content, its key term or its example; empty if correct)}`;
  try{const r=await SAMPLE.json(prompt,{modelTier:'default'});const lab={correct:'✓ Got it',partly:'◐ Partly',missed:'✗ Missed'}[r.verdict]||esc(r.verdict);
-  const v={correct:'ok',partly:'part',missed:'miss'}[r.verdict]||'part';B.tries=(B.tries||0)+1;
+  const v={correct:'ok',partly:'part',missed:'miss'}[r.verdict]||'part';B.tries=(B.tries||0)+1;B.att=B.att||{};B.att[k]=(B.att[k]||0)+1;
   const full=`<div class="card"><b>${lab}</b>${B.tries>1?` <span class="spec">(attempt ${B.tries})</span>`:''}<p>${esc(r.feedback)}</p>${r.fix?`<p><b>Remember:</b> ${esc(r.fix)}</p>`:''}<p class="src">You wrote: ${esc(ans)}</p></div>`;
   if(v==='ok'){B.res[k]=B.tries>1?'part':'ok';BOUT=full+(B.tries>1?'<p class="spec">Marked yellow because it took more than one try, so it comes back in "redo". Change it if you like.</p>':'');B.shown=true;BDRAFT='';B.pending=null}
   else{B.res[k]=v;B.pending=full;BOUT=`<div class="card"><b>${lab}</b> <span class="spec">(attempt ${B.tries})</span><p>${esc(r.nudge||'Not quite. Think again about what this step has to establish.')}</p><p class="spec">Edit your answer above and check again, or show the step.</p></div>`}}
@@ -1070,8 +1086,9 @@ async function bFullCheck(){const c=C.find(x=>x.id===B.id);const ans=BDRAFT.trim
  const prompt=`${PROF}\n${BSCRUT[4]}\nGive NO numeric score.\nArgument: ${c.au}, ${c.w}: ${c.title}\nClaim: ${c.claim}\nReference steps:\n${c.steps.map((s,j)=>(j+1)+'. '+s).join('\n')}\nStudent's reconstruction from memory: """${ans}"""\nReturn JSON: {"verdict":"correct"|"partly"|"missed","missing":[numbers of reference steps that are absent or wrong in the student's version],"feedback":string (2-4 sentences: what holds up, what is missing or wrong, and any problem with the order or the logical links),"fix":string (the single most important thing to fix)}`;
  try{const r=await SAMPLE.json(prompt,{modelTier:'default'});const lab={correct:'✓ Solid',partly:'◐ Partly there',missed:'✗ Not yet'}[r.verdict]||esc(r.verdict);
   B.last=ans;B.full={checked:true,verdict:r.verdict,missing:Array.isArray(r.missing)?r.missing.map(Number):[]};
+  {const n=c.steps.length,m=B.full.missing.filter(x=>x>=1&&x<=n).length;B.full.score=(n-m)/n;bLog(c.id,{lvl:4,n,ok:n-m,part:0,miss:m,tries:(B.ftries=(B.ftries||0)+1),score:B.full.score})}
   if(r.verdict==='correct'&&!B.full.missing.length){BLV[c.id]=5;LS.set('blv',BLV)}
-  BOUT=`<div class="card"><b>${lab}</b><p>${esc(r.feedback)}</p>${r.fix?`<p><b>Fix first:</b> ${esc(r.fix)}</p>`:''}<p class="src">You wrote: ${esc(ans)}</p></div>`;BDRAFT=''}
+  BOUT=`<div class="card"><b>${lab}</b> <span class="spec">· ${pct(B.full.score)} of steps present (attempt ${B.ftries})</span><p>${esc(r.feedback)}</p>${r.fix?`<p><b>Fix first:</b> ${esc(r.fix)}</p>`:''}<p class="src">You wrote: ${esc(ans)}</p></div>`;BDRAFT=''}
  catch(e){BOUT='<p>Could not check ('+esc(e&&e.code||'error')+'). Compare with the argument below.</p>';B.full={checked:false}}
  BBUSY=false;render()}
 function bindBuild(){const A=$('#app');
