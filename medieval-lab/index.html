@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Medievals from scratch</title>
+<meta name="claude:search" content="An interactive tutorial that builds medieval philosophy from everyday examples: Augustine on evil, eternal and temporal law, the good will and foreknowledge; Anselm’s ontological argument and Gaunilo’s island; Aquinas’ five ways, divine simplicity and analogy; Avicenna’s floating man; Maimonides on perplexity, negative attributes, the one God and prophecy; and Porete’s annihilated soul. You answer questions, sort examples and work through guided explanations with hints, with Claude giving gentle feedback.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#15192a,#e9eaf0);--mute:light-dark(#5b6075,#a3a8bb);--band:light-dark(#1c2541,#1a2240);--bandink:#f3f1ea;
+--acc:light-dark(#b97a00,#f2b636);--sup:light-dark(#2f6f6e,#6fc4c1);--card:light-dark(#f4f5f9,#181c28);--line:light-dark(#d8dbe6,#2c3244);
+--ok:light-dark(#2e7d4a,#7fd8a0);--bad:light-dark(#b23a2e,#ff9d90);--half:light-dark(#9a6a00,#f0c36a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+button,input,textarea{font:inherit}
+.band{background:var(--band);color:var(--bandink)}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header .wrap{padding-top:22px;padding-bottom:18px}
+h1{font:400 clamp(32px,6vw,48px)/1.05 "DM Serif Display",serif;margin:0 0 6px}
+.lede{font-size:17px;max-width:62ch;margin:0;opacity:.92}
+nav.ls{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}
+nav.ls button{flex:none;background:transparent;color:var(--bandink);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 14px;min-height:44px;font:500 14px Inter,sans-serif;cursor:pointer}
+nav.ls button.on{background:var(--acc);border-color:var(--acc);color:#15192a}
+nav.ls button small{opacity:.8;margin-left:4px}
+main .wrap{padding-top:22px;padding-bottom:80px}
+h2{font:400 30px/1.1 "DM Serif Display",serif;margin:0 0 4px}
+.src{font:500 14px Inter,sans-serif;color:var(--sup);margin:0 0 8px}
+.goal{color:var(--mute);margin:0 0 14px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 20px}.prog i{display:block;height:100%;background:var(--acc)}
+.step{padding:12px 0 14px;border-top:1px solid var(--line)}
+.step.past{opacity:.86}
+.step .q{font-weight:600;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt,.bin,.btn{text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;min-height:44px;cursor:pointer;font:16px/1.4 "Source Serif 4",serif}
+.opt:hover,.bin:hover{border-color:var(--sup)}
+.opt.wrong{border-color:var(--bad);opacity:.7;cursor:default}.opt.right{border-color:var(--ok);background:light-dark(#eaf6ee,#16261d)}
+.btn{display:inline-flex;align-items:center;font:600 15px Inter,sans-serif;background:var(--band);color:var(--bandink);border-color:var(--band)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fb{margin:10px 0 0;padding:10px 14px;border-radius:10px;border-left:4px solid var(--sup);background:var(--card)}
+.fb.no{border-color:var(--bad)}.fb.ok{border-color:var(--ok)}.fb.half{border-color:var(--half)}
+.name{background:var(--band);color:var(--bandink);border-radius:14px;padding:16px 18px}
+.name .lab{font:600 12px Inter,sans-serif;color:var(--acc);margin:0 0 4px}
+.name h3{font:400 26px/1.15 "DM Serif Display",serif;margin:0 0 8px}
+.name .plain{margin:10px 0 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.2);font-style:italic}
+.name b{color:#fff}
+textarea{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:110px}
+input.blank{width:9em;font-size:16px;padding:4px 8px;border:none;border-bottom:2px solid var(--acc);background:transparent;color:var(--ink)}
+input.blank.ok{border-color:var(--ok)}input.blank.no{border-color:var(--bad)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.item{font-size:18px;font-weight:600;margin:4px 0 12px;padding:12px 14px;border:1.5px dashed var(--acc);border-radius:10px}
+.bins{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.bins.grid{grid-template-columns:1fr 1fr}
+.tally{font:500 13px Inter,sans-serif;color:var(--mute)}
+.mini{font-size:15px;color:var(--mute)}
+details.past summary{cursor:pointer;color:var(--mute);font:500 14px Inter,sans-serif}
+.home{display:grid;gap:10px;margin-top:16px}
+.lcard{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;color:var(--ink);min-height:44px}
+.lcard:hover{border-color:var(--acc)}.lcard .n{font:400 28px "DM Serif Display",serif;color:var(--acc);width:1.4em}
+.lcard b{display:block;font-size:18px;color:var(--ink)}.lcard span{color:var(--mute);font-size:15px}.lcard em{font:600 14px Inter,sans-serif;font-style:normal;color:var(--sup);white-space:nowrap}
+.ask{margin-top:28px;padding:14px;border-radius:12px;background:var(--card)}
+.ask .log div{margin:8px 0;white-space:pre-wrap}.ask .log .u{font-weight:600}
+.ask input{flex:1;font-size:16px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+/* figures */
+.g2{display:grid;grid-template-columns:minmax(0,.8fr) 1fr 1fr;gap:6px;margin:12px 0;font:14px/1.35 Inter,sans-serif}
+.g2 .gh{font-weight:600;color:var(--mute);align-self:end;padding:4px}.g2 .side{align-self:center}
+.g2 .gc{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px;min-height:86px}
+.g2 .gc.p{border-color:var(--acc)}.g2 .gc.s{border-color:var(--sup)}.g2 small{color:var(--mute)}
+.tree{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:12px 0;font:15px Inter,sans-serif}
+.tree span{background:var(--card);border:1.5px solid var(--sup);border-radius:8px;padding:4px 10px}.tree span.hot{border-color:var(--acc);font-weight:600}.tree i{color:var(--mute);font-size:13px;padding-left:12px}.tree .ft{border-style:dashed;border-color:var(--line)}
+.chg{display:flex;align-items:center;gap:10px;margin:12px 0 6px}.chg .box{flex:1;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px 8px;font:600 16px Inter,sans-serif}.chg .arr{font-size:28px;color:var(--acc)}.chg small{font-weight:400;color:var(--mute)}
+.chg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px;font:14px Inter,sans-serif}.chg3 div{padding:8px;border-radius:8px;background:var(--card)}
+.st{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:14px;align-items:center;margin:12px 0}.st svg{width:100%}.st .fig{fill:var(--acc);stroke:var(--acc)}.st .ped{fill:var(--line)}.st ul{margin:0;padding-left:18px}
+@media(max-width:520px){.st{grid-template-columns:1fr}.st svg{max-width:120px}}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:6px;margin:12px 0}
+.ladder div{background:var(--card);border-radius:10px;padding:10px;border-top:4px solid var(--sup);font:14px/1.4 Inter,sans-serif}.ladder div:nth-child(2){border-color:var(--acc)}.ladder div:nth-child(3){border-color:var(--band)}
+.ladder b{display:block}.ladder span{display:block;margin:4px 0}.ladder small{color:var(--mute)}
+.nest{margin:12px 0;font:14px/1.35 Inter,sans-serif}.nest>div{border:2px solid var(--acc);border-radius:16px;padding:10px}.nest .n2{border:2px solid var(--sup);border-radius:14px;padding:10px;margin-top:8px}.nest .n1{border:2px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}.nest small{color:var(--mute)}
+.cap{font-size:15px;color:var(--mute);margin:4px 0}
+.spec{margin:16px 0 8px}.spec .bar{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--line),var(--acc))}
+.spec .ends{display:flex;justify-content:space-between;font:600 13px Inter,sans-serif;margin-top:4px}.spec .ends span:last-child{text-align:right}.spec small{font-weight:400;color:var(--mute)}
+.spec .pts{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px;font:14px Inter,sans-serif}
+.spec .pts li{padding-left:calc(var(--x) * .8);position:relative}.spec .pts li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:6px}
+.hero-map{margin:16px 0 4px;background:var(--band);color:var(--bandink);border-radius:14px;padding:6px 14px 12px}
+.hero-map .spec .bar{background:linear-gradient(90deg,rgba(255,255,255,.25),var(--acc))}.hero-map .spec small{color:rgba(243,241,234,.75)}
+@media(prefers-reduced-motion:no-preference){.step.cur.anim{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.fig{width:100%;max-width:420px;display:block;margin:12px 0}.fig .vd{fill:var(--card);stroke:var(--line)}.fig .tr{stroke:var(--line);stroke-dasharray:3 4}.fig .at{fill:var(--sup)}.fig .at.hot{fill:var(--acc)}.fig .sw{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:5 4}.fig .lb{fill:var(--mute);font:12px Inter,sans-serif}
+.tl{display:flex;gap:4px;margin:12px 0 4px;font:14px/1.35 Inter,sans-serif}.tl .seg{flex:1;padding:12px 10px;border-radius:10px;text-align:center}.tl .life{background:var(--sup);color:#fff}.tl .dead{background:var(--card);border:1.5px dashed var(--line)}.tl small{opacity:.85}
+.tree3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px;margin:12px 0;font:14px/1.4 Inter,sans-serif}.tree3 div{background:var(--card);border-radius:10px;padding:10px;border-top:4px solid var(--ok)}.tree3 div:nth-child(2){border-color:var(--half)}.tree3 div:nth-child(3){border-color:var(--bad)}.tree3.four div{border-color:var(--sup)}.tree3 b,.tree3 span{display:block}.tree3 span{margin:4px 0}.tree3 small{color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0;font:14px/1.4 Inter,sans-serif}.two div{border-radius:12px;padding:12px}.two .in{background:var(--sup);color:#fff}.two .out{background:var(--card);border:1.5px solid var(--line)}.two b,.two span{display:block}.two span{margin:4px 0}.two small{opacity:.85}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:6px;margin:12px 0;font:14px/1.4 Inter,sans-serif}.moves div{background:var(--card);border-radius:10px;padding:10px;border-left:4px solid var(--line)}.moves div:nth-child(2){border-color:var(--acc)}.moves div:nth-child(3){border-color:var(--bad)}.moves b,.moves span{display:block}.moves small{color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;font:14px/1.35 Inter,sans-serif}.flow span{background:var(--card);border-radius:10px;padding:8px 10px;border:1.5px solid var(--line)}.flow span:last-child{border-color:var(--acc)}.flow i{color:var(--acc);font-style:normal;font-size:20px}.flow small{color:var(--mute)}
+.schools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;padding:14px;font:14px/1.45 Inter,sans-serif}.schools div{background:rgba(255,255,255,.07);border-radius:12px;padding:12px;border-top:4px solid var(--acc)}.schools b{display:block;font:400 22px "DM Serif Display",serif;margin-bottom:4px}.schools .goal2{grid-column:1/-1;text-align:center;border:none;background:transparent;font-size:15px}
+.parts{margin:8px 0;padding-left:0;list-style:none}.parts li{padding:8px 12px;border-left:3px solid var(--line);margin:6px 0}.parts li.ok{border-color:var(--ok)}.parts li.half{border-color:var(--half)}.parts li.no{border-color:var(--bad)}.parts .yo{color:var(--mute);font-size:15px}
+.hint{font-style:italic;color:var(--sup);margin:6px 0}
+.fig .sq{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.fig .gr{stroke:var(--line);stroke-dasharray:3 3}.fig .dg{fill:var(--acc);fill-opacity:.18;stroke:var(--acc);stroke-width:2}
+.dline{margin:12px 0;font:14px/1.35 Inter,sans-serif;border-radius:12px;overflow:hidden;border:1.5px solid var(--line)}.dline>div{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;padding:9px 12px}.dline .hd{background:var(--band);color:#fff;font-weight:600}.dline .sg.d{background:color-mix(in srgb,var(--acc) 30%,var(--card))}.dline .sg.c{background:color-mix(in srgb,var(--acc) 14%,var(--card))}.dline .sg.b{background:var(--card)}.dline .sg.a{background:color-mix(in srgb,var(--line) 45%,var(--card))}.dline .cut{display:block;text-align:center;font-size:12px;color:var(--mute);padding:3px;border-top:2px dashed var(--acc);border-bottom:2px dashed var(--acc)}
+.schools{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><h1>The Medievals from scratch</h1>
+<p class="lede">Augustine, Anselm, Aquinas, Avicenna, Maimonides and Porete, built step by step from everyday cases. You reason your way to each move first; then you get the text’s own words and terms. Wrong answers get corrected on the spot.</p>
+<nav class="ls" id="ls"></nav></div></header>
+<main><div class="wrap" id="app"><p>Loading…</p></div></main>
+<script>
+// Step kinds: say, ask (multiple choice), sort, name (term revealed), fill,
+// guided (an open question walked through part by part, with hints), type (rebuild it alone; graded gently).
+const TITLE='The Medievals from scratch';
+const FIG={
+twoevils:`<div class="two"><div class="out"><b>Suffering evil</b><span>punishment, pain, loss</span><small>God does cause this, justly. Just punishment is good.</small></div><div class="in"><b>Doing evil</b><span>sinning, evildoing</span><small>God is not its cause. Each evildoer is the author of his own evil deed.</small></div></div>`,
+laws:`<div class="two"><div class="in"><b>Eternal law</b><span>“that by which it is just that all things be perfectly ordered”</span><small>unchangeable · the highest reason · the source of whatever is just in human law</small></div><div class="out"><b>Temporal law</b><span>the law of a city or people</span><small>just, but can justly change with the people · permits lesser evils · works by the fear of losing temporal things</small></div></div>`,
+goods3:`<div class="tree3"><div><b>Great goods</b><span>the virtues (justice, prudence…)</span><small>no one can use them badly</small></div><div><b>Middle goods</b><span>the powers of the soul, above all <b>free will</b></span><small>can be used well or badly</small></div><div><b>Least goods</b><span>bodily beauty, bodily goods</span><small>can be used well or badly; the lowest</small></div></div>`,
+anselm:`<div class="flow"><span>God = “something than which nothing greater can be thought”</span><i>→</i><span>the fool understands the phrase, so it is <b>in his understanding</b></span><i>→</i><span>suppose it is <b>only</b> in the understanding</span><i>→</i><span>then a greater can be thought: the same thing existing <b>in reality too</b></span><i>→</i><span>contradiction: the greatest would not be the greatest</span><i>→</i><span>so it exists in the understanding <b>and in reality</b></span></div>`,
+ways:`<div class="ladder"><div><b>1 · Motion</b><span>whatever is moved is moved by another</span><small>→ a first unmoved mover</small></div><div><b>2 · Efficient cause</b><span>nothing causes itself; no infinite chain</span><small>→ a first efficient cause</small></div><div><b>3 · Possibility and necessity</b><span>if everything could not-be, once nothing was</span><small>→ a being necessary of itself</small></div><div><b>4 · Gradation</b><span>more and less good, true, noble</span><small>→ a maximum, cause of all perfection</small></div><div><b>5 · Governance</b><span>mindless things act for ends</span><small>→ an intelligence directing them, as the archer the arrow</small></div></div><p class="cap">Each ends: “and this everyone calls God.”</p>`,
+routes:`<div class="tree3"><div><b>Causality</b><span>God is the cause of all creatures</span><small>so God is</small></div><div><b>Negation (removal)</b><span>God is not any of the things caused: not a body, not changing, not composite</span><small>what God is not</small></div><div><b>Eminence (excess)</b><span>not because God lacks anything, but because he exceeds it</span><small>every perfection in creatures exists in God in a higher way</small></div></div>`,
+names:`<div class="tree3"><div><b>Univocal</b><span>same meaning for God and us</span><small>✗ God’s wisdom isn’t a quality alongside his being, as ours is</small></div><div><b>Purely equivocal</b><span>totally unrelated meanings, like “bank”</span><small>✗ then we could know nothing about God from creatures</small></div><div><b>Analogical</b><span>related meanings, by proportion: “healthy” of an animal, medicine and urine</span><small>✓ said of God and creatures by the creature’s relation to God as cause</small></div></div>`,
+floating:`<div class="flow"><span>created all at once, fully formed</span><i>→</i><span>sight veiled</span><i>→</i><span>falling in air or a void, feeling no air</span><i>→</i><span>limbs spread apart, not touching</span><i>→</i><span>senses <b>nothing</b>, not even his body</span><i>→</i><span>still affirms <b>“I exist”</b></span></div>`,
+proph:`<div class="tree3"><div><b>Rational faculty only</b><span>the overflow reaches the intellect, not the imagination</span><small>men of science, who reason</small></div><div><b>Imaginative faculty only</b><span>reaches the imagination, with a defective intellect</span><small>statesmen, lawgivers, diviners, dreamers, soothsayers</small></div><div><b>Both</b><span>first to the intellect, then to the imagination, both perfect</span><small>prophets</small></div></div>`,
+views:`<div class="ladder"><div><b>1 · The multitude</b><span>God chooses whomever he wishes, learned or ignorant, old or young</span><small>prophecy = pure gift</small></div><div><b>2 · The philosophers</b><span>prophecy is a natural perfection: anyone fully prepared <b>must</b> prophesy</span><small>prophecy = pure achievement</small></div><div><b>3 · Our Law</b><span>like the philosophers, with one difference: God can withhold it from someone prepared</span><small>like a miracle · Maimonides’ view</small></div></div>`,
+stages:`<div class="ladder"><div><b>1</b><span>keeps the commandments</span></div><div><b>2</b><span>goes beyond them, gives up the world, mortifies nature</span></div><div><b>3</b><span>loves doing works of perfection, then gives up even the will that loved them</span></div><div><b>4</b><span>delights in love and contemplation; thinks this the highest (it isn’t)</span></div><div><b>5</b><span>sees her own nothingness and God’s goodness; gives back her will</span></div><div><b>6</b><span>annihilated: sees neither herself nor God; God sees himself in her</span></div><div><b>7</b><span>glory, after death</span></div></div>`
+};
+const L=[
+{id:'aug1',t:'Where does evil come from? (Augustine I)',src:'Augustine, On Free Choice of the Will I.1–5, I.11, I.16; II.1–2',goal:'By the end you can explain the faith-and-reason method of Augustine and Evodius, the two senses of “evil,” why God isn’t the cause of evildoing, and what evildoing is (inordinate desire).',steps:[
+{k:'say',t:`<b>The setting.</b> On Free Choice of the Will is a dialogue between <b>Augustine</b> and his friend <b>Evodius</b>, written soon after Augustine’s conversion. Augustine had spent years as a <b>Manichee</b>, a sect that explained evil by a second, evil power fighting the good God. He knows this question can drive a thinker into heresy.`},
+{k:'say',t:`Evodius opens: <b>“Tell me, please, whether God is not the cause of evil?”</b> Here is the puzzle in plain terms. Christians believe (1) God made everything, (2) God is wholly good, and (3) evil exists. If God made everything, did God make evil?`},
+{k:'ask',q:'Augustine first splits the word “evil” in two. Which two senses?',o:[
+['Doing evil (evildoing, sin) and suffering evil (punishment, harm)',1,'Yes (I.1). Someone who does evil and someone who undergoes evil are in different situations.'],
+['Small evils and big evils',0,'The split is between <b>doing</b> evil and <b>suffering</b> evil.']]},
+{k:'ask',q:'Is God the cause of <b>suffering</b> evil?',o:[
+['Yes, in the form of just punishment, which is itself good, because it is just',1,'Right. God is just, so he punishes the wicked; the punishment is bad for the one who suffers it but good as justice.'],
+['No, never',0,'Augustine says yes: God justly punishes, and a just punishment is good. What God doesn’t cause is <b>doing</b> evil.']]},
+{k:'say',t:FIG.twoevils+`So who causes <b>evildoing</b>? Augustine: <b>each evildoer is the author of his own evil deeds</b>. It can’t be learned from a teacher either: learning is good, so evil can’t be “taught.” Evildoing has its source in the person.`},
+{k:'ask',q:'Evodius pushes back (I.2): our souls come from God. If we sin, and our souls are from God, isn’t God at least indirectly the author of sin? How does Augustine react?',o:[
+['He admits it is a hard question that once threw him into the Manichees’ errors, and proposes to proceed by holding firmly what faith teaches while seeking to understand it',1,'Yes. This is their method: they <b>believe</b> God made all things and isn’t the author of sin, and now seek to <b>understand</b> how that can be.'],
+['He says the question is meaningless',0,'He takes it very seriously: it once drove him into heresy. They will hold the faith and seek to understand it.']]},
+{k:'fill',q:'Augustine’s motto, from Isaiah 7:9 (in the old Latin): “Unless you ___, you will not ___.”',a:['believe','understand']},
+{k:'say',t:`This shows most clearly at the start of Book II. Augustine asks Evodius: <b>are you certain God exists?</b> Evodius: <b>“I believe it, I don’t know it.”</b> Augustine doesn’t say “then just believe.” He leads Evodius through a long rational proof (from existing, living and understanding up to an unchangeable truth higher than our minds), so that what he believes he may also <b>understand</b>.`},
+{k:'ask',q:'So what is the relationship between <b>faith and reason</b> in their inquiry?',o:[
+['Faith comes first and sets the starting point and the goal; reason then works to understand what is believed, and that understanding is the aim. They aren’t rivals: reason confirms and deepens faith',1,'Yes. Later Anselm calls this <b>“faith seeking understanding.”</b> Faith isn’t a stopping point; understanding is the reward.'],
+['Reason replaces faith',0,'Faith comes first; reason seeks to understand what faith holds. Reason doesn’t replace faith; it fulfils it.'],
+['Faith makes reason unnecessary',0,'Then they wouldn’t argue at all. They believe in order to understand.']]},
+{k:'name',term:'Believe in order to understand',def:'Augustine and Evodius begin from what faith teaches (God made all things; God is good and not the author of sin) and use <b>reason to understand</b> it. Faith is the starting point and guide; understanding is the goal. Evodius: “I believe it, I don’t know it” → Augustine proves it, so that belief becomes understanding.',plain:'“Start by believing; then reason your way to understanding what you believe.”'},
+{k:'say',t:`<b>What is evildoing?</b> (I.3–4). Evodius tries: adultery is evil <b>because the law forbids it</b>.`},
+{k:'ask',q:'What is wrong with “evil because forbidden”? (Compare the Euthyphro.)',o:[
+['It has the order backwards: adultery isn’t evil because it is forbidden; it is forbidden because it is evil',1,'Yes. Like the Euthyphro: the law (or the gods) responds to what is evil; it doesn’t make it evil.'],
+['Nothing is wrong with it',0,'Augustine: it is forbidden because it is evil, not evil because forbidden. The Euthyphro point again.']]},
+{k:'ask',q:'Evodius next: adultery is evil because you wouldn’t want it done to you. Augustine’s counterexample?',o:[
+['A man who would gladly let others have his wife so he could have theirs: he’d be willing to suffer it, yet it is still evil',1,'Right. So that test fails too.'],
+['There isn’t one',0,'Someone might happily swap wives; it’s still adultery and still evil.']]},
+{k:'ask',q:'Finally Evodius finds it: what makes adultery evil?',o:[
+['The lust (libido) behind it: an inordinate, disordered desire',1,'Yes. The evil lies in the inner desire, not in the outward act or the law.'],
+['The scandal',0,'It is the <b>lust</b>, libido, inordinate desire, inside the adulterer.']]},
+{k:'ask',q:'Test case: a slave kills his master because he fears being tortured. He wants to live without fear, and wanting that seems fine. Is it lust? What is Augustine’s sharper definition?',o:[
+['Lust is <b>the love of things that one can lose against one’s will</b>. Good people also want to live without fear, but they don’t love things that can be taken away; the bad cling to such things and do wrong to keep them',1,'Yes (I.4). Good and bad people want similar things; the difference is what they love and how. The bad love the losable.'],
+['Lust only means sexual desire',0,'Augustine defines libido broadly: the love of things one can lose against one’s will (life, safety, money, honor). That disordered love is the root of evildoing.']]},
+{k:'name',term:'Libido / cupiditas (inordinate desire)',def:'The root of every evildoing: <b>the love of things that one can lose against one’s will</b>, temporal things like wealth, the body, honor, even bodily life. Evildoing is <b>turning away from eternal, unchangeable goods toward changeable ones</b> and treating them as if they were the highest (I.16).',plain:'lust = “loving things that can be taken from you, as if they were what matters most.”'},
+{k:'ask',q:'Augustine sums up (I.16): what do all evil deeds have in common?',o:[
+['Neglecting eternal things, which the mind enjoys through itself and can’t lose if it loves them, and pursuing temporal things, through the body, as if they were great and wonderful',1,'Yes. Every sin is a <b>turning away</b> from the unchangeable good toward the changeable. And this turning comes from the <b>free choice of the will</b>.'],
+['Harming other people',0,'The common feature is the turn: away from eternal goods, toward temporal goods loved as if supreme.']]},
+{k:'ask',q:'So why is God <b>not</b> the cause of sin?',o:[
+['Sin is the will’s own turning from the eternal good toward lower goods; God made the will good and gave it freely, but the turning is the will’s own act, not God’s',1,'Yes. Book II adds: the movement of turning away is a defect, and a defect comes from nothing, not from God. (Lesson 3.)'],
+['Because sin doesn’t exist',0,'Sin exists, but its cause is the will’s free turning away; God gives the will, not the misuse.']]},
+{k:'guided',q:'What is the relationship between faith and reason in Augustine and Evodius’ inquiry, and what is Augustine’s account of evildoing?',parts:[
+{p:'What is the opening question and the first distinction?',h:'Two kinds of evil.',m:'Is God the cause of evil? Augustine splits doing evil from suffering evil: God causes just punishment, not evildoing; each person is the author of his own evil deeds.'},
+{p:'How do faith and reason work together?',h:'Isaiah 7:9; Evodius on God’s existence.',m:'They hold by faith that God made all things and is not the author of sin, then seek to understand it by reason: “unless you believe, you will not understand.” Evodius believes God exists but doesn’t know it; Augustine leads him to understanding.'},
+{p:'Why isn’t adultery evil just because forbidden?',h:'Order of “because.”',m:'It is forbidden because evil, not evil because forbidden; and “you wouldn’t want it done to you” fails (wife-swapper).'},
+{p:'What is evildoing?',h:'Libido.',m:'Inordinate desire: loving things one can lose against one’s will; evildoing is turning from eternal goods to temporal ones as if they were great.'},
+{p:'Where does the turning come from?',h:'Not God.',m:'From the free choice of the will; so God is not the cause of sin.'}],
+m:'Evodius asks whether God is the cause of evil. Augustine distinguishes doing evil from suffering evil: God causes just punishment, but each evildoer is the author of his own evil deeds. Their method is faith seeking understanding: they hold by faith that God made everything and is not the author of sin, and seek to understand it by reason (“unless you believe, you will not understand”); Evodius believes God exists, and Augustine leads him to understand it. Evildoing isn’t evil because the law forbids it; its evil lies in libido, inordinate desire, the love of things one can lose against one’s will. Every sin is a turning away from eternal goods toward temporal ones, and this comes from the will’s free choice, not from God.'},
+{k:'type',exam:1,q:'Rebuild it on your own: what is the relationship between faith and reason in Augustine and Evodius’ inquiry?',m:'They start from faith: they believe God created all things, is good, and is not the author of sin, and they use reason to understand what they believe, following Isaiah 7:9, “unless you believe, you will not understand.” Faith gives the starting point and the target; understanding is the goal. When Evodius admits he believes but does not know that God exists, Augustine does not stop at belief but gives a rational proof (from existence, life and understanding to an unchangeable truth above our minds) so that belief becomes understanding. Reason does not replace or compete with faith; it fulfils it. Anselm later calls this faith seeking understanding.'}]},
+
+{id:'aug2',t:'Two laws and the good will (Augustine II)',src:'Augustine, On Free Choice of the Will I.5–15',goal:'By the end you can define eternal and temporal law, explain why only the will can make the mind a slave of desire, define the good will, and show how the two laws support the account of good will.',steps:[
+{k:'say',t:`A puzzle (I.5). The law lets a man <b>kill an attacker in self-defense</b>, and a soldier kill an enemy. Yet the killer is acting from fear of losing his life, something he can lose against his will, the very definition of lust. So is the law <b>unjust</b>?`},
+{k:'ask',q:'Augustine’s answer: the law that permits this is just, but…',o:[
+['…it is a law for governing a people, which permits lesser evils to prevent greater ones; divine providence still punishes what it leaves unpunished',1,'Yes. A human law can be just even though it doesn’t punish every wrong; it does what is needed to keep a people in order.'],
+['…it is secretly unjust',0,'It is just, as a law for governing people: it permits lesser evils to prevent worse, while God’s providence judges the rest.']]},
+{k:'say',t:`That leads to a distinction between two kinds of law (I.6). Augustine’s example: a people that is <b>moderate, serious and devoted to the common good</b> may justly have a law letting it elect its own magistrates. If later it becomes <b>corrupt</b>, selling votes to scoundrels, a good man may justly take that right away and give power to a few good men.`},
+{k:'ask',q:'Both laws were just, though they say opposite things. What does that show about this kind of law?',o:[
+['It is just but changeable: what it rightly commands depends on the people and the time. Augustine calls it temporal law',1,'Yes. Temporal law can justly change. But it can only change justly if there is a standard of justice that doesn’t change.'],
+['Laws are arbitrary',0,'Both were just for their time. Temporal law is just but changeable, which points to an unchanging standard.']]},
+{k:'say',t:FIG.laws},
+{k:'name',term:'Eternal law vs. temporal law',def:'<b>Eternal law</b> is “the highest reason, which must always be obeyed,” by which the wicked deserve misery and the good a happy life; it is “that by which it is just that all things be perfectly ordered” (I.6). It is <b>unchangeable</b>. <b>Temporal law</b> is the law of a city: <b>just</b> but <b>changeable</b>, and nothing in it is just or lawful except what people have derived from the eternal law.',plain:'eternal law = “the never-changing order of justice”; temporal law = “a city’s rules, just only by copying it.”'},
+{k:'ask',q:'What does the eternal law require of a human being? Augustine looks at what sets us above animals (I.7–8).',o:[
+['Reason (mind) must rule the lower impulses and desires. When reason rules, a person is rightly ordered, which is what wisdom is',1,'Yes. The eternal law demands order: the higher ruling the lower. In us, mind over desire.'],
+['Desire must rule reason',0,'Order means the higher rules the lower: mind rules desire. That is wisdom.']]},
+{k:'say',t:`<b>What can make the mind a slave of desire?</b> (I.10–11). Augustine argues by elimination. Whatever could force the mind is either <b>superior</b> to it, <b>equal</b>, or <b>inferior</b>.`},
+{k:'sort',q:'Why can’t each one force a mind to serve lust?',b:['Something inferior (body, desire)','Something equal (another virtuous mind)','Something superior (God)'],items:[
+['It is weaker than the mind, and the weaker can’t overpower the stronger',0,'Lust is lower than a mind in control.'],
+['If it is virtuous, it wouldn’t; and if vicious, it’s weaker than a virtuous mind',1,'An equal good mind wouldn’t do it; a bad one is inferior.'],
+['It is just, and would never force a mind into vice',2,'God is good and just.']]},
+{k:'ask',q:'So what alone can make the mind a slave of desire?',o:[
+['Its own will, by free choice',1,'Yes (I.11). And being enslaved to lust is already a punishment: a disordered mind is miserable. That is how the eternal law punishes.'],
+['The devil',0,'Augustine’s conclusion: nothing but the mind’s own will and free choice.']]},
+{k:'say',t:`<b>The good will</b> (I.12). Augustine asks Evodius: do you have a will? Yes. And what is a <b>good will</b>? <b>“A will by which we desire to live rightly and honorably and to arrive at the highest wisdom.”</b>`},
+{k:'ask',q:'How valuable is a good will, compared to wealth, honors and bodily pleasures?',o:[
+['Far more valuable than all of them combined',1,'Yes. Evodius agrees he has something better than all the riches and pleasures in the world.'],
+['About the same',0,'Augustine: it is more valuable than all temporal goods put together.']]},
+{k:'fill',q:'And how hard is it to get? Augustine: “What is so much in the power of the ___ as the ___ itself?”',a:['will','will']},
+{k:'ask',q:'Why does that line matter?',o:[
+['Because to have a good will it is enough to will it. Unlike wealth or health, nothing outside can stop you or take it away against your will; you lose it only by willing to',1,'Yes (I.12). So the greatest good is entirely in our power. Compare Epictetus: what is “up to us.”'],
+['It means the will is weak',0,'It means the good will is the one thing wholly up to us: willing it is having it.']]},
+{k:'ask',q:'Augustine then shows the four cardinal virtues follow from a good will (I.13). Which description fits?',o:[
+['Prudence knows what to seek and avoid; courage despises losing what isn’t in our power; temperance restrains desire for such things; justice gives each its due. A good will loves itself above all losable things, so it has all four',1,'Yes. And the happy life is joy in true and certain goods; so whoever has a good will and loves it is happy.'],
+['The virtues are separate from the will',0,'All four flow from the good will: knowing, despising, restraining and giving due, all from loving the good will above losable things.']]},
+{k:'ask',q:'Everyone wants to be happy. Why then are so many unhappy (I.14)?',o:[
+['Because not everyone wants to live rightly, and only by living rightly (with a good will) is anyone happy. They want the result without willing the way to it',1,'Yes. Wanting happiness isn’t enough; you must will to live rightly.'],
+['Bad luck',0,'Happiness requires the good will, the will to live rightly, and many don’t want that, though they want happiness.']]},
+{k:'say',t:`<b>How the two laws fit the good will</b> (I.15). Temporal law has power only over <b>temporal things</b>: the body, freedom, family, city, honors, property, money. It punishes by <b>taking these away</b>, by fear of losing them. So who is subject to it?`},
+{k:'ask',q:'Who lives under temporal law, and who under eternal law?',o:[
+['Those who love temporal things are held by temporal law, through the fear of losing them; those with a good will, who love eternal things, live under the eternal law, and are happy by it. Temporal law is needed for the first group',1,'Yes. The good will is precisely the will that loves the eternal; the eternal law rewards it with happiness, while temporal law governs those attached to the losable.'],
+['Everyone equally under both',0,'Temporal law holds those who love temporal things (it threatens to take them); the eternal law makes the good-willed happy.']]},
+{k:'name',term:'The good will (bona voluntas)',def:'“A will by which we desire to live rightly and honorably and to reach the highest wisdom.” Worth more than all temporal goods; <b>wholly in our power</b> (“what is so much in the power of the will as the will itself?”); it brings the four virtues and happiness. It loves <b>eternal</b> things, so it lives under the <b>eternal law</b>, while those who love temporal things need <b>temporal law</b>.',plain:'good will = “wanting to live rightly: the one great good that is fully up to you.”'},
+{k:'guided',q:'What is Augustine’s distinction between eternal and temporal laws, and how does it contribute to his account of the human good will?',parts:[
+{p:'What is temporal law, and how does Augustine show it is changeable?',h:'Electing magistrates.',m:'The law of a people: just, but changeable; a moderate people may justly elect magistrates, and if corrupt, justly lose that right. It permits lesser evils (self-defense) to prevent greater ones.'},
+{p:'What is eternal law?',h:'Perfect order.',m:'The highest reason, “that by which it is just that all things be perfectly ordered”; unchangeable; whatever is just in temporal law is derived from it.'},
+{p:'What does it require in us, and what alone can upset it?',h:'Mind over desire.',m:'Reason ruling desire. Nothing superior, equal or inferior can force the mind to serve lust; only its own will can.'},
+{p:'What is the good will, and why is it in our power?',h:'“What is so much in the power of the will…”',m:'The will to live rightly and honorably and reach the highest wisdom; to have it, it is enough to will it; it is worth more than all temporal goods and brings the virtues and happiness.'},
+{p:'How do the laws map onto the will?',h:'Who loves what.',m:'Those who love temporal things are governed by temporal law, which works by the fear of losing them; those with a good will love eternal things, are subject to the eternal law, and are happy.'}],
+m:'Temporal law is the just but changeable law of a people: a sober people may justly elect magistrates, and a corrupt one justly lose that right; it permits lesser evils to prevent greater ones, and is just only insofar as it derives from the eternal law. Eternal law is the unchangeable highest reason, “that by which it is just that all things be perfectly ordered”; in us it requires reason to rule desire, and nothing can make the mind serve lust except its own will. The good will is the will to live rightly and reach the highest wisdom; it is worth more than all temporal goods and entirely in our power, since willing it is having it; it brings the virtues and happiness. Those who love temporal things are held by temporal law through fear of losing them; those with a good will love eternal things, live by the eternal law, and are happy.'},
+{k:'type',exam:1,q:'Rebuild it on your own: eternal vs temporal law, and Augustine’s account of the good will.',m:'Temporal law is the law of a city: just, but changeable with circumstances (a sober people may elect magistrates, a corrupt one rightly loses the right), and it permits lesser evils such as killing in self-defense; whatever is just in it comes from the eternal law. The eternal law is the highest, unchangeable reason by which it is just that all things be perfectly ordered; it requires the mind to rule desire, and only the mind’s own will can enslave it to lust. A good will is the will to live rightly and honorably and to reach the highest wisdom; it is worth more than all earthly goods and is completely in our power (“what is so much in the power of the will as the will itself?”), and from it come the four virtues and happiness. People who love temporal things are governed by temporal law, which threatens to take those things away; people of good will love eternal things and live under the eternal law.'}]},
+{id:'aug3',t:'Free will and God’s foreknowledge (Augustine III)',src:'Augustine, On Free Choice of the Will II.1–2, II.18–20; III.1–4',goal:'By the end you can explain why free will is a good even though we sin with it (great, middle, least goods), why the turn to evil comes from nothing and not from God, and how God’s foreknowledge leaves our will free.',steps:[
+{k:'say',t:`Book II opens with a new worry from Evodius: <b>if free will is what lets us sin, why did God give it to us?</b> Wouldn’t we be better off without it?`},
+{k:'ask',q:'Warm-up: a car lets you drive to the hospital, and also lets you drive drunk. Should cars never have been made?',o:[
+['No: a car is good because of the good it makes possible; the drunk driving is the driver’s misuse',1,'That is Augustine’s answer in miniature. Free will makes right living possible; the misuse is ours.'],
+['Yes, cars are bad',0,'The car makes many goods possible. The fault in drunk driving lies with the driver, not with the car or its maker.']]},
+{k:'ask',q:'Augustine’s first reason (II.1): could anyone be <b>justly rewarded or punished</b> without free will?',o:[
+['No: if we acted by necessity, punishment and reward would both be unjust. And without free will we couldn’t live rightly at all',1,'Yes. A right action needs to be done willingly; so free will is needed for living well, and it is a good.'],
+['Yes',0,'Praise, blame, reward and punishment all assume we chose freely. Without free will, no one could live rightly or deserve anything.']]},
+{k:'say',t:`But isn’t a good something you <b>can’t</b> misuse? Augustine sorts goods into three tiers (II.18–19).`+FIG.goods3},
+{k:'sort',q:'Which tier?',b:['Great good','Middle good','Least good'],items:[
+['Justice',0,'A virtue: no one uses justice badly.'],
+['The beauty of a body',2,'Can be misused, and is lowest.'],
+['Free will',1,'Can be used well or badly; without it, no virtue.'],
+['Prudence',0,'A virtue.'],
+['The power of the mind to reason and remember',1,'Powers of the soul are middle goods.'],
+['Hands',2,'Bodily goods: useful and misusable.']]},
+{k:'ask',q:'So: we can misuse our hands, and still nobody says God shouldn’t have given us hands. What follows for free will?',o:[
+['If even the least goods, which can be misused, are good gifts, then a middle good like free will, which we need for any virtue, is certainly a good gift',1,'Yes (II.18). The possibility of misuse doesn’t make something bad.'],
+['Free will is bad',0,'Hands can be misused and are still good. Free will is a higher good, necessary for virtue.']]},
+{k:'say',t:`<b>So where does evil come from?</b> (II.19–20). The will is a middle good. When it clings to the <b>unchangeable good</b>, which is common to all (truth, wisdom), the person is happy. When it <b>turns away</b> toward its own private good, toward external goods, or toward lower goods, it sins: <b>pride</b> (its own), <b>curiosity</b> (prying into what doesn’t concern it), <b>lust</b> (bodily pleasure).`},
+{k:'ask',q:'Is this <b>turning away</b> from God? God made the will, after all.',o:[
+['No. The turning is a defect, a falling away; every defect comes from nothing, and God isn’t its source. The turning is voluntary, from the will itself',1,'Yes. God gives the will (a good). Evil isn’t a thing God made; it is the will’s own movement away, a lack.'],
+['Yes, God made the will move',0,'Augustine: the turning is a defective movement, and defect comes from nothing. It is voluntary and so it is ours.']]},
+{k:'ask',q:'Augustine compares this movement to a stone falling (III.1). How is the will’s movement unlike the stone’s?',o:[
+['The stone’s fall is natural and not in its power, so it isn’t blameworthy; the will’s turning is in its power, so it is blameworthy',1,'Right. That’s why it’s called sin: it is voluntary. Otherwise it would be no more blameworthy than a falling stone.'],
+['It is exactly like the stone',0,'The stone can’t stop itself. The will can: its turning is voluntary, which is why it can be blamed.']]},
+{k:'name',term:'Evil as the will’s turning away',def:'Free will is a <b>middle good</b>: it can be used well or badly. Evil is not a thing but the will’s <b>turning away</b> from the unchangeable good toward lower, changeable goods (pride, curiosity, lust). That movement is a <b>defect</b>, and a defect comes from nothing, not from God. Being voluntary, it is blameworthy, unlike a stone’s fall.',plain:'evil = “the will freely turning from the highest good to lesser ones.”'},
+{k:'say',t:`<b>Book III: foreknowledge.</b> Evodius’ worry: God knows everything in advance. If God foreknew yesterday that I would sin today, then I <b>must</b> sin today; I can’t make God wrong. Then how is my sin free, and how can I be blamed?`},
+{k:'ask',q:'Warm-up: you know your best friend so well that you know she’ll order the chocolate cake when the waiter comes. She does. Did your knowing <b>make</b> her order it?',o:[
+['No: she chose it herself. My knowing was about her choice; it didn’t cause it',1,'That is Augustine’s key analogy (III.4): your foreknowledge doesn’t force anyone to act. Knowing something will happen is different from making it happen.'],
+['Yes',0,'Your knowing didn’t reach out and move her. She chose freely; you just knew what she’d choose.']]},
+{k:'ask',q:'Another: does your <b>remembering</b> something that happened yesterday make it happen?',o:[
+['No: memory knows the past without causing it',1,'Augustine: as memory doesn’t force past events, God’s foreknowledge doesn’t force future ones.'],
+['Yes',0,'Memory doesn’t cause the past. Likewise foreknowledge doesn’t cause the future.']]},
+{k:'ask',q:'Augustine’s sharper point (III.3): when God foreknows that you will sin, <b>what</b> exactly does he foreknow?',o:[
+['That you will sin <b>voluntarily</b>: he foreknows your will as a will. So what he foreknows is a free choice, and it will happen as a free choice',1,'Yes. If God foreknows a willing, then a willing is what happens. Foreknowledge doesn’t turn it into compulsion; it guarantees it is a will. “Your will would not be a will unless it were in your power.”'],
+['That you will be forced',0,'He foreknows your voluntary act. What is foreknown as voluntary happens voluntarily.']]},
+{k:'ask',q:'Augustine uses an example: God foreknows that you will be <b>happy</b>. Do you then become happy against your will?',o:[
+['No: you will be happy willingly. Foreknowledge of a future state doesn’t make it unwilled',1,'Right. The same holds for sin. And so God justly punishes sins he foreknows but doesn’t cause.'],
+['Yes',0,'Nobody becomes happy unwillingly. Foreknowledge doesn’t remove willingness.']]},
+{k:'name',term:'Foreknowledge and free will',def:'God’s <b>foreknowledge does not cause</b> what it foreknows, just as our foreknowledge of someone’s choice doesn’t force it, and memory doesn’t cause the past. God foreknows our <b>will as a will</b>: what he foresees is a free, voluntary act, and it happens as one. So God justly punishes sins he foresees but does not compel.',plain:'“Knowing what you’ll choose is not making you choose it.”'},
+{k:'guided',q:'How is human free will compatible with God’s foreknowledge, and how are sin and free will compatible with God’s goodness and power?',parts:[
+{p:'What is Evodius’ worry?',h:'If God knows I will sin…',m:'If God foreknows that I will sin, I must sin, so my sin is necessary, not free, and I can’t justly be blamed.'},
+{p:'What is Augustine’s analogy?',h:'Your own foreknowledge; memory.',m:'If you foreknow someone will sin, your knowing doesn’t force him; memory of the past doesn’t cause the past. Foreknowledge isn’t causation.'},
+{p:'What exactly does God foreknow?',h:'A will as a…',m:'Our will as a will: that we will sin voluntarily. So what happens is a voluntary act; God justly punishes what he foreknows but doesn’t compel.'},
+{p:'Why is free will a good even though we sin with it?',h:'Three tiers of goods.',m:'Without it we couldn’t live rightly or deserve reward or punishment; it is a middle good, usable well or badly, like hands (a lesser good) which we don’t regret having.'},
+{p:'Why is God not the cause of sin?',h:'Defect.',m:'Sin is the will’s turning from the unchangeable good to lower goods; that turning is a defect, from nothing, voluntary, unlike a stone’s natural fall.'}],
+m:'Evodius worries that if God foreknows I will sin, I sin necessarily. Augustine answers that foreknowledge doesn’t cause what it foreknows: your foreknowing someone’s sin doesn’t force him, and memory doesn’t cause the past. God foreknows our will as a will, so what he foresees is a voluntary act that happens voluntarily, and he justly punishes it. Free will itself is a good, a middle good that can be used well or badly; without it no one could live rightly or deserve reward or punishment, and just as we don’t regret having hands, we shouldn’t regret free will. Sin is the will’s voluntary turning from the unchangeable good toward lower goods, a defect that comes from nothing, not from God.'},
+{k:'type',exam:1,q:'Rebuild it on your own: what is Augustine’s account of evildoing, how is God not the cause of sin, and how are sin and free will compatible with God’s omnipotence and foreknowledge?',m:'God causes suffering evil (just punishment), not doing evil; each evildoer is author of his own deeds. Evildoing is inordinate desire (libido): loving things one can lose against one’s will, turning from eternal goods to temporal ones. Nothing can make the mind serve lust except its own will. Free will is a good, a middle good, needed to live rightly and for just reward and punishment, though it can be misused; the turning away is a defect from nothing, voluntary, so it comes from us, not God. God’s foreknowledge doesn’t cause our choices: as our foreknowledge doesn’t compel others and memory doesn’t cause the past, God foreknows our will as a will, so it remains free and God justly punishes.'}]},
+
+{id:'anselm',t:'That than which nothing greater can be thought (Anselm)',src:'Anselm, Proslogion 2–4; Gaunilo, On Behalf of the Fool; Anselm’s Reply',goal:'By the end you can reconstruct the ontological argument step by step, explain Gaunilo’s two objections and the lost island, and give Anselm’s replies.',steps:[
+{k:'say',t:`Anselm, an 11th-century monk, wanted <b>one single argument</b> that would prove God exists from nothing but the idea of God. He writes it as a prayer. He doesn’t seek to understand in order to believe: <b>“I believe in order to understand”</b> (the book’s original title: <i>faith seeking understanding</i>). That’s Augustine’s method again.`},
+{k:'say',t:`Step 1, the definition. Anselm says God is <b>“something than which nothing greater can be thought.”</b> Not “the greatest thing that exists,” but the thing you <b>can’t even imagine</b> anything greater than.`},
+{k:'ask',q:'Warm-up: think of the greatest pizza you can imagine. Now could you imagine one even better?',o:[
+['Probably yes: add a topping, make it bigger. There’s always a better pizza',1,'Right. For most things there is no “greatest that can be thought.” Anselm says God is the one thing for which there is. Remember this for Gaunilo.'],
+['No',0,'You can always add something. For pizzas, islands and most things, there’s no upper limit. Anselm claims God is that limit.']]},
+{k:'say',t:`Step 2, the fool. Psalm 14 says: <b>“The fool has said in his heart: there is no God.”</b> Anselm notices: when the fool hears the words “something than which nothing greater can be thought,” he <b>understands</b> them. And whatever we understand is <b>in our understanding</b> (in the mind), even if we don’t think it exists in reality.`},
+{k:'ask',q:'Anselm’s example: a painter plans a picture before painting it. Where is the picture before he paints it, and after?',o:[
+['Before: only in his understanding. After: in his understanding and in reality',1,'Yes. So there are two ways of being: in the understanding (in the mind) and in reality. The fool grants that God is at least in the understanding.'],
+['Nowhere before',0,'Before painting it, it exists in the painter’s understanding, not yet in reality. Afterward, in both.']]},
+{k:'say',t:`Step 3, the key move. Compare: the painting existing <b>only in the painter’s mind</b>, vs the painting existing <b>in his mind and on the wall</b>.`},
+{k:'ask',q:'Which is greater: something existing only in the mind, or the same thing existing in the mind and in reality?',o:[
+['In reality too: a real thing has everything the imagined one has, plus actual existence',1,'That is Anselm’s premise: existing in reality is greater than existing only in thought. (Later critics attack exactly this premise.)'],
+['They’re equal',0,'Anselm’s premise is that real existence adds greatness: a $100 bill in your wallet beats one you only imagine.']]},
+{k:'ask',q:'Now suppose that than which nothing greater can be thought exists <b>only</b> in the understanding. What can we then think?',o:[
+['The same thing existing in reality too, which would be greater. So we could think of something greater than “that than which nothing greater can be thought,” which is a contradiction',1,'Yes. That is the reductio: the assumption (it exists only in the mind) leads to an absurdity.'],
+['Nothing',0,'If it existed only in the mind, we could think of it existing in reality, which is greater. Then it wouldn’t be that than which nothing greater can be thought.']]},
+{k:'say',t:FIG.anselm+`<b>Proslogion 2:</b> “Therefore, without doubt, something than which a greater cannot be thought exists both in the understanding and in reality.”`},
+{k:'name',term:'The ontological argument (Proslogion 2)',def:'(1) God is <b>something than which nothing greater can be thought</b>. (2) Even the fool understands this, so it exists <b>in the understanding</b>. (3) Existing <b>in reality</b> as well is greater than existing in the understanding alone. (4) If it existed only in the understanding, something greater could be thought, a contradiction. (5) So it exists <b>in reality</b>. It is a <b>reductio ad absurdum</b>, and it is <b>a priori</b>: from the idea alone, no experience.',plain:'“The greatest thinkable thing must be real, or you could think of a greater one: the real version.”'},
+{k:'ask',q:'<b>Proslogion 3</b> goes further. Which is greater: something that <b>can</b> be thought not to exist, or something that <b>cannot</b> be thought not to exist?',o:[
+['Something that cannot be thought not to exist. So God cannot even be thought not to exist: God exists necessarily',1,'Yes. “You exist so truly, O Lord my God, that you cannot be thought not to exist.” Not just that God exists, but that his nonexistence is unthinkable.'],
+['They’re the same',0,'What can’t even be thought not to exist is greater; so God, the greatest, can’t be thought not to exist.']]},
+{k:'ask',q:'Then how can the fool <b>say</b> “there is no God”? (Proslogion 4)',o:[
+['There are two ways of thinking: thinking the words, and understanding the thing they signify. The fool only thinks the words, the way you can say “fire is water” without understanding it. Anyone who understands what God is can’t think God doesn’t exist',1,'Yes. The fool says it “in his heart” only at the level of words.'],
+['Because he’s right',0,'Anselm: the fool thinks only the words, like saying “fire is water,” without grasping what they mean.']]},
+{k:'say',t:`<b>Gaunilo</b>, a monk of Marmoutier, replies “on behalf of the fool.” First objection: being <b>in the understanding</b> proves nothing. All sorts of false and nonexistent things are in my understanding when I hear them described. And I don’t even really understand “God”: I know no thing like him, neither his kind nor anything similar.`},
+{k:'say',t:`<b>The lost island.</b> Gaunilo: people say somewhere in the ocean there is an island, <b>the Lost Island</b>, hard or impossible to find, richer in every kind of wealth and delight than the Isles of the Blessed, with no owner or inhabitant, <b>more excellent than all other lands</b>. I understand that description; so it is in my understanding.`},
+{k:'ask',q:'Run Anselm’s argument on it. If this island existed only in the understanding, then…?',o:[
+['Any island that exists in reality would be more excellent than it; so it wouldn’t be the most excellent island. So the most excellent island must exist',1,'Yes. Gaunilo: if someone tried to prove the island that way, I’d think he was joking, or I’d wonder who was the bigger fool, him or me if I believed him.'],
+['Nothing follows',0,'The same steps seem to go through: if it’s only in the mind, a real island would be more excellent. So it must exist. Gaunilo thinks that’s absurd.']]},
+{k:'ask',q:'What is Gaunilo’s point with the island?',o:[
+['A parody: the same argument form “proves” absurd things exist, so the form must be bad, even if we can’t yet say exactly where',1,'Yes. If the argument proves too much (a perfect island, a perfect anything), something is wrong with it.'],
+['That islands are great',0,'It’s a parody argument: same form, absurd conclusion. So the form is faulty.']]},
+{k:'say',t:`<b>Anselm’s reply.</b> Think back to the pizza. Is there such a thing as “an island than which no greater <b>island</b> can be thought”?`},
+{k:'ask',q:'Anselm says the argument works <b>only</b> for that than which nothing greater can be thought. Why doesn’t it work for an island?',o:[
+['An island, however excellent, is a limited thing with parts, a beginning and a place; it <b>can</b> be thought not to exist. Only that than which nothing greater can be thought can’t be thought not to exist. “Most excellent island” isn’t “greatest thinkable thing”',1,'Yes. Anselm: if anyone finds something other than God to which the argument applies, “I will find that lost island and give it to him, never to be lost again.”'],
+['Because islands are made of matter',0,'The key is that any island can be thought not to exist and can always be thought greater. Only the absolutely greatest thinkable thing can’t be thought not to exist.']]},
+{k:'ask',q:'Anselm also complains Gaunilo misquoted him. Gaunilo kept saying “greater than all other things.” Why does that matter?',o:[
+['“Greater than all other things” could be thought not to exist; “that than which nothing greater can be thought” can’t. The argument depends on the exact phrase',1,'Yes. The island is “more excellent than all other lands,” a comparison with existing things, not the unsurpassable.'],
+['It doesn’t matter',0,'Anselm insists his phrase is about the unthinkability of anything greater, not being bigger than everything else.']]},
+{k:'ask',q:'And to the first objection, that we don’t really understand God?',o:[
+['We understand the phrase at least enough for the argument, as we can see sunlight without looking at the sun; and whoever denies understanding it can’t deny God, since he doesn’t know what he’s denying',1,'Yes. Partial understanding is enough.'],
+['He agrees we don’t',0,'Anselm: we understand it well enough; like seeing daylight without staring at the sun.']]},
+{k:'guided',q:'Summarize Anselm’s ontological argument. How does Gaunilo’s island example work, and how does Anselm counter it?',parts:[
+{p:'What is the definition, and the fool’s concession?',h:'Psalm 14.',m:'God is something than which nothing greater can be thought; the fool, hearing this, understands it, so it exists in his understanding.'},
+{p:'What is the key premise and the contradiction?',h:'Real vs only in the mind.',m:'Existing in reality is greater than existing only in the understanding; if God existed only in the understanding, we could think of something greater, a contradiction. So God exists in reality (and, ch. 3, cannot be thought not to exist).'},
+{p:'What is Gaunilo’s island?',h:'A parody.',m:'The Lost Island, more excellent than all lands: by the same reasoning it must exist, or any real land would be more excellent. That’s absurd, so the argument form is bad.'},
+{p:'What is Anselm’s reply?',h:'Only one thing.',m:'The argument applies only to that than which nothing greater can be thought; an island, however excellent, can be thought not to exist and always surpassed; Gaunilo misstated the phrase as “greater than all.” If anyone finds another case, Anselm will give him the island.'}],
+m:'Anselm defines God as something than which nothing greater can be thought. Even the fool who denies God understands the phrase, so it exists in his understanding. But existing in reality is greater than existing only in the understanding; so if it existed only in the understanding, something greater could be thought, a contradiction. Therefore it exists in reality as well, and (Proslogion 3) cannot even be thought not to exist. Gaunilo objects that by the same reasoning the Lost Island, more excellent than all lands, would have to exist; the parody shows the form is faulty. Anselm replies that the argument works only for that than which nothing greater can be thought: an island can be thought not to exist and is not the unsurpassable; Gaunilo misquoted it as “greater than all”; and if anyone finds another case, Anselm will find him his island.'},
+{k:'type',exam:1,q:'Rebuild it on your own: Anselm’s ontological argument, Gaunilo’s criticism, and Anselm’s reply.',m:'Anselm, believing in order to understand, defines God as something than which nothing greater can be thought. The fool understands the phrase, so it is in his understanding, as a painting is in a painter’s mind before he paints it. Existing in reality is greater than existing only in the mind; so if this being existed only in the mind, something greater could be thought, a contradiction; so it exists in reality. Further, it cannot be thought not to exist, since that is greater still; the fool only thinks the words. Gaunilo: many unreal things are in our understanding, we don’t really grasp God, and by parity the Lost Island, more excellent than all lands, would have to exist. Anselm: the argument holds only for that than which nothing greater can be thought, not for “greater than all”; any island can be thought not to exist and surpassed; if anyone applies the argument to anything else, he’ll give him the island.'}]},
+{id:'aq1',t:'The five ways (Aquinas I)',src:'Aquinas, Summa Theologiae I q.2 a.1–3',goal:'By the end you can explain why God’s existence isn’t self-evident to us (against Anselm), how it can be demonstrated, and reconstruct all five ways, especially the first, with potency and act and the no-infinite-regress step.',steps:[
+{k:'say',t:`Thomas Aquinas, 13th century, writes the <i>Summa Theologiae</i> as a series of questions. Each article states a question, lists objections, gives his answer (“I answer that…”), then replies to each objection. Question 2 asks three things: is God’s existence self-evident? can it be demonstrated? does God exist?`},
+{k:'ask',q:'Warm-up: “A bachelor is unmarried.” Do you need to check any bachelors to know it’s true?',o:[
+['No: anyone who knows what “bachelor” means sees it’s true. The predicate is contained in the subject',1,'That is a <b>self-evident</b> proposition (per se nota): true just from what its terms mean.'],
+['Yes',0,'You know it just from the meaning of “bachelor.” That’s self-evident.']]},
+{k:'ask',q:'Now: “God exists.” Aquinas says it is self-evident <b>in itself</b> but not <b>to us</b> (a.1). What does that mean?',o:[
+['In God, essence and existence are the same, so in itself the predicate is contained in the subject; but we don’t know God’s essence, so it isn’t obvious to us. We must prove it from effects',1,'Yes. Like a proposition that would be obvious to someone who understood the terms, but we don’t fully understand “God.”'],
+['That God may not exist',0,'In itself it is self-evident (God’s essence is to exist); to us it isn’t, because we don’t grasp God’s essence.']]},
+{k:'ask',q:'Aquinas then answers an Anselm-style objection. Why doesn’t “that than which nothing greater can be thought” make God’s existence self-evident to us?',o:[
+['Not everyone understands “God” that way (some thought God was a body); and even granting the meaning, it only shows God exists in the understanding, not that he exists in reality, unless you already grant that such a thing exists',1,'Yes (a.1 ad 2). So Aquinas rejects the ontological argument and argues from the world instead.'],
+['He agrees with Anselm',0,'He rejects it: people mean different things by “God,” and the phrase only gets God into the mind, not reality.']]},
+{k:'say',t:`<b>Can it be demonstrated? (a.2).</b> Two kinds of proof. From <b>cause to effect</b> (“propter quid”): knowing what fire is, you predict it burns. From <b>effect to cause</b> (“quia”): seeing smoke, you conclude there’s fire. We don’t know God’s essence, so we can’t go the first way. But we can go the second: from <b>God’s effects</b>, which we see, back to God.`},
+{k:'ask',q:'Is “God exists” an article of faith, then?',o:[
+['Not strictly: it is a “preamble” to the articles, which reason can know, as grace presupposes nature. Faith can still hold it for those who can’t follow the proof',1,'Yes. Reason prepares the way for faith.'],
+['Yes, only faith can know it',0,'Aquinas says it can be demonstrated by reason; it is a preamble to faith, though the simple can hold it on faith.']]},
+{k:'say',t:`Two objections he answers in a.3: <b>(1)</b> If God, infinite goodness, existed, there would be no evil; but there is evil. Reply (quoting Augustine): God allows evils in order to bring good out of them. <b>(2)</b> Everything in nature is explained by nature, and everything voluntary by human reason and will; no need for God. Reply: nature acts for ends set by a higher agent, and changeable human reason and will must trace back to an unchangeable first principle.`+FIG.ways},
+{k:'say',t:`<b>The first way: motion</b>, which Aquinas calls “the more manifest.” Here “motion” means any <b>change</b>, not just moving from place to place. First, a warm-up using Aristotle’s terms (potency and act).`},
+{k:'ask',q:'A log is cold but <b>can</b> become hot. Can the cold log make <b>itself</b> hot?',o:[
+['No: it needs something that is already actually hot, like fire, to heat it',1,'Yes. The log is potentially hot; fire is actually hot. Change is a potential being made actual, and only something already actual can do that.'],
+['Yes, if it waits',0,'The cold log only has the potential. It takes something actually hot (fire) to make that potential actual.']]},
+{k:'ask',q:'Can one and the same thing be both actually hot and potentially hot, in the same respect, at the same time?',o:[
+['No: if it’s actually hot, it isn’t merely able to become hot. So nothing can be both mover and moved in the same respect: nothing moves itself',1,'Yes. Hence the premise: <b>whatever is moved is moved by another</b>.'],
+['Yes',0,'Actually hot and only potentially hot can’t both be true of the same thing in the same respect at once. So nothing moves itself in the same respect.']]},
+{k:'ask',q:'Warm-up for the regress: a hand moves a stick, which moves a stone. Take away the hand. What happens?',o:[
+['Nothing moves: the stick moves the stone only because the hand moves the stick',1,'Yes. The stick is an “instrumental” mover: it passes on motion it gets from the hand. Remove the first mover and every later mover stops.'],
+['The stick moves the stone anyway',0,'Without the hand, the stick has no motion to pass on. Intermediate movers depend on the first.']]},
+{k:'ask',q:'So why can’t the series of movers go on to <b>infinity</b>?',o:[
+['If there were no first mover, there would be no motion to pass along, and so no movers at all, since later movers move only as moved by the first. But things do move. So there is a first mover, moved by no other',1,'Yes. Note: Aquinas means a chain of things <b>depending on each other right now</b> (hand–stick–stone), not a chain going back in time. He admits elsewhere reason can’t rule out an eternal world.'],
+['Because infinity is too big',0,'Because without a first mover, the intermediate movers would have nothing to pass on. A chain of sticks with no hand moves nothing.']]},
+{k:'fill',q:'First way: it is necessary to arrive at a first mover, moved by ___, and this everyone understands to be ___.',a:['no other|none|nothing','God']},
+{k:'ask',q:'<b>Second way: efficient causes.</b> Why can’t anything be its <b>own</b> efficient cause?',o:[
+['It would have to exist before itself to cause itself, which is impossible',1,'Right. And as with motion, a chain of causes can’t go to infinity: remove the first cause and you remove the intermediate and last ones. So there is a first efficient cause.'],
+['It can',0,'To cause yourself you’d have to exist before you exist. So causes come from another, back to a first cause.']]},
+{k:'say',t:`<b>Third way: possibility and necessity.</b> Many things <b>can be and can not be</b>: they come into being and pass away (a tree, you). Aquinas calls these “possible” (contingent) beings.`},
+{k:'ask',q:'Warm-up: suppose every single thing in the world could go out of existence, given enough time. Aquinas argues that at some time nothing would have existed. If at some time there was nothing at all, what would exist now?',o:[
+['Still nothing: what doesn’t exist can only begin to exist through something that already exists',1,'Yes. But things exist now. So not everything is merely possible: there must be something <b>necessary</b>, which can’t not be.'],
+['Things would pop into existence',0,'From nothing, nothing comes: something can only start existing because of something already existing.']]},
+{k:'ask',q:'Some necessary things might get their necessity from something else (Aquinas thinks e.g. of heavenly bodies). So what is the conclusion?',o:[
+['There can’t be an infinite chain of necessary things caused by others, so there is something necessary <b>of itself</b>, causing necessity in others: God',1,'Yes. Same anti-regress step as ways 1 and 2.'],
+['Everything is possible',0,'The chain of things necessary-through-another must end in something necessary through itself: God.']]},
+{k:'ask',q:'<b>Fourth way: gradation.</b> We call things more or less good, true, noble. Warm-up: to say one room is <b>hotter</b> than another, what are you comparing them to?',o:[
+['How close each comes to something hottest: “more” and “less” are measured against a maximum',1,'Yes. So there is something truest, best, noblest, and so most fully being. And the maximum in a kind causes everything in that kind (fire, hottest, causes all heat). So something causes being, goodness and every perfection: God.'],
+['To each other only',0,'Aquinas: “more and less” mean nearer and further from a maximum, as hotter means nearer the hottest.']]},
+{k:'ask',q:'<b>Fifth way: governance.</b> An arrow hits the bullseye. Did the arrow aim itself?',o:[
+['No: it has no mind; an archer directed it. Things without knowledge only reach a target if something with knowledge directs them',1,'Yes. Natural bodies without minds act for ends, always or nearly always in the best way, so not by chance. So an intelligent being directs all natural things to their ends: God.'],
+['Yes',0,'An arrow has no mind. Mindless things reaching ends reliably need a director, like the archer.']]},
+{k:'sort',q:'Which way?',b:['1 · Motion','2 · Efficient cause','3 · Possibility / necessity','4 · Gradation','5 · Governance'],grid:1,items:[
+['Wood is made hot by fire, which is actually hot',0,'Potency to act requires something in act.'],
+['Nothing can be prior to itself',1,'So nothing is its own efficient cause.'],
+['If everything could not-be, once there was nothing, and then nothing now',2,'So something necessary exists.'],
+['Hotter means nearer the hottest',3,'So there is a maximum, cause of all perfection.'],
+['The arrow and the archer',4,'Mindless things directed to ends by an intelligence.'],
+['A hand moving a stick moving a stone',0,'Intermediate movers depend on the first.']]},
+{k:'guided',q:'What are the five ways? Explain the argument from motion in detail.',parts:[
+{p:'Why can’t God’s existence be self-evident to us, and how is it proven instead?',h:'Essence; effects.',m:'It is self-evident in itself (God’s essence is his existence) but not to us, who don’t know God’s essence; so it is demonstrated from effects (quia), not from the definition (against Anselm).'},
+{p:'First way: why is whatever is moved moved by another?',h:'Log and fire.',m:'Motion is bringing something from potency to act, which only something in act can do; and nothing is in act and potency in the same respect at once, so nothing moves itself.'},
+{p:'Why no infinite regress, and the conclusion?',h:'Hand, stick, stone.',m:'Intermediate movers move only as moved by the first; with no first mover there’d be no motion. So there is a first unmoved mover, God.'},
+{p:'Ways 2 and 3?',h:'Prior to itself; at some time nothing.',m:'Nothing causes itself and causes can’t regress infinitely, so a first efficient cause. If everything could not-be, at some time nothing existed and nothing could now; so a necessary being, necessary of itself.'},
+{p:'Ways 4 and 5?',h:'Hottest; archer.',m:'More and less imply a maximum which causes all perfection; mindless things act for ends, so an intelligence directs them, as the archer the arrow.'}],
+m:'For Aquinas “God exists” is self-evident in itself but not to us, since we don’t know God’s essence; so against Anselm it must be demonstrated from effects. (1) Motion: whatever is moved is moved by another, since motion is the reduction of potency to act, which requires something in act, and nothing is in act and potency in the same respect at once (fire heats wood); the series can’t be infinite, since intermediate movers move only as moved by a first (hand, stick); so there is a first unmoved mover. (2) Nothing is its own efficient cause, and causes can’t regress infinitely: a first cause. (3) If all things could not-be, at some time nothing would exist, and nothing could exist now; so there is a being necessary of itself. (4) Degrees of goodness and truth imply a maximum that causes all perfection. (5) Mindless things act for ends, so an intelligence directs them, as an archer the arrow. Each concludes: this everyone calls God.'},
+{k:'type',exam:1,q:'Rebuild it on your own: Aquinas’ five ways, with special attention to the first.',m:'God’s existence is self-evident in itself, not to us, so it is demonstrated from effects, not Anselm’s definition. First way: things move; to move is to be brought from potency to act by something in act (fire heats wood); nothing is both in act and potency in the same respect, so nothing moves itself; whatever is moved is moved by another; the series can’t go to infinity because intermediate movers move only by a first (hand and staff); so a first unmoved mover. Second: nothing causes itself; no infinite chain of efficient causes; first cause. Third: if everything could not-be, once there was nothing and nothing would be now; so a necessary being, necessary of itself. Fourth: degrees of good and true imply a maximum which causes all perfection. Fifth: things without minds act for ends; so an intelligence directs them, like an archer. And this all call God.'}]},
+
+{id:'aq2',t:'What can we know and say about God? (Aquinas II)',src:'Aquinas, Summa Theologiae I q.3–4, q.12–13',goal:'By the end you can explain divine simplicity, the three routes to knowing God (causality, negation, eminence), which perfections God has, and why words like “good” and “wise” apply to God analogically, neither univocally nor equivocally.',steps:[
+{k:'say',t:`The five ways show <b>that</b> God is. They don’t show <b>what</b> God is. Aquinas thinks in this life we <b>can’t know God’s essence</b> (q.12): all our knowledge starts from the senses, and God isn’t a sensible thing. So whatever we know of God, we know <b>from creatures</b>, his effects.`},
+{k:'ask',q:'Warm-up: you find a beautiful, intricate watch in the woods. Without ever meeting the maker, what can you know about her?',o:[
+['That she exists, that she is not a watch herself, and that she has at least the skill and intelligence the watch shows, probably more',1,'That’s the three routes in miniature: she is its <b>cause</b>; she is <b>not</b> what she made; and whatever perfection is in the watch exists in her in a <b>higher</b> way.'],
+['Nothing at all',0,'From the effect you know the cause exists, that it isn’t the effect, and that it has the skill the effect shows, and more.']]},
+{k:'say',t:FIG.routes},
+{k:'name',term:'Causality, negation, eminence',def:'From creatures we know God (q.12 a.12) by: <b>causality</b> (God is the cause of all), <b>negation or removal</b> (God is not any of the things caused: not bodily, not changing, not composite), and <b>eminence or excess</b> (this is not because God lacks anything, but because he exceeds: every perfection in creatures pre-exists in God in a higher way).',plain:'“God made it; God isn’t it; God has its good features in a far higher way.”'},
+{k:'say',t:`<b>What does negation give us? Divine simplicity (q.3).</b> Aquinas removes every kind of composition from God, one by one.`},
+{k:'sort',q:'Why isn’t God each of these?',b:['Not a body','Not matter + form','Not essence + existence','No accidents'],grid:1,items:[
+['The first mover is pure act, and every body is in potency (it can move, be divided)',0,'q.3 a.1. God is pure actuality, so no body.'],
+['Matter is potency, and God has no potency',1,'q.3 a.2.'],
+['If God’s existence were different from his essence, he would get existence from another cause; but he is the first cause',2,'q.3 a.4: in God, what he is = that he is. He is being itself.'],
+['Nothing can be added to God that he could have or lack; he is pure act',3,'q.3 a.6.']]},
+{k:'name',term:'Divine simplicity',def:'God is <b>altogether simple</b>: not a body, not matter and form, not in a genus, without accidents, and his <b>essence is his existence</b>. God doesn’t <i>have</i> goodness or wisdom as we do; he <b>is</b> his goodness and wisdom.',plain:'simple = “no parts of any kind: what God is and that he is are one.”'},
+{k:'ask',q:'What does eminence give us? Since God is the first cause and pure act, what perfections does he have (q.4)?',o:[
+['All of them: God is perfect, and every perfection found in creatures (being, life, goodness, wisdom) pre-exists in God, since an effect’s perfections exist in its cause in a more excellent way',1,'Yes. So God is good, wise, living, one, infinite, eternal, unchanging, everywhere (q.4–11), but not in the limited way creatures are.'],
+['Only power',0,'All perfections: whatever is good in creatures must pre-exist, more excellently, in their cause.']]},
+{k:'say',t:`<b>Now the hard part: speaking about God (q.13).</b> We name God the way we know him: from creatures. So when you say “God is <b>wise</b>,” what does “wise” mean? Aquinas considers three options.`+FIG.names},
+{k:'ask',q:'Option 1, univocal: “wise” means exactly the same for God and Socrates. What’s wrong?',o:[
+['In Socrates, wisdom is a quality distinct from his essence, power and existence; in God it is identical to his essence. The word “circumscribes” Socrates’ wisdom but leaves God’s uncomprehended, exceeding what the word signifies',1,'Yes. God is simple, so his wisdom can’t be the same kind of thing as ours.'],
+['Nothing',0,'Our wisdom is a quality added to us; God’s wisdom is his very being. So the word can’t mean exactly the same thing.']]},
+{k:'ask',q:'Warm-up for option 2: “bank” (river) and “bank” (money). Can you learn anything about rivers from studying money banks?',o:[
+['No: they just share a sound; the meanings are unrelated',1,'That is pure equivocation. If “wise” were like that for God and us, knowing human wisdom would tell us nothing about God.'],
+['Yes',0,'They are unrelated meanings sharing a word. Nothing carries over.']]},
+{k:'ask',q:'So why reject option 2, pure equivocation?',o:[
+['Then nothing could be known or proven about God from creatures, and every argument about God would commit the fallacy of equivocation. But philosophers (Aristotle included) do prove things about God',1,'Yes. Equivocation would leave us mute.'],
+['Because it’s too humble',0,'If the meanings were unrelated, we could know nothing about God from creatures. But we can.']]},
+{k:'ask',q:'Warm-up for option 3: we call an <b>animal</b> healthy, <b>medicine</b> healthy, and <b>urine</b> healthy. Do these mean the same thing? Unrelated things?',o:[
+['Neither: they are related, all by reference to the animal’s health. Medicine <b>causes</b> it, urine is a <b>sign</b> of it',1,'That is <b>analogy</b>: related meanings, “according to proportion.” Words for perfections are said of God and creatures by the creature’s relation to God as its cause, in whom all perfections pre-exist excellently.'],
+['The same thing',0,'Medicine isn’t healthy the way an animal is. But the meanings are related through the animal’s health. That’s analogy.']]},
+{k:'name',term:'Analogy',def:'Names of perfections (good, wise, living) are said of God and creatures <b>analogically</b>: not univocally (same meaning), not purely equivocally (unrelated meanings), but by <b>proportion</b>, through the creature’s relation to God as its cause, as “healthy” is said of medicine and urine by reference to the animal’s health.',plain:'analogy = “related meanings, not the same and not unrelated.”'},
+{k:'ask',q:'Aquinas also distinguishes the <b>thing signified</b> from the <b>way of signifying</b> (q.13 a.3). “God is good”: which part fits God perfectly, and which doesn’t?',o:[
+['The thing signified, goodness itself, belongs to God more properly than to creatures; but our way of signifying (as a quality someone has, like Socrates) is creaturely and falls short',1,'Yes. That is why these names are said “properly” of God yet imperfectly. By contrast, “God is a rock” is <b>metaphor</b>: the creaturely way is built into the meaning.'],
+['Neither fits',0,'The thing signified (goodness) belongs most properly to God; only our creaturely way of expressing it falls short.']]},
+{k:'ask',q:'Maimonides said we can only say what God is <b>not</b> (“God is living” = “God is not lifeless”). Why does Aquinas reject <b>purely</b> negative naming (q.13 a.2)?',o:[
+['Then there would be no reason to call God “good” rather than, say, “a body” (as cause of bodies) or “angry”; all names would apply only secondarily; and believers mean something positive when they say God is good',1,'Yes. Names of perfections signify the divine substance itself, imperfectly.'],
+['He agrees with Maimonides',0,'He disagrees: purely negative or causal readings can’t explain why some names fit and others don’t, and they’re not what believers mean.']]},
+{k:'ask',q:'So, to what extent can we describe God adequately?',o:[
+['Truly but not comprehensively: names of perfections say something real about God’s substance, by analogy, but always fall short of representing him, since we know him only through creatures',1,'Yes. “He Who Is” is the most proper name (q.13 a.11), because it signifies existence itself, which God is.'],
+['Perfectly',0,'Our names are true but imperfect. They never comprehend God.'],
+['Not at all',0,'That’s closer to Maimonides. Aquinas: truly, by analogy, though imperfectly.']]},
+{k:'guided',q:'Besides the fact that God exists, what can we know about God, what perfections does he have, and how adequately can we speak of them?',parts:[
+{p:'How do we know God at all?',h:'Senses; effects.',m:'Not his essence; only from creatures, his effects.'},
+{p:'What are the three routes?',h:'Cause, not, more.',m:'Causality (God causes all), negation (God is none of the things caused), eminence (their perfections are in him in a higher way).'},
+{p:'What does negation show?',h:'Simplicity.',m:'God is simple: no body, no matter-form, no accidents, essence identical to existence.'},
+{p:'What perfections does God have?',h:'All of them.',m:'All perfections pre-exist in God as their cause: good, wise, living, one, infinite, eternal.'},
+{p:'How do we speak of them?',h:'Healthy.',m:'Analogically: not univocally (God’s wisdom is his essence, ours a quality), not equivocally (or we could know nothing of God), but by proportion as healthy of medicine and urine. The thing signified fits God, the mode of signifying is creaturely; so true but never comprehensive.'}],
+m:'We can’t know God’s essence in this life; we know him from creatures by causality, negation and eminence. Negation yields simplicity: God is not a body, not composed of matter and form, has no accidents, and his essence is his existence. Eminence yields perfection: every perfection in creatures (goodness, wisdom, life) pre-exists in God in a higher way. Names of these perfections are said of God analogically: not univocally, since his wisdom is his essence while ours is a quality, and not equivocally, since then we could know nothing of God from creatures, but by proportion, as “healthy” of medicine and urine. The thing signified belongs properly to God; our mode of signifying is creaturely. So our descriptions are true but never comprehensive; and against Maimonides, not merely negative.'},
+{k:'type',exam:1,q:'Rebuild it on your own: to what extent can we give adequate descriptions of God, according to Aquinas?',m:'We can’t know God’s essence, only God through creatures: as their cause, by negation (removing composition: no body, no matter, no accidents, essence = existence, so God is simple), and by eminence (their perfections pre-exist in him in a higher way). So God has every perfection: good, wise, living, one, infinite, eternal. Perfection terms apply to God not univocally, since in God wisdom is his very essence, nor purely equivocally, since then nothing could be known of God from creatures, but analogically, by the creature’s relation to God as cause, like “healthy” said of medicine and urine. The thing signified fits God more properly than us, but our way of signifying is creaturely. So descriptions are true, positive (against purely negative theology) and substantive, yet never comprehend God; “He Who Is” is the most proper name.'}]},
+
+{id:'avic',t:'The floating man (Avicenna)',src:'Avicenna, The Healing: On the Soul (De Anima) I.1 and V.7',goal:'By the end you can run the floating man thought experiment, say exactly what it shows, explain why it is a distinctive method (an “alerting”), and compare Avicenna’s account of soul and body to Plato, Aristotle and Lucretius.',steps:[
+{k:'say',t:`Avicenna (Ibn Sina), 11th-century Persian philosopher and physician, writes in an Aristotelian framework. He starts the way Aristotle does: we see bodies that <b>perceive</b> and <b>move by will</b>, which bare bodies don’t. So there is some principle in them responsible, and we call it <b>soul</b>.`},
+{k:'ask',q:'Warm-up: we call someone a “driver” because of what they do to a car. Does the word “driver” tell you what that person <b>is</b>, in themselves?',o:[
+['No: it names them by their relation to the car. The same person, out of the car, is still a person but not “driving”',1,'Avicenna says “soul” is like that. Aristotle defines it as the first perfection of a body with organs: that names the soul by its <b>relation</b> to the body, not its own essence. What is it in itself?'],
+['Yes',0,'“Driver” names a role relative to a car, not what the person is. Avicenna says the definition of soul via the body is like that.']]},
+{k:'say',t:`To find what the soul is <b>in itself</b>, Avicenna asks us to strip away everything bodily. Imagine yourself in this situation, and follow carefully:`+FIG.floating+`You were <b>created all at once and fully formed</b> (so you have no memories of a body); your <b>eyes are veiled</b>; you are <b>falling through air or a void</b> so gently that you feel no air; your <b>limbs are spread apart</b> so that they don’t touch each other. You sense nothing: no world, no body.`},
+{k:'ask',q:'In that state, would you doubt that <b>you</b> exist?',o:[
+['No: I would still be aware of myself and affirm that I exist',1,'Yes. Avicenna: “he will not doubt affirming his self as existing.”'],
+['Yes',0,'Try it: with no input at all, you’d still be aware that you are. Avicenna says no one would doubt it.']]},
+{k:'ask',q:'But in that state, would you affirm that you have a hand, a heart, a brain, length, breadth, depth?',o:[
+['No: I have no awareness of any of them. And even if I imagined a hand, I wouldn’t take it as part of my self or a condition of it',1,'Right. You affirm the self without affirming any bodily part.'],
+['Yes',0,'You sense nothing bodily, not even your own limbs. You affirm your self without affirming any body.']]},
+{k:'ask',q:'Now the logic. You affirm X (your self) while not affirming Y (your body). What follows, by Avicenna’s principle “what is affirmed is different from what is not affirmed”?',o:[
+['The self I’m aware of is something different from my body and its organs: the soul is not the body',1,'Yes. So someone who reflects has a way to be <b>alerted</b> to the soul’s existence as something other than the body, and to be directly aware of it.'],
+['My body doesn’t exist',0,'Avicenna doesn’t say the body doesn’t exist. He says the self you are aware of isn’t identical to it.']]},
+{k:'name',term:'The floating (flying) man',def:'A person created fully formed, sight veiled, suspended in air or void, limbs not touching, perceiving nothing, would still <b>affirm his own existence</b> without affirming any body. Since what is affirmed differs from what is not affirmed, <b>the self (soul) is something other than the body</b>, and we have <b>direct awareness</b> of it.',plain:'“Take away every sensation of your body: you’re still sure you exist. So ‘you’ isn’t the body.”'},
+{k:'ask',q:'An objection to consider: can you really conclude X ≠ Y from “I’m aware of X without being aware of Y”? (Think: Lois Lane knows Clark Kent works at the paper, but doesn’t know Superman does.)',o:[
+['Not strictly: maybe the self <b>is</b> bodily and you just don’t notice it. That is why Avicenna presents it as an alerting device, not an airtight proof',1,'Good. This is the standard objection, and it fits Avicenna’s own description of the method.'],
+['Yes, always',0,'Lois Lane shows you can know something under one description and not another though they’re identical. So it may not be a strict proof.']]},
+{k:'say',t:`<b>The method.</b> Avicenna says the floating man is for “one who has the ability to be <b>alerted</b>.” The Arabic idea (tanbīh) is a pointer or reminder: it doesn’t deduce a conclusion from premises; it <b>turns your attention</b> to something you already know about yourself but overlook, because the senses constantly distract you.`},
+{k:'ask',q:'What is the significance of the thought experiment as a <b>method</b>?',o:[
+['It works by imagination and introspection, from the first person, removing all bodily input to isolate what remains; it doesn’t infer the soul from bodily effects (the way I.1’s opening did) but gives direct acquaintance with the self',1,'Yes. Compare the opening of I.1, which reached the soul only indirectly, as the cause of bodily movement and perception. This reaches the soul’s own essence.'],
+['It is an experiment you run in a lab',0,'It is done in thought, from the inside. It isolates the self by subtraction and points us to direct self-awareness.']]},
+{k:'say',t:`<b>Avicenna’s account of the soul and body.</b> Pieced together: the human (rational) soul is a <b>substance</b>, <b>not a body</b> and not imprinted in the body. But it is not floating around before birth: it <b>comes into existence together with a body</b> suited to it, and that body is what makes it this individual soul. It uses the body as its <b>instrument</b>, and has a natural concern for it. Its highest activity, understanding, uses <b>no bodily organ</b>: it receives intelligible forms from the <b>Active Intellect</b>. When the body dies, the soul <b>doesn’t die</b>, since it never depended on the body for its existence.`},
+{k:'sort',q:'Who holds this view of the soul?',b:['Plato (Phaedo)','Aristotle (De Anima)','Lucretius','Avicenna'],grid:1,items:[
+['The soul existed before birth and will be reborn in other bodies',0,'Recollection and the cycle of opposites. Avicenna denies pre-existence and transmigration.'],
+['The soul is the form of the body, its first actuality, and (except perhaps intellect) not separable from it',1,'De Anima II.1–2.'],
+['The soul is made of fine atoms and scatters at death',2,'Lucretius III.'],
+['The soul begins with its body, is individuated by it, but is a separate substance that survives the body',3,'Not pre-existent (against Plato), not just the body’s form (against Aristotle), not material (against Lucretius).'],
+['The body is a prison; philosophy purifies the soul from it',0,'Phaedo 82e.'],
+['We know the soul directly, by being aware of ourselves without the body',3,'The floating man.']]},
+{k:'ask',q:'How does Avicenna relate to Aristotle?',o:[
+['He keeps Aristotle’s definition (first perfection of an organic body) as a description of what the soul <b>does</b> for the body, but argues the soul’s essence is an independent, immaterial substance, closer to Plato on separability',1,'Yes. A middle way: Aristotelian about function, Platonic about substance, but rejecting Plato’s pre-existence.'],
+['He agrees with Aristotle completely',0,'He accepts the definition as relational, but says the soul in itself is a separate substance, which goes beyond Aristotle.']]},
+{k:'guided',q:'What is Avicenna’s floating man thought experiment meant to show, and what is its significance as a method? How does his account of the soul compare with others?',parts:[
+{p:'Describe the setup.',h:'Four conditions.',m:'Created all at once and fully formed, sight veiled, suspended or falling in air or void without feeling it, limbs apart and not touching, so he perceives nothing external or bodily.'},
+{p:'What would he affirm and not affirm?',h:'Self vs limbs.',m:'He would affirm his own existence without affirming any limb, organ or bodily extension.'},
+{p:'What follows?',h:'Affirmed vs not affirmed.',m:'What is affirmed differs from what is not, so the self is different from the body; we have direct awareness of the soul as a non-bodily substance.'},
+{p:'What is the method’s significance?',h:'Alerting.',m:'It is an “alerting” or pointer (tanbih): introspective, first-person, by subtracting the body in imagination; it gives direct acquaintance rather than inferring the soul from bodily effects. Strictly, it may not prove identity fails (one could be unaware the self is bodily).'},
+{p:'How does his soul compare to others?',h:'Plato, Aristotle, Lucretius.',m:'Unlike Lucretius, immaterial and immortal; unlike Aristotle, a substance separate from the body, not just its form (though he keeps the definition as relational); unlike Plato, it doesn’t pre-exist but comes to be with its body and is individuated by it, and survives death.'}],
+m:'Avicenna asks us to imagine a man created all at once and fully formed, his sight veiled, suspended in air or void so he feels nothing, his limbs spread apart. Perceiving nothing, he would still affirm his own existence, but not that of any limb or organ. Since what is affirmed is different from what is not affirmed, the self is something other than the body. As a method, it is an “alerting” device: an introspective, first-person exercise that subtracts all bodily input to point us to our direct self-awareness, rather than inferring the soul from its bodily effects as Aristotle’s definition does. Avicenna’s soul is an immaterial substance that comes into being with its body, uses it as an instrument, understands without a bodily organ through the Active Intellect, and survives death: against Lucretius’ atomic soul, beyond Aristotle’s soul-as-form, and unlike Plato without pre-existence.'},
+{k:'type',exam:1,q:'Rebuild it on your own: Avicenna’s account of the soul and its relation to the body, compared with Plato, Aristotle and Lucretius.',m:'Aristotle’s definition of the soul as the first perfection of an organic body only names it by its relation to the body. The floating man (created fully formed, sight veiled, suspended in air, limbs apart, perceiving nothing) would still affirm his own existence without affirming any bodily part; what is affirmed differs from what is not, so the self is not the body. This is an alerting device for direct self-awareness. The rational soul is an immaterial substance that comes into existence with a suitable body, is individuated by it, uses it as an instrument, understands without a bodily organ by receiving forms from the Active Intellect, and does not perish with the body. Against Lucretius, it is not atoms; beyond Aristotle, it is a separable substance, not merely the body’s form; unlike Plato’s Phaedo, it does not pre-exist or transmigrate, though like Plato it is immortal and distinct from the body.'}]},
+{id:'maim1',t:'The perplexed and the one God (Maimonides I)',src:'Maimonides, Guide of the Perplexed, Introduction; I.1; I.50–59; II.1',goal:'By the end you can say who the perplexed reader is and what perplexes him, how the Guide resolves it (equivocal terms, parables, negative attributes), and reconstruct the proof that there cannot be two gods.',steps:[
+{k:'say',t:`Moses Maimonides, 12th-century Jewish philosopher, rabbi and physician (in Muslim Spain and Egypt), writes the <i>Guide of the Perplexed</i> as a letter to a gifted student. Who is “perplexed,” and by what?`},
+{k:'ask',q:'Warm-up: a devout student reads in Scripture that God “sat on a throne,” “came down,” has a “hand.” She has also studied philosophy, which proves God has no body. What is her problem?',o:[
+['She seems forced to choose: follow reason and abandon the plain words of Scripture, or follow the plain words and abandon reason. Either way she loses something precious',1,'Exactly the perplexity Maimonides describes. It is not the confusion of an ignorant person; it belongs to someone serious about both the Law and philosophy.'],
+['She just doesn’t understand philosophy',0,'She understands it well. Her problem is a seeming clash between what reason proves and what Scripture literally says.']]},
+{k:'say',t:`<b>The Introduction</b> describes the reader exactly: a religious man in whom the truth of the Law is established, perfect in religion and character, who has studied the philosophers. Reason draws him on; then the <b>outward sense of the Law</b> and its <b>equivocal, derivative and amphibolous terms</b> trouble him. If he follows his intellect, he thinks he has <b>renounced the foundations of the Law</b>; if he holds to the literal sense and turns his back on his intellect, he has brought <b>loss to himself and harm to his religion</b>. Either way: heartache and great perplexity.`},
+{k:'name',term:'The perplexity',def:'The distress of a believer, educated in philosophy, who sees an apparent <b>conflict between reason and the literal sense of Scripture</b>, and feels forced to give up either his intellect or the Law. The Guide aims to show this choice is false.',plain:'perplexity = “feeling you must choose between your reason and your faith.”'},
+{k:'say',t:`<b>How does the Guide resolve it?</b> Two main purposes, given in the Introduction. <b>First</b>, explain the meanings of <b>terms</b> in the prophetic books: many are <b>equivocal</b> (one word, several meanings). <b>Second</b>, explain very obscure <b>parables</b> whose figurative status isn’t even flagged.`},
+{k:'ask',q:'Warm-up: “She has a warm heart.” Does that mean her heart has a high temperature?',o:[
+['No: “warm” here has another meaning (kind). The word is used in more than one sense',1,'That is Maimonides’ main tool. Words like “image,” “sit,” “come down” have several meanings in Scripture, and the one that applies to God isn’t the bodily one.'],
+['Yes',0,'“Warm” here means kind. Words have several senses; read the right one and the conflict disappears.']]},
+{k:'ask',q:'The very first chapter (I.1) takes “Let us make man in our <b>image</b>.” Many concluded God has a human shape. What does Maimonides say “image” (tselem) means here?',o:[
+['The natural form, what makes a thing what it is: for humans, the intellect. Man is in God’s image because he has intellect, not because God has a face',1,'Yes. Solve the term, and Scripture no longer contradicts reason about God’s incorporeality.'],
+['That God looks like a human',0,'Maimonides argues “image” means the essential form, intellect, not physical shape.']]},
+{k:'say',t:`Parables: Maimonides quotes Proverbs 25:11, “a word fitly spoken is like <b>apples of gold in settings of silver</b>.” A good parable has an outer meaning (the silver filigree), valuable and useful for society, and an inner meaning (the gold), the truth, which you glimpse through the openings. He also warns that he writes in <b>“chapter headings,”</b> scatters his points, and sometimes uses deliberate contradictions, because deep truths can’t be laid out openly for everyone. They flash like lightning and are hidden again.`},
+{k:'say',t:`<b>Negative attributes (I.50–59).</b> If God is absolutely one and incorporeal, what can we say about him? Start with belief itself: <b>belief is not what is uttered, but what is represented in the soul</b>. Saying “one God with many attributes” while believing God has many distinct attributes is not really believing in one God.`},
+{k:'ask',q:'Warm-up: if God <b>has</b> wisdom, power and will as distinct attributes added to his essence, is God perfectly one?',o:[
+['No: God would be made of an essence plus several attributes, a kind of composite',1,'Yes (I.51). So Maimonides denies God has any positive essential attributes.'],
+['Yes',0,'An essence plus distinct attributes is a combination of things. That compromises God’s absolute unity.']]},
+{k:'ask',q:'Which kind of description of God does Maimonides allow (I.52–54)?',o:[
+['Attributes of action: “merciful” means God produces acts which in us would come from mercy, without God having the emotion; and negative attributes',1,'Yes. When God showed Moses his “ways” (the thirteen attributes), these were actions, not essential qualities.'],
+['Positive essential qualities',0,'He rules those out. He allows attributes of action (what God does) and negations.']]},
+{k:'ask',q:'How do negative attributes work (I.58)? “God is living.”',o:[
+['It means God is not dead, not lacking life; “God exists” means his nonexistence is impossible; “God is powerful” means he is not weak. Each negation removes something false',1,'Yes. Negations tell us what God is not, without claiming to say what he is.'],
+['It means God has a biological life',0,'It is a negation: God is not lifeless. That’s all we can strictly assert.']]},
+{k:'ask',q:'Can we make <b>progress</b> by negation alone (I.59)?',o:[
+['Yes: each true negation brings you closer to God, as one who knows a ship isn’t an animal, not a mineral, not round… gets closer to knowing what it is. The highest praise is silence: “Silence is praise to Thee” (Psalm 65)',1,'Right. The more you negate, the more you know, and the more you recognize God exceeds speech. (Contrast Aquinas’ analogy, lesson 6.)'],
+['No',0,'Maimonides says the more negations you establish, the closer you come; and ultimately silence is the best praise.']]},
+{k:'name',term:'Negative attributes',def:'God has <b>no positive essential attributes</b>, since they would make him composite. We may describe God only by <b>negations</b> (what he is not) and by <b>attributes of action</b> (what he does). Each true negation brings us closer; the summit is silence. Contrast Aquinas: perfection names apply positively, by analogy.',plain:'“We can only say what God is not, and what God does.”'},
+{k:'say',t:`<b>The proof that there cannot be two gods</b> (II.1, among his proofs of God’s existence, unity and incorporeality). First, a warm-up.`},
+{k:'ask',q:'Two identical twins. What must be true for them to be <b>two</b> people and not one?',o:[
+['They share something (both human, same features) and differ in something (different bodies, places). Without a difference, they’d be one; without something shared, they wouldn’t both be twins',1,'That’s the structure of Maimonides’ proof.'],
+['Nothing',0,'To be two of the same kind, they must share the kind and differ in some way. Otherwise they’d be one, or not the same kind.']]},
+{k:'ask',q:'Now suppose there were <b>two gods</b>. They would share something (both being gods) and differ in something. What does that make each of them?',o:[
+['Composite: each made of the shared feature plus its distinguishing feature',1,'Yes. And now the key step.'],
+['Simple',0,'Each would combine what they share with what distinguishes it: a composite.']]},
+{k:'ask',q:'Why can’t God be composite?',o:[
+['Whatever is composite has a cause of its composition (something that put the parts together); so it isn’t the first, necessary being, existing by itself without a cause. So neither of the two would be God, and God must be one',1,'Yes. Two gods → each composite → each caused → neither the first necessary being. Hence God is one.'],
+['Because it is bigger',0,'A composite depends on its parts and their combination, so it has a cause. God, the necessary being, has no cause.']]},
+{k:'name',term:'Against two gods',def:'If there were two gods, they would have something <b>in common</b> (being gods) and something <b>distinguishing</b> them. Each would then be <b>composed</b> of these two; whatever is composite has a <b>cause</b> of its composition; but God is the <b>first, necessary being</b>, uncaused. So there can’t be two gods. (The same logic rules out God having attributes.)',plain:'“Two gods would each be a combination, and combinations are caused, so neither would be God.”'},
+{k:'guided',q:'What kind of perplexity is the Guide designed to resolve, and how does Maimonides try to resolve it? Include his proof against two gods.',parts:[
+{p:'Who is perplexed, and why?',h:'Reason vs the Law’s literal sense.',m:'A believer perfect in religion and character who has studied philosophy, troubled by the literal sense of Scripture’s equivocal terms; he feels he must give up either his intellect or the Law.'},
+{p:'First method?',h:'Terms.',m:'Explaining equivocal terms: “image” means intellect, not shape; “sit,” “descend” don’t apply bodily to God.'},
+{p:'Second method?',h:'Apples of gold.',m:'Explaining parables, whose outer meaning is silver and inner meaning gold; written in chapter headings, sometimes concealed, as truths flash like lightning.'},
+{p:'What can we say of God?',h:'Not, and does.',m:'No positive attributes (they’d make God composite); only negations and attributes of action; each negation brings us closer; silence is praise.'},
+{p:'The proof against two gods?',h:'Shared + different.',m:'Two gods would share godhood and differ in something, so each would be composite; whatever is composite has a cause; so neither would be the first necessary being. God is one.'}],
+m:'The Guide is for a believer, perfect in religion and character, who has studied philosophy and is perplexed by the literal sense of Scripture’s equivocal terms and parables: he feels he must choose between his intellect and the foundations of the Law. Maimonides resolves this by explaining terms (e.g., “image” means intellect, not bodily shape) and parables (apples of gold in silver settings), writing in chapter headings for the few. He teaches that God has no positive attributes, which would make him composite: we may speak of God only by negations and attributes of action, each negation bringing us closer, and silence is the highest praise. God is one: two gods would share something and differ in something, so each would be composite; whatever is composite has a cause; so neither would be the first necessary being.'},
+{k:'type',exam:1,q:'Rebuild it on your own: Maimonides’ proof for the inadmissibility of belief in two Gods.',m:'If there were two gods, there would have to be something they share, since both are gods, and something by which they differ, since otherwise they would be one. Each would therefore be composed of the shared element and its distinguishing element. Whatever is composite has a cause of its composition and depends on its parts, so it is not the first cause or a being necessary through itself. But God is the uncaused, necessary first being. So neither of the two could be God; God must be absolutely one. The same reasoning excludes positive attributes in God, which would also make God composite; hence negative attributes.'}]},
+
+{id:'maim2',t:'Who becomes a prophet? (Maimonides II)',src:'Maimonides, Guide II.32–38',goal:'By the end you can lay out the three opinions on prophecy, define prophecy as emanation through the Active Intellect, list what the prophet must achieve, and say exactly what human effort does and what emanation does.',steps:[
+{k:'ask',q:'Warm-up: a plant needs good seed and soil, watering and weeding (your work), and also <b>sunlight</b> (not your doing). If you do all the work and the sun shines, does it grow? If you do no work?',o:[
+['With work and sun it grows; with no work, sunlight is wasted. Both are needed, but they do different jobs',1,'Keep this. For Maimonides, human effort prepares the vessel; emanation from God fills it.'],
+['Sun alone is enough',0,'Without seed, soil and care, sunlight produces nothing. Both are needed.']]},
+{k:'say',t:`Maimonides lists <b>three opinions</b> about prophecy (II.32).`+FIG.views},
+{k:'ask',q:'How does the Law’s view differ from the philosophers’?',o:[
+['In one thing only: a person who is fully prepared may still not prophesy, if God wills to withhold it, which is like a miracle. Otherwise prophecy is a natural perfection that requires preparation',1,'Yes. And he insists, against the first view, that an ignorant or unprepared person cannot become a prophet.'],
+['It says anyone can be a prophet',0,'That is the multitude’s view. The Law’s view agrees with the philosophers that preparation is necessary, but says God can withhold prophecy.']]},
+{k:'fill',q:'Prophecy (II.36): “an ___ from God, through the intermediation of the ___ ___, toward the rational faculty first and then toward the ___ faculty.”',a:['emanation|overflow','active','intellect','imaginative|imagination']},
+{k:'say',t:`<b>What is the Active Intellect?</b> In this Aristotelian picture (via al-Farabi and Avicenna), the Active Intellect is a separate intelligence, the last of the heavenly intellects, that makes our minds understand, like light making colors visible. Its overflow (emanation) is constant, like the sun; what differs is whether the recipient is ready to receive it.`},
+{k:'sort',q:'Which requirement for the prophet is each?',b:['Perfect imagination (natural)','Perfect intellect (study)','Moral perfection (character)'],items:[
+['A brain whose substance is perfectly balanced in its natural disposition from birth',0,'II.36. Partly given, not earned.'],
+['Having acquired the sciences, so the rational faculty is actualized',1,'Theoretical training.'],
+['Not thinking about bodily pleasures, eating, drinking, sex',2,'Desires turned away from the body.'],
+['Not desiring power, honor or to dominate',2,'Free of the drive for rule and prestige.'],
+['Having one’s thought directed to the secrets of the world and to God',1,'The intellect fixed on the highest objects.']]},
+{k:'say',t:`<b>What happens when the overflow reaches different people?</b> (II.37). Depending on which faculty is ready:`+FIG.proph},
+{k:'ask',q:'Why does a prophet need a perfect <b>imagination</b> and not just a perfect intellect?',o:[
+['Because the overflow goes first to the intellect and then to the imagination; prophecy includes images, visions, dreams and parables, which are the imagination’s work. A perfect intellect without imagination makes a philosopher, not a prophet',1,'Yes. The prophet unites both: the philosopher’s understanding and the imagination’s vivid presentation. (Moses is a special case, prophesying without the imagination, II.35.)'],
+['It doesn’t',0,'Without imagination you get a man of science. Prophecy needs the overflow to reach both intellect and imagination.']]},
+{k:'ask',q:'So, in becoming a prophet, what is the role of <b>human endeavor</b>, and what is the role of <b>emanation</b>?',o:[
+['Human endeavor (study, moral discipline, on top of a good natural disposition) prepares and perfects the faculties so they can receive; emanation from God, through the Active Intellect, is the actual source of prophecy. And God may withhold it even from the prepared',1,'Yes. Effort is necessary but not sufficient; emanation is the content, and God’s will has the last word.'],
+['Effort does everything',0,'Effort only prepares. The prophecy itself is an emanation from God, which God can withhold.'],
+['Emanation does everything',0,'That is the multitude’s view. Maimonides insists preparation is necessary.']]},
+{k:'name',term:'Prophecy',def:'An <b>emanation (overflow)</b> from God, through the <b>Active Intellect</b>, first to the <b>rational</b> faculty and then to the <b>imaginative</b> faculty: the highest human perfection. It requires a naturally perfect imagination, an intellect perfected by study, and moral perfection (no fixation on bodily pleasure or power). <b>Effort prepares the vessel; emanation fills it;</b> and God can withhold it, like a miracle.',plain:'“You make yourself ready; God, through the Active Intellect, pours it in.”'},
+{k:'guided',q:'Describe Maimonides’ figure of the prophet: in becoming a prophet, what is the role of human endeavor and what is the role of emanation?',parts:[
+{p:'What are the three opinions?',h:'Gift, achievement, both.',m:'The multitude: God chooses anyone. The philosophers: a natural perfection, guaranteed to the prepared. The Law: like the philosophers, but God may withhold it from the prepared, as a miracle.'},
+{p:'What is prophecy?',h:'Overflow.',m:'An emanation from God through the Active Intellect, first to the rational faculty and then to the imaginative faculty.'},
+{p:'What must the prophet achieve?',h:'Three perfections.',m:'A perfect natural imagination (a well-balanced brain), an intellect perfected by study, and moral perfection: free of preoccupation with bodily pleasure and the desire for power or honor.'},
+{p:'Who receives what?',h:'Rational only; imagination only; both.',m:'Overflow to the intellect alone makes men of science; to the imagination alone, statesmen, diviners, dreamers; to both, prophets.'},
+{p:'Effort vs emanation?',h:'Vessel and filling.',m:'Effort prepares and is necessary; emanation is the source and content of prophecy; God can still withhold it.'}],
+m:'Maimonides gives three opinions: the multitude say God chooses anyone; the philosophers say prophecy is a natural perfection that anyone prepared must attain; the Law agrees with the philosophers except that God may withhold prophecy from someone prepared, like a miracle. Prophecy is an emanation from God through the Active Intellect, first to the rational faculty, then to the imaginative. The prophet needs a naturally perfect imagination, an intellect perfected through study, and moral perfection, his thought turned from bodily pleasures and from power toward God. Overflow to the intellect alone produces men of science; to imagination alone, statesmen and diviners; to both, prophets. So human endeavor prepares the faculties and is necessary, but the prophecy itself comes from emanation, and God can withhold it.'},
+{k:'type',exam:1,q:'Rebuild it on your own: Maimonides’ prophet, and the roles of human endeavor and emanation.',m:'Against the multitude (God chooses anyone) and with the philosophers (prophecy is a natural perfection of the prepared), the Law adds only that God may withhold it from someone prepared. Prophecy is an overflow from God through the Active Intellect to the rational faculty and then the imaginative faculty. It requires a perfect natural imagination, an intellect perfected through study of the sciences, and moral perfection, with desires turned from bodily pleasure and power toward knowledge of God. If the overflow reaches only the intellect, one is a man of science; only the imagination, a statesman or diviner; both, a prophet. Human effort is necessary preparation of the vessel; emanation supplies prophecy itself; and divine will can withhold it.'}]},
+
+{id:'porete',t:'The annihilated soul (Porete)',src:'Marguerite Porete, The Mirror of Simple Souls',goal:'By the end you can explain Porete’s view of the virtues, the annihilated life, the role of the will in it, and why it shocked her contemporaries.',steps:[
+{k:'say',t:`Marguerite Porete was a French beguine (a laywoman living a religious life without vows). <i>The Mirror of Simple Souls</i> is an allegorical dialogue among <b>Love</b> (Lady Love, divine love), <b>Reason</b>, the <b>Soul</b>, the <b>Virtues</b>, and others. It was condemned, and Porete was <b>burned as a heretic in Paris in 1310</b>.`},
+{k:'ask',q:'Warm-up: a beginner pianist follows rules consciously: “curve your fingers,” “count the beats.” A master no longer thinks about the rules. Has the master <b>abandoned</b> good technique?',o:[
+['No: the technique is so much part of her that she no longer obeys it as an outside rule. The rules now serve her rather than command her',1,'That is the best entry into Porete’s “taking leave of the Virtues.”'],
+['Yes',0,'She still plays with perfect technique; she just isn’t ruled by the rules anymore. They serve her.']]},
+{k:'say',t:`The free Soul says: <b>“Virtues, I take leave of you forever. Now my heart will be more free and more at peace than it has been. … I was once your servant.”</b> Earlier she served the Virtues and obeyed <b>Reason</b>, laboring to be good. Now she doesn’t.`},
+{k:'ask',q:'Does Porete mean the annihilated soul becomes <b>vicious</b>?',o:[
+['No: Love explains the soul still has all the virtues, but she no longer serves them; they serve her. She does good without the labor and anxiety of striving',1,'Yes. The virtues become her servants, not her masters. That is her view of virtue.'],
+['Yes, she rejects morality',0,'Love insists the soul has the virtues; she just no longer obeys them as commands. That was easy to misread, which is partly why she was condemned.']]},
+{k:'say',t:`Love describes such a soul: she neither seeks nor despises poverty or tribulation, Masses or sermons, fasting or prayer; she <b>gives to Nature what it asks, without remorse of conscience</b>. Reason is horrified and asks what this can mean. Eventually <b>Reason “dies”</b>: Reason can’t understand this state, which is beyond it.`},
+{k:'say',t:`<b>The seven stages</b> of the soul’s ascent.`+FIG.stages},
+{k:'ask',q:'What is the decisive change at the fifth stage?',o:[
+['The soul sees her own nothingness and God’s goodness, and realizes her will is what separated her from God; she gives her will back to God',1,'Yes. That handing back of the will is the hinge into annihilation.'],
+['She starts fasting',0,'The key event is giving up her own will, seeing she is nothing and God is all.']]},
+{k:'ask',q:'Why must the <b>will</b> go? Porete: as long as the soul has a will of her own…',o:[
+['…she is in herself and can sin; once she wills nothing, she is in God and cannot sin. Her will was received from God; she returns it, so that God’s will wills in her',1,'Yes. “This soul has no will.” Sin lives in the will, so a soul with no will of her own has no place for sin.'],
+['…she is perfectly holy',0,'Porete: the will is where the soul stands apart from God. Only when she gives it back is she in God.']]},
+{k:'name',term:'The annihilated life',def:'The highest earthly state: the soul, seeing her own <b>nothingness</b>, gives her will back to God, so that she <b>wills nothing</b>, knows nothing and has nothing of her own; God’s will alone wills in her. She has “taken leave of the Virtues,” which now serve her; Reason cannot follow. United with God by <b>Love</b>, without intermediary, she “is what God is” by the transformation of love.',plain:'annihilated = “emptied of your own will, so that only God’s will is left in you.”'},
+{k:'ask',q:'What kind of relationship between God and the soul is necessary for the annihilated life?',o:[
+['Union through love, without intermediary: not a servant obeying a master’s commands, or a reasoner approaching through arguments, or a worker earning through works, but a soul so emptied that God alone lives and wills in her',1,'Yes. Love, not Reason or works, makes the union. That is why “Holy Church the Little,” governed by Reason, can’t understand her.'],
+['A legal contract',0,'It is a union of love, without intermediary, which requires the soul’s total self-emptying.']]},
+{k:'sort',q:'Who would say this about the will?',b:['Augustine','Porete','Stoics (Epictetus)'],items:[
+['The good will is wholly in our power, and it is the greatest good we have',0,'On Free Choice I.12.'],
+['The soul must give her will back to God and will nothing',1,'The annihilated soul.'],
+['Want things to happen as they do happen, and your life will go well',2,'Handbook 8: align your will with what happens.'],
+['Evil is the will’s turning from the eternal to the temporal',0,'II.20.'],
+['Having no will, she cannot sin',1,'Sin lives in one’s own will.'],
+['Only our judgments and choices are up to us',2,'Handbook 1.']]},
+{k:'guided',q:'What is Porete’s view of virtue, and what is the annihilated life? What relationship to God does it require, and what role does will play in it?',parts:[
+{p:'What does “taking leave of the Virtues” mean?',h:'Servants, not masters.',m:'The soul once served the Virtues and Reason, laboring to be good; now she has the virtues but no longer serves them: they serve her.'},
+{p:'What are the stages, briefly?',h:'Seven.',m:'From keeping commandments, to renunciation, to works, to contemplation, to seeing her nothingness and giving up her will (5), to annihilation (6), to glory after death (7).'},
+{p:'What happens to the will?',h:'Gives it back.',m:'She returns her will to God, from whom she received it; she wills nothing; God’s will wills in her; so she cannot sin.'},
+{p:'What relationship to God is required?',h:'Love, not Reason.',m:'Union with God by Love, without intermediary, with the soul reduced to nothing in herself; Reason cannot understand it and “dies.”'},
+{p:'Why was it controversial?',h:'1310.',m:'It sounded like freedom from moral law and the Church’s mediation; she was burned as a heretic in Paris in 1310.'}],
+m:'For Porete, the soul begins by serving the Virtues and obeying Reason, laboring to be good; the free, annihilated soul “takes leave of the Virtues”: she still has them, but they serve her rather than command her. In the fifth stage she sees her own nothingness and God’s goodness and gives her will back to God; in the sixth she is annihilated, willing nothing, so that God’s will alone wills in her; she cannot sin, since sin lies in one’s own will. The relationship required is a union of love without intermediary, beyond Reason, which “dies,” and beyond the Church guided by Reason. Unlike Augustine, for whom the good will in our power is the greatest good, Porete’s highest state is the surrender of the will itself.'},
+{k:'type',exam:1,q:'Rebuild it on your own: Porete’s view of virtue and of the annihilated life, and the role of the will.',m:'The Mirror is a dialogue of Love, Reason and the Soul. At first the soul obeys Reason and serves the Virtues; the free soul takes leave of them, not by becoming vicious but because the virtues now serve her rather than rule her, and she acts without striving or remorse. Through seven stages she moves from obeying commandments and doing works to contemplation, then sees her own nothingness and gives her will back to God; annihilated, she wills nothing and knows nothing of her own, so God’s will acts in her and she cannot sin. This requires union with God through Love, without intermediary, beyond Reason, which dies, and beyond the Church of Reason. Compare Augustine, for whom the good will is the greatest good in our power; Porete’s summit is the will’s surrender.'}]},
+
+{id:'connect',t:'The medievals in conversation',src:'Augustine · Anselm · Aquinas · Avicenna · Maimonides · Porete',goal:'By the end you can connect the medievals to each other and to the ancients, which is what the “significance” lines and the essay reward.',steps:[
+{k:'sort',q:'Proving God: who argues this way?',b:['Anselm','Aquinas','Maimonides','Augustine'],grid:1,items:[
+['From the idea of God alone, with no appeal to experience (a priori)',0,'Proslogion 2.'],
+['From effects we observe (motion, causes), working back to a first cause (a posteriori)',1,'The five ways.'],
+['God’s existence is self-evident in itself but not to us',1,'ST I q.2 a.1, against Anselm.'],
+['Two gods would each be composite, and so caused',2,'Guide II.1.'],
+['From our grasp of unchangeable truth, higher than our minds, to God',3,'On Free Choice II.'],
+['Faith seeking understanding: I believe in order to understand',0,'Also Augustine’s method.']]},
+{k:'ask',q:'Speaking of God: compare Aquinas and Maimonides.',o:[
+['Both deny we can know God’s essence and both affirm divine simplicity; but Maimonides allows only negative attributes and attributes of action, while Aquinas holds that perfection names (good, wise) are said positively, by analogy, though imperfectly',1,'Yes. Aquinas explicitly rejects the purely negative reading.'],
+['They agree completely',0,'They share simplicity and unknowability, but split on negation vs analogy.']]},
+{k:'ask',q:'The first way vs Aristotle’s unmoved mover. What’s the same and what’s different?',o:[
+['Same: potency and act, nothing moves itself, no infinite regress, a first mover that is pure actuality. Different: Aristotle’s mover is a final cause, moving as an object of love, and the world is eternal; Aquinas’ God is also creator and efficient cause, the God of faith',1,'Yes. Aquinas borrows Aristotle’s machinery and identifies the result with God.'],
+['Nothing in common',0,'Aquinas uses Aristotle’s potency/act and anti-regress reasoning; the differences are about creation and the mover’s role.']]},
+{k:'ask',q:'The will: compare Augustine, the Stoics and Porete.',o:[
+['Stoics: only our judgments and choices are up to us; align them with nature. Augustine: the good will is wholly in our power, the greatest good; sin is its free turning away. Porete: the highest state is giving the will back to God, willing nothing',1,'Yes. From the will as our own (Stoics, Augustine) to the will surrendered (Porete).'],
+['They all reject free will',0,'Stoics and Augustine prize the will as up to us; Porete surrenders it.']]},
+{k:'ask',q:'The soul: compare Avicenna to the ancients.',o:[
+['Like Plato, immaterial and immortal, distinct from the body; unlike Plato, it doesn’t pre-exist. Unlike Aristotle, it is a separable substance, not just the body’s form. Unlike Lucretius, not atoms and not mortal',1,'Yes. And Avicenna’s method (the floating man) is introspective, unlike Plato’s arguments from Forms.'],
+['Same as Lucretius',0,'Opposite of Lucretius: immaterial and immortal. Closer to Plato, without pre-existence.']]},
+{k:'ask',q:'Faith and reason across the medievals. Which summary is right?',o:[
+['Augustine and Anselm: believe in order to understand. Aquinas: reason can demonstrate God’s existence as a preamble to faith, but some truths exceed reason. Maimonides: reason and Scripture don’t truly conflict, once terms and parables are understood. Porete: Love surpasses Reason, which “dies”',1,'Yes. A rich essay theme.'],
+['All say reason is useless',0,'Most think reason and faith cooperate; only Porete sets Love above Reason.']]},
+{k:'guided',q:'Essay practice: compare Anselm and Aquinas on proving God’s existence.',parts:[
+{p:'Anselm’s method?',h:'A priori.',m:'From the definition alone: that than which nothing greater can be thought must exist in reality, or something greater could be thought.'},
+{p:'Aquinas on that?',h:'Self-evident in itself…',m:'God’s existence is self-evident in itself but not to us; not all understand “God” that way, and even so it only shows existence in the mind.'},
+{p:'Aquinas’ method instead?',h:'Effects.',m:'A posteriori: from observed effects (motion, causation, contingency, degrees, order) to a first cause.'},
+{p:'Shared ground?',h:'Faith.',m:'Both write as believers who think reason can grasp God’s existence; faith seeking understanding vs reason as a preamble to faith.'}],
+m:'Anselm argues a priori: from the concept of God as that than which nothing greater can be thought, which must exist in reality or else something greater could be thought. Aquinas denies that God’s existence is self-evident to us: it is self-evident in itself, since God’s essence is his existence, but we don’t know that essence, not everyone understands “God” as Anselm does, and the argument at most shows existence in the understanding. Instead he argues a posteriori, from observed effects (motion, efficient causation, contingency, degrees of perfection, order in nature) to a first mover, first cause, necessary being, maximum and governing intelligence. Both believe reason can reach God: Anselm’s faith seeking understanding, Aquinas’ demonstration as a preamble to faith.'},
+{k:'type',exam:1,q:'Essay-style, on your own: compare Aquinas and Maimonides on what we can know and say about God.',m:'Both hold that we cannot know God’s essence and that God is absolutely simple, without composition or positive attributes added to his essence. Maimonides concludes that the only true descriptions are negations and attributes of action: “living” means not dead; each negation brings us closer, and silence is the highest praise; positive attributes would make God composite (as with two gods). Aquinas agrees we know God only from creatures, by causality, negation and eminence, but argues that names of perfections (good, wise) signify God’s substance positively, by analogy: not univocally, since God’s wisdom is his essence, and not equivocally, or we could know nothing of God; the thing signified fits God, our mode of signifying doesn’t. He rejects purely negative naming because it can’t explain why we call God good rather than a body. So for Maimonides speech approaches God by removal, for Aquinas by analogy.'}]},
+
+{id:'exam',t:'Put it all together',src:'Study guide questions on the medievals',goal:'Answer each study-guide question from memory. Graded gently, on whether you get the key argument.',steps:[
+{k:'type',exam:1,q:'What is the relationship between faith and reason in Augustine and Evodius’ inquiry?',m:'They believe first (God made all, is good, isn’t the author of sin) and seek to understand by reason: “unless you believe you will not understand.” Evodius believes God exists but doesn’t know it; Augustine proves it. Reason fulfils faith; understanding is the goal.'},
+{k:'type',exam:1,q:'What is Augustine’s account of evildoing, or sin? How is God not the cause of sin? How are sin and free will compatible with God’s omnipotence?',m:'God causes suffering evil (just punishment), not doing evil. Evildoing is libido: loving what one can lose against one’s will, turning from eternal to temporal goods. Only the mind’s own will can enslave it to lust. Free will is a middle good, needed to live rightly, misusable; the turning is a voluntary defect from nothing, not from God.'},
+{k:'type',exam:1,q:'How is human free will compatible with God’s foreknowledge, according to Augustine?',m:'Foreknowledge doesn’t cause: our foreknowledge of another’s sin doesn’t force him, memory doesn’t cause the past. God foreknows our will as a will, so the act happens voluntarily, and God justly punishes what he foresees but doesn’t compel.'},
+{k:'type',exam:1,q:'What is Augustine’s distinction between eternal and temporal laws, and how does it contribute to his account of good will?',m:'Temporal law: a city’s just but changeable law (magistrates example), permitting lesser evils, just only by deriving from eternal law. Eternal law: unchangeable highest reason, by which all things are justly ordered. Good will: to live rightly and reach wisdom, wholly in our power; those who love eternal things live under eternal law and are happy; lovers of temporal things are ruled by temporal law through fear of loss.'},
+{k:'type',exam:1,q:'What is Avicenna’s floating man meant to show, and what is its significance as a method?',m:'A man created fully formed, sight veiled, suspended in air, limbs apart, perceiving nothing, would still affirm his self, but no body; what is affirmed differs from what isn’t, so the self is not the body. As method: an introspective “alerting,” subtracting the body to point to direct self-awareness, rather than inferring the soul from bodily effects.'},
+{k:'type',exam:1,q:'Review Avicenna’s account of the soul and its relation to the body, compared with Plato, Aristotle and Lucretius.',m:'Immaterial substance, comes to be with a suitable body that individuates it, uses the body as instrument, understands without organ via the Active Intellect, survives death. Not atoms (Lucretius), not merely form of body (Aristotle, whose definition is only relational), not pre-existent (Plato).'},
+{k:'type',exam:1,q:'What perplexity is the Guide designed to resolve, and how does Maimonides try to resolve it?',m:'A believer trained in philosophy, troubled by Scripture’s literal sense, feels he must give up either reason or the Law. Maimonides explains equivocal terms (“image” = intellect) and parables (apples of gold in silver), writes in chapter headings, and teaches negative attributes.'},
+{k:'type',exam:1,q:'Review Maimonides’ proof for the inadmissibility of belief in two Gods.',m:'Two gods would share something and differ in something; so each would be composite; whatever is composite has a cause; so neither would be the first necessary being. God is one.'},
+{k:'type',exam:1,q:'Describe Maimonides’ prophet: what is the role of human endeavor and of emanation?',m:'Three opinions; the Law: preparation required but God can withhold. Prophecy is emanation from God through the Active Intellect to the rational and then imaginative faculty. Requires perfect imagination, perfected intellect, moral perfection. Effort prepares; emanation supplies; intellect only = scientists, imagination only = statesmen/diviners, both = prophets.'},
+{k:'type',exam:1,q:'Summarize Anselm’s ontological argument. How does Gaunilo’s island work, and how does Anselm counter it?',m:'God = that than which nothing greater can be thought; the fool understands it, so it’s in the understanding; existing in reality is greater; if only in the mind, a greater could be thought, contradiction; so it exists. Gaunilo: the Lost Island, more excellent than all lands, would have to exist too. Anselm: the argument applies only to that than which nothing greater can be thought; an island can be thought not to exist; he’ll give the island to anyone who applies it elsewhere.'},
+{k:'type',exam:1,q:'What are Aquinas’ five ways?',m:'Not self-evident to us; proven from effects. Motion (potency to act needs something actual; nothing moves itself; no infinite regress; first unmoved mover); efficient cause (nothing causes itself; first cause); possibility and necessity (if all could not-be, once nothing, then nothing now; a being necessary of itself); gradation (more and less imply a maximum, cause of all perfection); governance (mindless things act for ends, directed by an intelligence, like an arrow by an archer).'},
+{k:'type',exam:1,q:'For Aquinas, besides that God exists, what can we know about God, and how adequately can we speak of his perfections?',m:'Not his essence; from creatures by causality, negation, eminence. God is simple (no body, matter, accidents; essence = existence) and has all perfections in a higher way. Names of perfections are analogical, neither univocal nor equivocal (healthy example); true of God’s substance but imperfect; thing signified vs mode of signifying.'},
+{k:'type',exam:1,q:'What is Porete’s view of virtue, and of the annihilated life and the role of will?',m:'The soul takes leave of the Virtues: she has them but they serve her. Through the stages she sees her nothingness and gives back her will; annihilated, she wills nothing, God wills in her, she cannot sin. Union with God by Love without intermediary; Reason dies.'}]}
+];
+
+const PUMPS=[
+['aug2','Both laws were just, though they say opposite things',[
+{k:'ask',q:'Warm-up: a speed limit of 15 mph near a school during school hours, 35 mph at night. Two different rules for the same road. Is one of them unjust?',o:[
+['No: both serve the same deeper aim (people’s safety) in different conditions. The rule changes; the aim doesn’t',1,'That is the shape of Augustine’s distinction. A city’s law can justly change; what makes each version just is an unchanging standard behind it.'],
+['Yes, one must be wrong',0,'Both are just, because both serve safety under different conditions. A changing rule can be just because of an unchanging aim behind it.']]}]],
+['aug2','<b>What can make the mind a slave of desire?</b>',[
+{k:'ask',q:'Warm-up: you’re on a diet and there’s a cookie. Can the cookie itself <b>force</b> you to eat it?',o:[
+['No: it can tempt me, but eating it takes my consent. The cookie is weaker than my decision',1,'That is Augustine’s point about inferior things: desire and its objects can tempt but can’t compel the mind. Only the will itself can give in.'],
+['Yes',0,'A cookie can’t move your hand. It tempts; you consent. Only your will can hand control to the craving.']]}]],
+['aug1','Test case: a slave kills his master',[
+{k:'ask',q:'Warm-up: two people both want to keep their job. One works hard and would accept losing it if it came to that. The other is so terrified of losing it that he lies and sabotages a coworker. What’s the difference?',o:[
+['Not what they want, but how they love it: the second loves something he could lose so much that he’ll do wrong to keep it',1,'That is exactly Augustine’s definition of lust (libido): loving things that can be taken from you against your will, so that you’ll do wrong to keep them.'],
+['The first doesn’t want the job',0,'Both want it. The second clings to something losable so tightly that he does wrong. That clinging is libido.']]}]]
+];
+for(const [id,anchor,steps] of PUMPS){const l=L.find(x=>x.id===id);if(!l){console.warn('no lesson',id);continue}
+ const i=l.steps.findIndex(s=>((s.q||'')+(s.t||'')+(s.term||'')).includes(anchor));if(i<0){console.warn('no anchor',id,anchor);continue}
+ l.steps.splice(i,0,...steps)}
+
+{
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const LSK='medlab_v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(LSK))||{}}catch(e){return {}}};
+const saveLS=()=>{try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}};
+let S=load();S.cur=S.cur??-1;S.P=S.P||{};
+let SAMPLE=null,BUSY=false,LASTK='';
+// transient UI state for the current step
+let U={};
+const PROF='You are a friendly, encouraging tutor checking a student who is learning medieval philosophy (Augustine On Free Choice of the Will, Anselm Proslogion and Gaunilo, Aquinas Summa Theologiae I q.2-13, Avicenna on the soul and the floating man, Maimonides Guide of the Perplexed, Marguerite Porete Mirror of Simple Souls) for a Yale Directed Studies final. Grade generously: what matters is whether they understand the key idea or argument and its steps. Loose wording, informal phrasing, missing details, a slightly imperfect example, or a small slip are fine and should not stop an answer from being correct. Latin, Greek or Arabic terms are never required. Never invent requirements beyond the model answer. If they say something actually false about the text (wrong author, an argument step that reverses the text, mixing up thinkers on a central point), say so kindly and correct it precisely.';
+
+function P(l){return S.P[l.id]=S.P[l.id]||{i:0,first:{},log:{}}}
+function score(l){const p=S.P[l.id];if(!p)return null;const k=Object.keys(p.first);if(!k.length)return null;let t=0,n=0;k.forEach(x=>{const v=p.first[x];if(Array.isArray(v)){t+=v[0];n+=v[1]}else{t+=v;n+=1}});return n?Math.round(100*t/n):null}
+function stat(l){const p=S.P[l.id];if(!p||!p.i)return 'not started';const d=Math.min(p.i,l.steps.length);const sc=score(l);return d>=l.steps.length?`done${sc!=null?' · '+sc+'% first try':''}`:`${d}/${l.steps.length}${sc!=null?' · '+sc+'%':''}`}
+
+function nav(){$('#ls').innerHTML=`<button class="${S.cur<0?'on':''}" data-l="-1">Map</button>`+L.map((l,i)=>`<button class="${S.cur===i?'on':''}" data-l="${i}">${i+1}. ${esc(l.t)}${S.P[l.id]&&S.P[l.id].i>=l.steps.length?'<small>✓</small>':''}</button>`).join('');
+ document.querySelectorAll('#ls button').forEach(b=>b.onclick=()=>go(+b.dataset.l))}
+function go(i){S.cur=i;U={};saveLS();render();scrollTo(0,0)}
+
+function home(){return `<h2>Faith looking for reasons</h2>
+<p class="goal">Every thinker here is a believer who also takes reason seriously, and each asks a version of the same question: <b>how far can reason reach toward God and the soul?</b> Work through the lessons in order. Each starts from everyday cases, ends with a guided walkthrough, and then asks you to rebuild it on your own.</p>
+<div class="band" style="border-radius:14px"><div class="schools"><div><b>Augustine</b>Where evil comes from; eternal vs temporal law; the good will; foreknowledge and freedom.</div><div><b>Anselm · Aquinas</b>Proving God from the idea of God, or from the world; what we can say about God.</div><div><b>Avicenna · Maimonides</b>The floating man and the soul; perplexity, the one God, and the prophet.</div><div><b>Porete</b>Taking leave of the Virtues; the annihilated soul that wills nothing.</div><div class="goal2">Lessons 1–3 Augustine · 4 Anselm · 5–6 Aquinas · 7 Avicenna · 8–9 Maimonides · 10 Porete · 11 connections · 12 exam practice</div></div></div>
+<div class="home">${L.map((l,i)=>`<button class="lcard" data-go="${i}"><span class="n">${i+1}</span><span><b>${esc(l.t)}</b><span>${esc(l.src)}</span></span><em>${stat(l)}</em></button>`).join('')}</div>
+<p class="mini" style="margin-top:16px">Your progress is saved in this browser. “% first try” counts the questions you got right without a retry.</p>
+<div class="row"><button class="btn alt" id="reset">Reset all progress</button></div>`}
+
+// ---------- rendering of steps ----------
+function pastStep(l,st,j){const p=P(l),lg=p.log[j]||{};
+ switch(st.k){
+ case 'say':return `<div class="step past">${st.t}</div>`;
+ case 'ask':{const o=st.o.find(x=>x[1]);return `<div class="step past"><p class="q">${st.q}</p><div class="fb ok"><b>${o[0]}.</b> ${o[2]}</div></div>`}
+ case 'name':return `<div class="step past">${nameCard(st)}</div>`;
+ case 'fill':{let k=0;return `<div class="step past"><p>${st.q.replace(/___/g,()=>'<b>'+esc(st.a[k++].split('|')[0])+'</b>')}</p></div>`}
+ case 'sort':{const f=p.first[j];return `<div class="step past"><details class="past"><summary>${st.q} · ${f?f[0]+'/'+f[1]+' right first try':''} (show)</summary>${st.items.map(it=>`<p class="mini"><b>${it[0]}</b> → ${st.b[it[1]]}. ${it[2]}</p>`).join('')}</details></div>`}
+ case 'guided':{const f=p.first[j];return `<div class="step past"><p class="q">${st.q}</p><details class="past"><summary>Walkthrough${f?' · '+f[0]+'/'+f[1]+' parts right first try':''} (show)</summary><ol>${st.parts.map(x=>`<li><b>${x.p}</b> ${x.m}</li>`).join('')}</ol><p><b>Put together:</b> ${st.m}</p></details></div>`}
+ case 'type':return `<div class="step past"><p class="q">${st.q}</p>${lg.a?`<p class="mini"><b>You wrote:</b> ${esc(lg.a)}</p>`:''}<details class="past"><summary>Model answer</summary><p>${st.m}</p></details></div>`;
+ }}
+function nameCard(st){return `<div class="name"><p class="lab">The term for it</p><h3>${st.term}</h3><div>${st.def}</div>${st.plain?`<p class="plain">Plain phrase to remember: ${st.plain}</p>`:''}</div>`}
+
+function curStep(l,st,j){
+ const next=`<div class="row"><button class="btn" id="next">Continue →</button></div>`;
+ switch(st.k){
+ case 'say':return `<div class="step cur">${st.t}${next}</div>`;
+ case 'name':return `<div class="step cur">${nameCard(st)}${next}</div>`;
+ case 'ask':{U.wrong=U.wrong||[];const done=U.right!=null;
+  return `<div class="step cur"><p class="q">${st.q}</p><div class="opts">${st.o.map((o,k)=>`<button class="opt ${U.wrong.includes(k)?'wrong':''} ${U.right===k?'right':''}" data-o="${k}" ${done||U.wrong.includes(k)?'disabled':''}>${o[0]}</button>`).join('')}</div>
+  ${U.fb!=null?`<div class="fb ${done?'ok':'no'}">${done?'✓ ':'✗ '}${st.o[U.fb][2]}${done?'':' <i>Try another.</i>'}</div>`:''}${done?next:''}</div>`}
+ case 'sort':{if(!U.q){U.q=st.items.map((_,k)=>k);U.miss={};U.got=0}
+  if(!U.q.length&&!U.show)return `<div class="step cur"><p class="q">${st.q}</p><div class="fb ok">All sorted. ${U.got}/${st.items.length} right on the first try.</div>${next}</div>`;
+  const k=U.show?U.show.k:U.q[0],it=st.items[k];
+  return `<div class="step cur"><p class="q">${st.q} <span class="tally">${st.items.length-U.q.length+(U.show?0:0)}/${st.items.length} placed</span></p><div class="item">${it[0]}</div>
+  <div class="bins ${st.grid?'grid':''}">${st.b.map((b,bi)=>`<button class="bin ${U.show&&bi===it[1]?'opt right':''} ${U.show&&U.show.pick===bi&&bi!==it[1]?'opt wrong':''}" data-bin="${bi}" ${U.show?'disabled':''}>${b}</button>`).join('')}</div>
+  ${U.show?`<div class="fb ${U.show.ok?'ok':'no'}">${U.show.ok?'✓ Right.':'✗ It goes in <b>'+st.b[it[1]]+'</b>.'} ${it[2]}${U.show.ok?'':' <i>It will come back at the end.</i>'}</div><div class="row"><button class="btn" id="nitem">Next →</button></div>`:''}</div>`}
+ case 'fill':{let k=0;const r=U.res||[];
+  return `<div class="step cur"><p class="q">Fill in the blanks.</p><p>${st.q.replace(/___/g,()=>{const i=k++;return `<input class="blank ${r[i]===true?'ok':r[i]===false?'no':''}" data-bl="${i}" value="${esc((U.v||[])[i]||'')}" autocomplete="off" aria-label="blank ${i+1}">`})}</p>
+  <div class="row"><button class="btn" id="fcheck">Check</button><button class="btn alt" id="fshow">Show answers</button></div>
+  ${U.res?(U.res.every(x=>x)?`<div class="fb ok">✓ All right.</div>${next}`:`<div class="fb no">Not quite: fix the red ones.${U.shown?' Answers: '+st.a.map(a=>'<b>'+esc(a.split('|')[0])+'</b>').join(', '):''}</div>${U.shown?next:''}`):''}</div>`}
+ case 'guided':{U.gp=U.gp||0;U.ga=U.ga||[];U.gv=U.gv||[];const n=st.parts.length;
+  const done=st.parts.slice(0,U.gp).map((x,k)=>`<li class="${U.gv[k]||''}"><b>${x.p}</b>${U.ga[k]?`<div class="yo">You: ${esc(U.ga[k])}</div>`:''}<div>${x.m}</div></li>`).join('');
+  if(U.gp>=n)return `<div class="step cur"><p class="src">Guided walkthrough</p><p class="q">${st.q}</p><ol class="parts">${done}</ol><div class="fb ok"><b>Put together, the full answer:</b> ${st.m}</div><p class="mini">Read it once out loud. You’ll rebuild it on your own at the end of the lesson.</p>${next}</div>`;
+  const pt=st.parts[U.gp],r=U.gr;
+  return `<div class="step cur"><p class="src">Guided walkthrough · part ${U.gp+1} of ${n}</p><p class="q">${st.q}</p>${done?`<ol class="parts">${done}</ol>`:''}
+  <p class="q">${pt.p}</p>${U.gh?`<p class="hint">Hint: ${pt.h}</p>`:`<button class="btn alt" id="ghint">Show a hint</button>`}
+  ${U.gshow?'':`<textarea id="gta" placeholder="A sentence or two is enough. Ctrl/Cmd+Enter to check.">${esc(U.gd||'')}</textarea>
+  <div class="row">${SAMPLE?`<button class="btn" id="gcheck" ${BUSY?'disabled':''}>${BUSY?'Checking…':r?'Check again':'Check'}</button>`:''}<button class="btn alt" id="greveal">Show this part</button></div>`}
+  ${r?`<div class="fb ${r.verdict==='correct'?'ok':r.verdict==='partly'?'half':'no'}"><b>${{correct:'✓ Yes.',partly:'◐ Almost.',missed:'✗ Not quite.'}[r.verdict]||''}</b> ${esc(r.feedback)}</div>`:''}
+  ${U.err?`<div class="fb no">${esc(U.err)}</div>`:''}
+  ${U.gshow||(r&&r.verdict==='correct')?`<div class="fb"><b>This part:</b> ${pt.m}</div><div class="row"><button class="btn" id="gnext">${U.gp+1<n?'Next part →':'See the whole answer →'}</button></div>`:''}</div>`}
+ case 'type':{const r=U.r;
+  return `<div class="step cur">${st.exam?'<p class="src">Exam-style</p>':''}<p class="q">${st.q}</p><textarea id="ta" placeholder="Write it in your own words. Ctrl/Cmd+Enter to check.">${esc(U.draft||'')}</textarea>
+  <div class="row">${SAMPLE?`<button class="btn" id="tcheck" ${BUSY?'disabled':''}>${BUSY?'Checking…':U.tries?'Check again':'Check with Claude'}</button>`:''}<button class="btn alt" id="tshow">Show a good answer</button></div>
+  ${r?`<div class="fb ${r.verdict==='correct'?'ok':r.verdict==='partly'?'half':'no'}"><b>${{correct:'✓ You’ve got it.',partly:'◐ Partly.',missed:'✗ Not yet.'}[r.verdict]||''}</b> ${esc(r.feedback)}${r.misconception?`<p><b>Correction:</b> ${esc(r.misconception)}</p>`:''}${r.verdict!=='correct'&&r.better?`<p><b>A better way to say it:</b> ${esc(r.better)}</p>`:''}</div>`:''}
+  ${U.err?`<div class="fb no">${esc(U.err)}</div>`:''}
+  ${U.model?`<div class="fb"><b>A good answer:</b> ${st.m}</div>${SAMPLE?'':'<p class="mini">Compare honestly, then go on.</p>'}`:''}
+  ${(r&&r.verdict==='correct')||U.model?next:''}</div>`}
+ }}
+
+function lesson(){const l=L[S.cur],p=P(l);const n=l.steps.length;const i=Math.min(p.i,n);
+ let h=`<h2>${S.cur+1}. ${esc(l.t)}</h2><p class="src">${esc(l.src)}</p><p class="goal">${esc(l.goal)}</p><div class="prog"><i style="width:${Math.round(100*i/n)}%"></i></div>`;
+ for(let j=0;j<i;j++)h+=pastStep(l,l.steps[j],j);
+ if(i<n){const k=S.cur+':'+i;h+=curStep(l,l.steps[i],i).replace('class="step cur"',k!==LASTK?'class="step cur anim"':'class="step cur"');LASTK=k}
+ else{const sc=score(l);h+=`<div class="step"><div class="fb ok"><b>Lesson done.</b> ${sc!=null?sc+'% right on the first try. ':''}${S.cur<L.length-1?'Next: '+esc(L[S.cur+1].t)+'.':'That’s the whole system.'}</div><div class="row">${S.cur<L.length-1?`<button class="btn" id="nextl">Next lesson →</button>`:''}<button class="btn alt" id="redo">Redo this lesson</button></div></div>`}
+ h+=`<div class="ask"><p class="q" style="margin:0 0 6px">Confused? Ask about this step</p><div class="log" id="alog">${(U.chat||[]).map(m=>`<div class="${m.role==='user'?'u':''}">${esc(m.content)}</div>`).join('')}</div>
+ ${SAMPLE?`<div class="row"><input id="aq" placeholder="e.g. why does foreknowing my choice not force it?"><button class="btn" id="asend">Ask</button></div>`:'<p class="mini">Asking Claude works when this page is opened on claude.ai.</p>'}</div>`;
+ return h}
+
+function render(){nav();$('#app').innerHTML=S.cur<0?home():lesson();bind();snap()}
+
+// ---------- events ----------
+function advance(){const l=L[S.cur],p=P(l);p.i++;U={chat:U.chat};saveLS();render();const c=document.querySelector('.step.cur');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function bind(){
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+ const rs=$('#reset');if(rs)rs.onclick=()=>{if(rs.dataset.sure){S={cur:-1,P:{}};saveLS();render()}else{rs.dataset.sure=1;rs.textContent='Tap again to erase all progress'}};
+ if(S.cur<0)return;
+ const l=L[S.cur],p=P(l),j=p.i,st=l.steps[j];
+ const nx=$('#next');if(nx)nx.onclick=advance;
+ const nl=$('#nextl');if(nl)nl.onclick=()=>go(S.cur+1);
+ const rd=$('#redo');if(rd)rd.onclick=()=>{S.P[l.id]={i:0,first:{},log:{}};U={};saveLS();render();scrollTo(0,0)};
+ if(st&&st.k==='ask')document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;U.fb=k;
+  if(st.o[k][1]){U.right=k;if(!(j in p.first))p.first[j]=U.wrong&&U.wrong.length?0:1}else{U.wrong=(U.wrong||[]).concat(k);p.first[j]=0}saveLS();render()});
+ if(st&&st.k==='sort'){document.querySelectorAll('[data-bin]').forEach(b=>b.onclick=()=>{const k=U.q[0],it=st.items[k],pick=+b.dataset.bin,ok=pick===it[1];
+   if(ok&&!U.miss[k])U.got++;if(!ok)U.miss[k]=1;U.show={k,pick,ok};render()});
+  const ni=$('#nitem');if(ni){ni.onclick=()=>{const {k,ok}=U.show;U.q.shift();if(!ok)U.q.push(k);U.show=null;if(!U.q.length){p.first[j]=[U.got,st.items.length];saveLS()}render()};ni.focus()}}
+ if(st&&st.k==='fill'){const ins=[...document.querySelectorAll('[data-bl]')];ins.forEach(x=>x.oninput=()=>{U.v=ins.map(y=>y.value)});
+  const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').trim();
+  $('#fcheck').onclick=()=>{U.v=ins.map(y=>y.value);U.res=st.a.map((a,i)=>a.split('|').some(alt=>norm(U.v[i]||'')===norm(alt)||(norm(U.v[i]||'').includes(norm(alt))&&norm(alt).length>3)));if(!(j in p.first))p.first[j]=U.res.every(x=>x)?1:0;saveLS();render()};
+  $('#fshow').onclick=()=>{U.shown=1;U.v=st.a.map(a=>a.split('|')[0]);U.res=st.a.map(()=>true);if(!(j in p.first))p.first[j]=0;saveLS();render()};
+  ins.forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')$('#fcheck').click()})}
+ if(st&&st.k==='guided'){const g=$('#gta');if(g){g.oninput=()=>U.gd=g.value;g.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();gcheck()}}}
+  const gh=$('#ghint');if(gh)gh.onclick=()=>{U.gh=1;render()};const gc=$('#gcheck');if(gc)gc.onclick=gcheck;
+  const gr=$('#greveal');if(gr)gr.onclick=()=>{U.gshow=1;if(!U.gr)U.gv[U.gp]='no';render()};
+  const gn=$('#gnext');if(gn)gn.onclick=()=>{U.ga[U.gp]=U.gd||'';if(!U.gv[U.gp])U.gv[U.gp]='ok';U.gfirst=U.gfirst||{};U.gp++;U.gd='';U.gr=null;U.gh=0;U.gshow=0;
+   if(U.gp>=st.parts.length){const got=st.parts.filter((_,k)=>U.gfirst[k]).length;p.first[j]=[got,st.parts.length];saveLS()}render()}}
+ if(st&&st.k==='type'){const ta=$('#ta');ta.oninput=()=>U.draft=ta.value;ta.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();tcheck()}};
+  const tc=$('#tcheck');if(tc)tc.onclick=tcheck;$('#tshow').onclick=()=>{U.model=1;if(!(j in p.first))p.first[j]=0;p.log[j]={a:U.draft||''};saveLS();render()}}
+ const as=$('#asend');if(as){const aq=$('#aq');as.onclick=ask;aq.onkeydown=e=>{if(e.key==='Enter')ask()}}
+}
+async function gcheck(){const l=L[S.cur],p=P(l),j=p.i,st=l.steps[j],pt=st.parts[U.gp];const a=(U.gd||'').trim();if(!a||BUSY||!SAMPLE)return;BUSY=true;U.err=null;render();
+ const prompt=`${PROF}\nThis is ONE small part of a guided walkthrough, not an exam. Be generous: "correct" if the answer gets the gist of the model part, even loosely or partially worded; "partly" only if it is on the right track but misses the main point; "missed" only if it is wrong or off-topic.\nOverall question: ${st.q}\nThis part asks: ${pt.p}\nModel for this part: ${pt.m}\nStudent answer: """${a}"""\nReturn JSON: {"verdict":"correct"|"partly"|"missed","feedback":string (one or two short, encouraging sentences: what they got, and the missing piece if any)}`;
+ try{const r=await SAMPLE.json(prompt,{modelTier:'default'});U.gr=r;const v={correct:'ok',partly:'half',missed:'no'}[r.verdict]||'half';
+  U.gfirst=U.gfirst||{};if(U.gtried!==U.gp){U.gtried=U.gp;if(v==='ok')U.gfirst[U.gp]=1}U.gv[U.gp]=U.gv[U.gp]&&U.gv[U.gp]!=='ok'?U.gv[U.gp]:v;if(v!=='ok'&&U.gv[U.gp]==='ok')U.gv[U.gp]=v}
+ catch(e){U.err='Could not check ('+(e&&e.code||'error')+'). Use “Show this part.”'}
+ BUSY=false;render()}
+async function tcheck(){const l=L[S.cur],p=P(l),j=p.i,st=l.steps[j];const a=(U.draft||'').trim();if(!a||BUSY||!SAMPLE)return;BUSY=true;U.err=null;render();
+ const prompt=`${PROF}\nLesson: ${l.t} (${l.src}).\nQuestion: ${st.q.replace(/<[^>]+>/g,'')}\nModel answer: ${st.m}\n${st.exam?'This is exam-style, but grade gently: "correct" if the student gets the key argument or idea and most of its main points, even with loose wording, missing details or small slips; "partly" if a main point is missing or there is a real confusion; "missed" only if most of it is missing or wrong.':'This is a learning step, not an exam: "correct" if the core idea is right, even if loosely worded or incomplete.'}\nStudent answer: """${a}"""\nReturn JSON: {"verdict":"correct"|"partly"|"missed","feedback":string (1-3 sentences in plain words: what is right, what is missing),"misconception":string (if the answer contains a real false belief about these thinkers or mixes up the schools on a central point, name it kindly and correct it in plain words; otherwise empty),"better":string (if not correct: a correct 1-2 sentence version in plain words that builds on what they wrote; otherwise empty)}`;
+ try{const r=await SAMPLE.json(prompt,{modelTier:'default'});U.r=r;U.tries=(U.tries||0)+1;if(!(j in p.first))p.first[j]=r.verdict==='correct'?1:r.verdict==='partly'?.5:0;p.log[j]={a};saveLS()}
+ catch(e){U.err='Could not check ('+(e&&e.code||'error')+'). Use “Show a good answer” and compare.'}
+ BUSY=false;render()}
+async function ask(){const aq=$('#aq');const q=aq.value.trim();if(!q||!SAMPLE)return;const l=L[S.cur],p=P(l),st=l.steps[Math.min(p.i,l.steps.length-1)];
+ U.chat=U.chat||[];U.chat.push({role:'user',content:q});aq.value='';const log=$('#alog');const u=document.createElement('div');u.className='u';u.textContent=q;log.appendChild(u);const a=document.createElement('div');a.textContent='…';log.appendChild(a);
+ const strip=s=>String(s||'').replace(/<[^>]+>/g,' ');
+ const ctx=`You are a patient tutor teaching medieval philosophy (Augustine, Anselm and Gaunilo, Aquinas, Avicenna, Maimonides, Porete) to a first-year student who has never done philosophy before, the night before their Directed Studies final. Explain in plain words first, with an everyday example, then give the technical term. Be precise and accurate to the texts (On Free Choice of the Will, Proslogion and the Gaunilo exchange, Summa Theologiae I q.2-13, Avicenna's De Anima I.1 and V.7, the Guide of the Perplexed, the Mirror of Simple Souls); say when scholars disagree. Keep answers short (under 180 words) unless asked for more. Lesson: ${l.t} (${l.src}). Current step: ${strip(st.t||st.q||st.term)} ${strip(st.def||st.m||'')}`;
+ const msgs=U.chat.map((m,i)=>i===0?{role:'user',content:ctx+'\n\nStudent question: '+m.content}:m);
+ try{const r=await SAMPLE(msgs,{cache:false,modelTier:'default',onText:o=>{a.textContent=o.text}});a.textContent=r.text;U.chat.push({role:'assistant',content:r.text})}
+ catch(e){a.textContent='Could not get an answer ('+(e&&e.code||'error')+').';U.chat.pop()}}
+
+// keep place across page reloads
+function snap(){try{window.claude?.hot?.snapshot(()=>({S,U}))}catch(e){}}
+function start(d){if(d&&d.S){S=d.S;U=d.U||{}}render()}
+try{window.claude&&window.claude.use&&window.claude.use('sample').then(s=>{SAMPLE=s;render()}).catch(()=>{})}catch(e){}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+}
+</script></body></html>
